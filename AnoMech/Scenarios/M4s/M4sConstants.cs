@@ -1,0 +1,50 @@
+namespace AnoMech.Scenarios.M4s;
+
+public static class M4sConstants
+{
+    public const byte Level = 100;
+
+    // UNVERIFIED: both arenas' sizes; the Burst lines run 17.5y from the centre.
+    public const float FirstArenaHalfWidth = 20f;
+    public const float SecondArenaRadius = 20f;
+
+    public static class BNpcBaseId
+    {
+        public const uint WickedThunder = 17322;
+        public const uint WickedThunderSecond = 17326;
+        public const uint WickedReplica = 17323;
+    }
+
+    public static class BNpcNameId
+    {
+        public const uint WickedThunder = 13057;
+        public const uint WickedThunderSecond = 13058;
+        public const uint WickedReplica = 13562;
+    }
+
+    public static class StatusId
+    {
+        public const ushort PhysicalVulnerabilityUp = 4162;
+        // UNVERIFIED: which Magic Vulnerability Up row the Bursts apply.
+        public const ushort MagicVulnerabilityUp = 3516;
+    }
+
+    public static class ActionId
+    {
+        public const uint WideningWitchHunt = 0x95E0;
+        public const uint NarrowingWitchHunt = 0x95E1;
+        public const uint LightningVortexCast = 0x95E2;
+        public const uint ThunderingCast = 0x95E3;
+        public const uint WitchHuntBait = 0x95E4;
+        public const uint LightningVortex = 0x4D11;
+        public const uint Thundering = 0x4D12;
+
+        public const uint MidnightSabbath = 0x9AB9;
+        public const uint ConcentratedBurst = 0x962B;
+        public const uint ScatteredBurst = 0x962C;
+        public const uint WickedCannon = 0x9624;
+        public const uint ReplicaThundering = 0x9627;
+        public const uint WickedSpark = 0x962D;
+        public const uint WickedFlare = 0x962E;
+    }
+}
