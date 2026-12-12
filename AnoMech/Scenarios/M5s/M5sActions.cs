@@ -38,4 +38,41 @@ public static class M5sActions
         Effects = [Damage(split: Exactly(4))],
         DeathExplanation = "Play B-side is a line stack per light party",
     };
+
+    public static readonly EnemyAction CelebrateGoodTimes = new(ActionId.CelebrateGoodTimes) { Effects = [Damage()] };
+
+    // -- Disco Infernal --
+
+    public static readonly EnemyAction DiscoInfernal = new(ActionId.DiscoInfernal) { Effects = [Damage()] };
+
+    public static readonly EnemyAction FunkyFloorFlash = new(ActionId.FunkyFloorActivate)
+    {
+        Area = new() { AdjustTargets = Targets.Nobody },
+    };
+
+    public static readonly EnemyAction InsideOutCircle = new(ActionId.InsideOutCircle)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Inside Out: get out of the middle first, then in",
+    };
+
+    public static readonly EnemyAction InsideOutDonut = new(ActionId.InsideOutDonut)
+    {
+        Area = new() { Size = 5f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Inside Out: get out of the middle first, then in",
+    };
+
+    public static readonly EnemyAction OutsideInDonut = new(ActionId.OutsideInDonut)
+    {
+        Area = new() { Size = 5f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Outside In: hug the middle first, then get out",
+    };
+
+    public static readonly EnemyAction OutsideInCircle = new(ActionId.OutsideInCircle)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Outside In: hug the middle first, then get out",
+    };
 }
