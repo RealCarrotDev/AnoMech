@@ -36,6 +36,7 @@ using AnoMech.Scenarios.M4s.ElectropeEdge;
 using AnoMech.Scenarios.M4s.LightningCage;
 using AnoMech.Scenarios.M4s.ElectropeTransplant;
 using AnoMech.Scenarios.M4s.AetherialConversion;
+using AnoMech.Scenarios.M4s.FlameSlash;
 using AnoMech.Scenarios.M4s.IonCluster;
 using AnoMech.Scenarios.M4s.MustardBomb;
 using AnoMech.Scenarios.M4s.Sabertail;
@@ -194,6 +195,7 @@ public sealed class ScenarioCatalog
         new M4sMustardBombScenario(),
         new M4sAetherialConversionScenario(),
         new M4sTwilightSabbathScenario(),
+        new M4sFlameSlashScenario(),
         new M4sMidnightSabbathScenario(),
         new M5sSnapTwistScenario(),
         new M6sSprayPainScenario(),

@@ -266,6 +266,35 @@ public static class M4sActions
         DeathExplanation = "each Wicked Replica cleaves half the arena to one side: two together leave one quarter",
     };
 
+    // -- Flame Slash, Raining Swords, Chain Lightning --
+
+    public static readonly EnemyAction FlameSlashLine = new(ActionId.FlameSlashLine)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Flame Slash burns down the middle and breaks it away: go to the side columns",
+    };
+
+    public static readonly EnemyAction RainingSwordsTower = new(ActionId.RainingSwordsTower)
+    {
+        Effects = [Damage()],
+        DeathExplanation = "Raining Swords drops four towers down each column, one player in each",
+    };
+
+    // UNVERIFIED: lethal stands in for the heavy raidwide and Sustained Damage a missed tower deals.
+    public static readonly EnemyAction RainingSwordsUnsoaked = new(ActionId.RainingSwordsUnsoaked)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a Raining Swords tower went unsoaked",
+    };
+
+    public static readonly EnemyAction ChainLightningFirst = new(ActionId.ChainLightningFirst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Chain Lightning sets off three of a column's four swords at a time, in the order it ran through them: stand at the spared one",
+    };
+
+    public static readonly EnemyAction ChainLightningRest = ChainLightningFirst with { ActionId = ActionId.ChainLightningRest };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

@@ -13,6 +13,7 @@ public static class M4sConstants
         public const uint WickedThunder = 17322;
         public const uint WickedThunderSecond = 17326;
         public const uint WickedReplica = 17323;
+        public const uint SerpentsTongue = 17327;
         public const uint Electromine = 17325;
     }
 
@@ -21,6 +22,7 @@ public static class M4sConstants
         public const uint WickedThunder = 13057;
         public const uint WickedThunderSecond = 13058;
         public const uint WickedReplica = 13562;
+        public const uint SerpentsTongue = 13061;
         public const uint Electromine = 13060;
     }
 
@@ -117,6 +119,15 @@ public static class M4sConstants
         public const uint TwilightSidewiseSparkRight = 0x9629;
         public const uint TwilightSidewiseSparkLeft = 0x962A;
 
+        public const uint FlameSlash = 0x9614;
+        public const uint FlameSlashLine = 0x9615;
+        public const uint RainingSwords = 0x9616;
+        public const uint RainingSwordsTower = 0x9617;
+        public const uint RainingSwordsUnsoaked = 0x9618;
+        public const uint ChainLightning = 0x9619;
+        public const uint ChainLightningFirst = 0x961A;
+        public const uint ChainLightningRest = 0x961B;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;
@@ -148,5 +159,6 @@ public static class M4sConstants
     public static class TetherId
     {
         public const ushort MustardBomb = 283;
+        public const ushort ChainLightning = 279;
     }
 }
