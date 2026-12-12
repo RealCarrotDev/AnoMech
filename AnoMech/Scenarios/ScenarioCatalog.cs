@@ -13,6 +13,7 @@ using AnoMech.Scenarios.M1s.PredaceousPounce;
 using AnoMech.Scenarios.M1s.QuadrupleCrossing;
 using AnoMech.Scenarios.M1s.RainingCats;
 using AnoMech.Scenarios.M1s.Soulshade;
+using AnoMech.Scenarios.M2s.FirstBeat;
 using AnoMech.Scenarios.M2s.StageCombo;
 using AnoMech.Scenarios.M2s.Venom;
 using AnoMech.Scenarios.M3s.Fusedown;
@@ -145,6 +146,7 @@ public sealed class ScenarioCatalog
         new M1sPredaceousPounceScenario(),
         new M2sVenomScenario(),
         new M2sStageComboScenario(),
+        new M2sFirstBeatScenario(),
         new M3sLariatDiveScenario(),
         new M3sFusedownScenario(),
         new M4sWitchHuntScenario(),

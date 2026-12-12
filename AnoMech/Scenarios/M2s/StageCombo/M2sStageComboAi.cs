@@ -27,12 +27,14 @@ public sealed class M2sStageComboAi : IScenarioAi<Rolls<M2sStageComboRolls>>
     };
 
     public void Run(Rolls<M2sStageComboRolls> rolls, SimWorld world)
+        => Dodge(new AiManager(world), rolls.Combo, M2sStageComboScenario.CastAt);
+
+    public static void Dodge(AiManager ai, StageCombo combo, float castAt)
     {
-        var ai = new AiManager(world);
-        var donutFirst = rolls.Combo.DonutFirst;
-        ai.Move(3f, () => ByRole(donutFirst ? InsideDonut : OutsideCircle), jitter: 0.2f);
-        ai.Move(M2sStageComboScenario.FirstHitAt + 0.1f, () => ByRole(OutsidePlus), jitter: 0.2f, sprint: true);
-        ai.Move(M2sStageComboScenario.PlusHitAt + 0.1f, () => ByRole(donutFirst ? OutsideCircle : InsideDonut), jitter: 0.2f, sprint: true);
+        var donutFirst = combo.DonutFirst;
+        ai.Move(castAt + 1f, () => ByRole(donutFirst ? InsideDonut : OutsideCircle), jitter: 0.2f);
+        ai.Move(castAt + M2sStageComboScenario.FirstHitAfter + 0.1f, () => ByRole(OutsidePlus), jitter: 0.2f, sprint: true);
+        ai.Move(castAt + M2sStageComboScenario.PlusHitAfter + 0.1f, () => ByRole(donutFirst ? OutsideCircle : InsideDonut), jitter: 0.2f, sprint: true);
     }
 
     private static Vector3 InsideDonut(PartyRole role) => OnBearing(Intercardinal[role], HitboxRadius);
