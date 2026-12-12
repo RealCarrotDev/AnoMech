@@ -211,6 +211,28 @@ public static class M4sActions
         DeathExplanation = "Wicked Special cleaves both sides: go to the middle",
     };
 
+    // -- Mustard Bomb --
+
+    // UNVERIFIED: Magic Vulnerability Up stands in for Fire Resistance Down II; its length is a guess.
+    public static readonly EnemyAction MustardBombFirst = new(ActionId.MustardBombFirst)
+    {
+        Effects = [On(OnlyCastTarget, Damage(TankBuster)), On(ExceptCastTarget, Damage(Lethal)),
+            On(OnlyCastTarget, ApplyStatus(StatusId.MagicVulnerabilityUp, 20f)), On(OnlyCastTarget, ApplyStatus(StatusId.MustardBomb, 10f))],
+        DeathExplanation = "Mustard Bomb's tethers are tank busters: tanks take them and stand apart",
+    };
+
+    public static readonly EnemyAction KindlingCauldron = new(ActionId.KindlingCauldron)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 20f)],
+        DeathExplanation = "Kindling Cauldron hits four of the untethered: everyone spreads",
+    };
+
+    public static readonly EnemyAction MustardBombSecond = new(ActionId.MustardBombSecond)
+    {
+        Effects = [On(OnlyCastTarget, Damage(VulnerableTo(StatusId.MagicVulnerabilityUp))), On(ExceptCastTarget, Damage(Lethal))],
+        DeathExplanation = "the tanks pass Mustard Bomb by touch to the two the Cauldron missed, who go off alone",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

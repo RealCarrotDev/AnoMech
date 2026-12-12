@@ -38,6 +38,8 @@ public static class M4sConstants
         public const ushort SpinningConductor = 4004;
         public const ushort RoundhouseConductor = 4005;
         public const ushort ColliderConductor = 4006;
+        public const ushort MustardBomb = 4007;
+        public const ushort MustardBombproof = 4008;
     }
 
     public static class ActionId
@@ -89,6 +91,11 @@ public static class M4sConstants
         public const uint WickedSpecialSides = 0x9612;
         public const uint WickedSpecialSidesLine = 0x9613;
 
+        public const uint MustardBomb = 0x961E;
+        public const uint MustardBombFirst = 0x961F;
+        public const uint KindlingCauldron = 0x9620;
+        public const uint MustardBombSecond = 0x9621;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;
@@ -115,5 +122,10 @@ public static class M4sConstants
         public const uint ReplicaThundering = 0x9627;
         public const uint WickedSpark = 0x962D;
         public const uint WickedFlare = 0x962E;
+    }
+
+    public static class TetherId
+    {
+        public const ushort MustardBomb = 283;
     }
 }
