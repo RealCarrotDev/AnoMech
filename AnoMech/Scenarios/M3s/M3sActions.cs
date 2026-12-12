@@ -1,3 +1,4 @@
+using System.Linq;
 using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
@@ -149,5 +150,68 @@ public static class M3sActions
     {
         Effects = [Damage(Lethal)],
         DeathExplanation = "the clones charge back with the same fist: the quarter both first Lariats hit is safe",
+    };
+
+    // -- Fusefield: a spark that meets a player bursts for everyone --
+
+    // UNVERIFIED: the vulnerability's length.
+    public static readonly EnemyAction ManaExplosion = new(ActionId.ManaExplosion)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3f)],
+        DeathExplanation = "a spark burst while the last burst's vulnerability was up; one at a time",
+    };
+
+    public static readonly EnemyAction ManaExplosionKill = new(ActionId.ManaExplosionKill)
+    {
+        Effects = [On(OnlyCastTarget, Damage(Lethal)), On(ExceptCastTarget, Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3f))],
+        DeathExplanation = "touched a spark with no Bombarium left to spend",
+    };
+
+    public static readonly EnemyAction Fuseflare = new(ActionId.Fuseflare)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a spark reached the fusefield in the middle",
+    };
+
+    // -- Bombarian Special: six raidwides with an out and an in between, then a push from the middle --
+
+    public static readonly EnemyAction[] SpecialRaidwides =
+    [
+        .. System.Linq.Enumerable.Range(0, 5).Select(i => new EnemyAction(ActionId.SpecialRaidwideOne + (uint)i) { Effects = [Damage()] }),
+        new EnemyAction(ActionId.SpecialRaidwideSix) { Effects = [Damage()] },
+    ];
+
+    public static readonly EnemyAction SpecialOut = new(ActionId.SpecialOut)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Bombarian Special's first circle: out of the middle",
+    };
+
+    public static readonly EnemyAction SpecialIn = new(ActionId.SpecialIn)
+    {
+        Area = new() { Size = 6f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Bombarian Special's donut follows the circle: back in",
+    };
+
+    public static readonly EnemyAction SpecialMiddle = new(ActionId.SpecialMiddle)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Bombarian Special's last circle in the middle",
+    };
+
+    // UNVERIFIED: the push's speed.
+    public static readonly EnemyAction SpecialKnockback = new(ActionId.SpecialKnockback) { Effects = [Damage(), Push(10f, 20f)] };
+
+    public static readonly EnemyAction BombariboomSpread = new(ActionId.BombariboomSpread)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 10f)],
+        DeathExplanation = "Octoboom Bombarian Special ends in a spread",
+    };
+
+    public static readonly EnemyAction BombariboomPair = new(ActionId.BombariboomPair)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), split: Stack(2)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 10f)],
+        DeathExplanation = "Quadroboom Bombarian Special ends in partner stacks",
     };
 }

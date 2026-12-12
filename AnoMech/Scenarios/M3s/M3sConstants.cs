@@ -28,6 +28,7 @@ public static class M3sConstants
         public const uint BruteBomber = 17094;
         public const uint LitFuse = 17095;
         public const uint BruteDistortion = 17099;
+        public const uint SinisterSpark = 17098;
     }
 
     public static class BNpcNameId
@@ -35,6 +36,7 @@ public static class M3sConstants
         public const uint BruteBomber = 13356;
         public const uint LitFuse = 13357;
         public const uint BruteDistortion = 13358;
+        public const uint SinisterSpark = 13446;
     }
 
     public static class StatusId
@@ -42,6 +44,7 @@ public static class M3sConstants
         public const ushort PhysicalVulnerabilityUp = 4162;
         // UNVERIFIED: which of the Magic Vulnerability Up rows the fuse explosions apply.
         public const ushort MagicVulnerabilityUp = 3516;
+        public const ushort Bombarium = 4020;
     }
 
     public static class TetherId
@@ -107,5 +110,21 @@ public static class M3sConstants
         public const uint LariatComboSecondRight = 0x9B36;
         public const uint LariatComboSecondLeft = 0x9B37;
         public const uint PunishingChain = 0x9BCE;
+        public const uint Fusefield = 0x93EE;
+        public const uint BombarianFlame = 0x93EF;
+        public const uint ManaExplosion = 0x93F3;
+        public const uint ManaExplosionKill = 0x9A67;
+        public const uint Fuseflare = 0x93F2;
+        public const uint DopingDraughtTwo = 0x9427;
+        public const uint OctoboomBombarianSpecial = 0x9752;
+        public const uint QuadroboomBombarianSpecial = 0x940A;
+        public const uint SpecialRaidwideOne = 0x940B;
+        public const uint SpecialRaidwideSix = 0x9412;
+        public const uint SpecialOut = 0x9410;
+        public const uint SpecialIn = 0x9411;
+        public const uint SpecialMiddle = 0x9413;
+        public const uint SpecialKnockback = 0x9414;
+        public const uint BombariboomSpread = 0x9753;
+        public const uint BombariboomPair = 0x9754;
     }
 }
