@@ -16,6 +16,7 @@ using AnoMech.Scenarios.M3s.Fusedown;
 using AnoMech.Scenarios.M3s.LariatDive;
 using AnoMech.Scenarios.M4s.MidnightSabbath;
 using AnoMech.Scenarios.M4s.WitchHunt;
+using AnoMech.Scenarios.M5s.SnapTwist;
 using AnoMech.Scenarios.Fru.P2LightRampant;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
@@ -133,5 +134,6 @@ public sealed class ScenarioCatalog
         new M3sFusedownScenario(),
         new M4sWitchHuntScenario(),
         new M4sMidnightSabbathScenario(),
+        new M5sSnapTwistScenario(),
     ]);
 }
