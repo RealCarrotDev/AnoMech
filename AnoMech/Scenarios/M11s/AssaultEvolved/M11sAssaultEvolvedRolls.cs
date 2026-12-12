@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using AnoMech.Core.EnemyActions;
+using AnoMech.Core.Game.Party;
 using AnoMech.Core.Scenarios;
 using AnoMech.Core.Scenarios.Rolls;
 using static AnoMech.Scenarios.M11s.M11sConstants;
@@ -25,6 +26,8 @@ public sealed class M11sAssaultEvolvedRolls : RollsDefinition<M11sAssaultEvolved
 
     // UNVERIFIED: only -15 and 165 have been seen.
     public static readonly Roll<int> FirstLandingDegrees = Roll.OneOf(-15, 45, 105, 165, 225, 285).Ui("First landing (degrees from north)");
+
+    public static readonly Roll<PartyRole> AxeStackOn = Roll.OneOf(PartyRole.ShieldHealer, PartyRole.RegenHealer).Ui("Axe stack on");
 }
 
 public static class M11sAssaultEvolvedRollsExtensions
@@ -32,6 +35,7 @@ public static class M11sAssaultEvolvedRollsExtensions
     extension(Rolls<M11sAssaultEvolvedRolls> rolls)
     {
         public IReadOnlyList<TrophyWeapon> Order => rolls.Get(Order);
+        public PartyRole AxeStackOn => rolls.Get(AxeStackOn);
 
         public Vector3 Landing(int step)
         {

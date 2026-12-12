@@ -70,7 +70,7 @@ public sealed class M11sAssaultEvolvedScenario : IScenario<M11sAssaultEvolvedRol
         else if (weapon == TrophyWeapon.Sword)
             foreach (var healer in new[] { PartyRole.ShieldHealer, PartyRole.RegenHealer }.Select(world.Party.Get).OfType<SimCharacter>().Where(m => m.IsAlive()).ToList())
                 ConeAt(M11sActions.SharpTaste, landing, healer);
-        else if (world.Party.Get(PartyRole.ShieldHealer) is { } stack && stack.IsAlive())
+        else if (world.Party.Get(rolls.AxeStackOn) is { } stack && stack.IsAlive())
             tyrant?.CastFromHelper(M11sActions.HeavyWeight, stack, at: stack.Placement());
     }
 

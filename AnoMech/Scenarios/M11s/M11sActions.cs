@@ -29,11 +29,11 @@ public static class M11sActions
         DeathExplanation = "the sword strikes a cross lined up with the Tyrant's dash: stand between the arms",
     };
 
-    // UNVERIFIED: who it follows; all eight took it in the log.
+    // UNVERIFIED: how many it takes; all eight took it in the log.
     public static readonly EnemyAction HeavyWeight = new(ActionId.HeavyWeight)
     {
         Effects = [Damage(split: Stack(6))],
-        DeathExplanation = "Heavy Weight is a party stack after the axe",
+        DeathExplanation = "Heavy Weight is a party stack on a healer after the axe",
     };
 
     // UNVERIFIED: the cone's width.
@@ -44,7 +44,6 @@ public static class M11sActions
         DeathExplanation = "Sweeping Victory cleaves toward every player after the scythe: spread around the Tyrant",
     };
 
-    // UNVERIFIED: that it follows the healers.
     public static readonly EnemyAction SharpTaste = new(ActionId.SharpTaste)
     {
         Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), split: Stack(4)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 1f)],
