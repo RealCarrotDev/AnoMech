@@ -158,6 +158,30 @@ public static class M4sActions
         DeathExplanation = "a Collider Conductor was not hit by a current",
     };
 
+    // -- Electrope Transplant --
+
+    public static readonly EnemyAction FulminousField = new(ActionId.FulminousField)
+    {
+        Area = new() { Size = 15f * System.MathF.PI / 180f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Fulminous Field fires eight cones that turn by half a gap each hit; step into the slice just hit",
+    };
+
+    public static readonly EnemyAction FulminousFieldRest = FulminousField with { ActionId = ActionId.FulminousFieldRest };
+
+    // UNVERIFIED: which vulnerability Conduction Point applies, and for how long.
+    public static readonly EnemyAction ConductionPoint = new(ActionId.ConductionPoint)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 4f)],
+        DeathExplanation = "Conduction Point marks one role group: everyone spreads",
+    };
+
+    public static readonly EnemyAction ForkedFissures = new(ActionId.ForkedFissures)
+    {
+        Effects = [Damage()],
+        DeathExplanation = "Forked Fissures runs from the centre through each Conduction Point: a partner stands in front of it",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

@@ -74,6 +74,12 @@ public static class M4sConstants
         public const uint RoundhouseCurrent = 0x95DC;
         public const uint ColliderCurrent = 0x95DD;
 
+        public const uint ElectropeTransplant = 0x98D3;
+        public const uint FulminousField = 0x90FE;
+        public const uint FulminousFieldRest = 0x98CD;
+        public const uint ConductionPoint = 0x98CE;
+        public const uint ForkedFissures = 0x98CF;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;
