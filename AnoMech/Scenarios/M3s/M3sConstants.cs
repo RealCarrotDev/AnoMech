@@ -50,6 +50,7 @@ public static class M3sConstants
     public static class TetherId
     {
         public const ushort ChainDeathmatch = 274;
+        public const ushort FusesOfFury = 275;
     }
 
     public static class Designations
@@ -110,6 +111,16 @@ public static class M3sConstants
         public const uint LariatComboSecondRight = 0x9B36;
         public const uint LariatComboSecondLeft = 0x9B37;
         public const uint PunishingChain = 0x9BCE;
+        public const uint FusesOfFury = 0x93FF;
+        public const uint FuryMurderousMist = 0x9BD7;
+        public const uint FuryCloneLariatFirstRight = 0x9BD8;
+        public const uint FuryCloneLariatFirstLeft = 0x9BDA;
+        public const uint FuryCloneLariatSecondRight = 0x9BE9;
+        public const uint FuryCloneLariatSecondLeft = 0x9BEB;
+        public const uint FuryLariatComboFirstRight = 0x9BED;
+        public const uint FuryLariatComboFirstLeft = 0x9BEE;
+        public const uint FuryLariatComboSecondRight = 0x9BEF;
+        public const uint FuryLariatComboSecondLeft = 0x9BF0;
         public const uint Fusefield = 0x93EE;
         public const uint BombarianFlame = 0x93EF;
         public const uint ManaExplosion = 0x93F3;

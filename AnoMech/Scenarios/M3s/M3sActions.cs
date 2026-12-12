@@ -152,6 +152,22 @@ public static class M3sActions
         DeathExplanation = "the clones charge back with the same fist: the quarter both first Lariats hit is safe",
     };
 
+    // -- Fuses of Fury: Tag Team again, with everyone also chained to Brute Bomber's Murderous Mist --
+
+    public static readonly EnemyAction FuryFirstCloneLariatRight = CloneLariat(ActionId.FuryLariatComboFirstRight, Designations.ChainedToFirstClone, Designations.ChainedToSecondClone);
+    public static readonly EnemyAction FuryFirstCloneLariatLeft = CloneLariat(ActionId.FuryLariatComboFirstLeft, Designations.ChainedToFirstClone, Designations.ChainedToSecondClone);
+    public static readonly EnemyAction FurySecondCloneLariatRight = CloneLariat(ActionId.FuryLariatComboFirstRight, Designations.ChainedToSecondClone, Designations.ChainedToFirstClone);
+    public static readonly EnemyAction FurySecondCloneLariatLeft = CloneLariat(ActionId.FuryLariatComboFirstLeft, Designations.ChainedToSecondClone, Designations.ChainedToFirstClone);
+    public static readonly EnemyAction FuryLariatComboReturnRight = LariatReturn(ActionId.FuryLariatComboSecondRight);
+    public static readonly EnemyAction FuryLariatComboReturnLeft = LariatReturn(ActionId.FuryLariatComboSecondLeft);
+
+    // UNVERIFIED: a quarter cone behind Brute Bomber, as BossMod draws it; the sheet says only "cone".
+    public static readonly EnemyAction FuryMurderousMist = new(ActionId.FuryMurderousMist)
+    {
+        Area = new() { Size = System.MathF.PI / 4f },
+        Effects = [Damage()],
+    };
+
     // -- Fusefield: a spark that meets a player bursts for everyone --
 
     // UNVERIFIED: the vulnerability's length.
