@@ -13,6 +13,7 @@ public static class M4sConstants
         public const uint WickedThunder = 17322;
         public const uint WickedThunderSecond = 17326;
         public const uint WickedReplica = 17323;
+        public const uint Electromine = 17325;
     }
 
     public static class BNpcNameId
@@ -20,6 +21,7 @@ public static class M4sConstants
         public const uint WickedThunder = 13057;
         public const uint WickedThunderSecond = 13058;
         public const uint WickedReplica = 13562;
+        public const uint Electromine = 13060;
     }
 
     public static class StatusId
@@ -32,6 +34,17 @@ public static class M4sConstants
 
     public static class ActionId
     {
+        public const uint ElectropeEdge = 0x95C5;
+        public const uint ElectropeEdgeWitchgleam = 0x95C6;
+        public const uint Witchgleam = 0x95C7;
+        public const uint SymphonyFantastique = 0x95C8;
+        public const uint Spark = 0x95C9;
+        public const uint SparkTwo = 0x95CA;
+        public const uint SidewiseSparkLeft = 0x95EC;
+        public const uint SidewiseSparkRight = 0x95ED;
+        public const uint FourStar = 0x95D0;
+        public const uint EightStar = 0x95D1;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;

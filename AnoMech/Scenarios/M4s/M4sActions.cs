@@ -49,6 +49,49 @@ public static class M4sActions
         DeathExplanation = "Forked Lightning goes off round its holder: stand clear of them",
     };
 
+    // -- Electrope Edge --
+
+    public static readonly EnemyAction Witchgleam = new(ActionId.Witchgleam)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Witchgleam fires from Wicked Thunder at the electromines on the diagonals; stand on a cardinal",
+    };
+
+    public static readonly EnemyAction Spark = new(ActionId.Spark)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "an electromine hit once by Witchgleam bursts over its own square",
+    };
+
+    public static readonly EnemyAction SparkTwo = new(ActionId.SparkTwo)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "an electromine hit twice by Witchgleam bursts over its whole quarter",
+    };
+
+    public static readonly EnemyAction SidewiseSparkLeft = SidewiseSpark(ActionId.SidewiseSparkLeft);
+    public static readonly EnemyAction SidewiseSparkRight = SidewiseSpark(ActionId.SidewiseSparkRight);
+
+    private static EnemyAction SidewiseSpark(uint actionId) => new(actionId)
+    {
+        Area = new() { Size = System.MathF.PI / 2f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Sidewise Spark cleaves half the arena",
+    };
+
+    // UNVERIFIED: the vulnerability's length.
+    public static readonly EnemyAction FourStar = new(ActionId.FourStar)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(2)), ApplyStatus(StatusId.MagicVulnerabilityUp, 2f)],
+        DeathExplanation = "Four Star is a pair stack on each support: one partner each",
+    };
+
+    public static readonly EnemyAction EightStar = new(ActionId.EightStar)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 2f)],
+        DeathExplanation = "Eight Star is a spread",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)
