@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using AnoMech.Core.Game;
+using AnoMech.Core.Game.Ai;
+using AnoMech.Core.Game.Party;
+using AnoMech.Core.Scenarios.Rolls;
+using AnoMech.Core.SimObjects;
+
+namespace AnoMech.Scenarios.M2s.Venom;
+
+public sealed class M2sVenomAi : IScenarioAi<Rolls<M2sVenomRolls>>
+{
+    public string Name => "Supports cardinals, DPS intercardinals; partners stack on the intercardinals";
+
+    private const float SupportSpreadRadius = 8f;
+    private const float DpsSpreadRadius = 14f;
+    private const float PairRadius = 12f;
+    private const float HugRadius = 2f;
+    private const float FlankX = 11f;
+    private const float MoveInBefore = 4.5f;
+    private const float MoveOutAfter = 0.2f;
+
+    private static readonly Dictionary<PartyRole, float> SpreadBearing = new()
+    {
+        [PartyRole.MainTank] = 0f, [PartyRole.OffTank] = 90f, [PartyRole.ShieldHealer] = 180f, [PartyRole.RegenHealer] = 270f,
+        [PartyRole.MeleeDpsA] = 315f, [PartyRole.MeleeDpsB] = 45f, [PartyRole.CasterDps] = 135f, [PartyRole.PhysRangedDps] = 225f,
+    };
+
+    private static readonly Dictionary<PartyRole, float> PairBearing = new()
+    {
+        [PartyRole.MainTank] = 315f, [PartyRole.MeleeDpsA] = 315f,
+        [PartyRole.OffTank] = 45f, [PartyRole.MeleeDpsB] = 45f,
+        [PartyRole.ShieldHealer] = 135f, [PartyRole.CasterDps] = 135f,
+        [PartyRole.RegenHealer] = 225f, [PartyRole.PhysRangedDps] = 225f,
+    };
+
+    public void Run(Rolls<M2sVenomRolls> rolls, SimWorld world)
+    {
+        var ai = new AiManager(world);
+        ai.Move(1f, () => ByRole(role => OnBearing(SpreadBearing[role], 5f)));
+        DodgeThenRelease(ai, M2sVenomScenario.FirstPatternAt, rolls.FirstPattern, rolls.FirstVenom);
+        DodgeThenRelease(ai, M2sVenomScenario.SecondPatternAt, rolls.SecondPattern, rolls.SecondVenom);
+    }
+
+    private static void DodgeThenRelease(AiManager ai, float patternAt, SpearPattern pattern, StoredVenom venom)
+    {
+        var resolves = patternAt + M2sVenomScenario.PatternResolvesAfter;
+        ai.Move(resolves - MoveInBefore, () => ByRole(role => SafeFrom(pattern, role)), jitter: 0.2f);
+        ai.Move(resolves + MoveOutAfter, () => ByRole(role => ReleaseSpot(venom, role)), jitter: 0.2f, sprint: true);
+    }
+
+    private static Vector3 SafeFrom(SpearPattern pattern, PartyRole role)
+    {
+        var bearing = SpreadBearing[role];
+        if (pattern == SpearPattern.Twist) return OnBearing(bearing, HugRadius);
+        var east = bearing is > 0f and < 180f || role == PartyRole.MainTank;
+        var spot = OnBearing(bearing, 4f);
+        return new Vector3(east ? FlankX : -FlankX, 0f, spot.Z);
+    }
+
+    private static Vector3 ReleaseSpot(StoredVenom venom, PartyRole role)
+        => venom.OnEveryone
+            ? OnBearing(SpreadBearing[role], role.IsDps() ? DpsSpreadRadius : SupportSpreadRadius)
+            : OnBearing(PairBearing[role], PairRadius);
+
+    private static Vector3 OnBearing(float degrees, float radius)
+    {
+        var r = degrees * MathF.PI / 180f;
+        return new Vector3(MathF.Sin(r), 0f, -MathF.Cos(r)) * radius;
+    }
+
+    private static IAiMove ByRole(Func<PartyRole, Vector3> at) =>
+        AiMove.Create(Enum.GetValues<PartyRole>().Select(role => (Vector2?)new Vector2(at(role).X, at(role).Z)).ToArray()).NaturalOrder();
+}

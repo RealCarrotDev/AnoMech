@@ -10,6 +10,8 @@ using AnoMech.Scenarios.Fru.P2DiamondDust;
 using AnoMech.Scenarios.M1s.Mouser;
 using AnoMech.Scenarios.M1s.QuadrupleCrossing;
 using AnoMech.Scenarios.M1s.Soulshade;
+using AnoMech.Scenarios.M2s.StageCombo;
+using AnoMech.Scenarios.M2s.Venom;
 using AnoMech.Scenarios.Fru.P2LightRampant;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
@@ -121,5 +123,7 @@ public sealed class ScenarioCatalog
         new M1sQuadrupleCrossingScenario(),
         new M1sSoulshadeScenario(),
         new M1sMouserScenario(),
+        new M2sVenomScenario(),
+        new M2sStageComboScenario(),
     ]);
 }

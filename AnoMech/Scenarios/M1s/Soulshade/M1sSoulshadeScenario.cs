@@ -68,7 +68,6 @@ public sealed class M1sSoulshadeScenario : IScenario<M1sSoulshadeRolls>
             Placement: new Placement(Vector3.Zero, 0f)));
     }
 
-    // UNVERIFIED: the Soulshade's BNpcBase; Copy Cat's shares Black Cat's model.
     private void SpawnSoulshades()
     {
         cardinalShade = SpawnShade(ShadePlacement(rolls.CardinalShadeBearing, CardinalShadeRadius, rolls.CardinalShadeFacingBearing));
@@ -77,7 +76,7 @@ public sealed class M1sSoulshadeScenario : IScenario<M1sSoulshadeRolls>
 
     private SimEnemy? SpawnShade(Placement placement)
         => world.SpawnEnemy(new EnemySpawnConfig(
-            BNpcBaseId: BNpcBaseId.CopyCat,
+            BNpcBaseId: BNpcBaseId.Soulshade,
             NameId: BNpcNameId.Soulshade,
             Level: Level,
             EnemyList: EnemyListMode.Never,

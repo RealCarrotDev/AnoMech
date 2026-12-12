@@ -47,6 +47,7 @@ public static class M1sConstants
     {
         public const uint BlackCat = 17193;
         public const uint CopyCat = 17194;
+        public const uint Soulshade = 17196;
     }
 
     public static class BNpcNameId
