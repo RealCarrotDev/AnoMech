@@ -53,6 +53,12 @@ public static class M1sConstants
     {
         public const uint BlackCat = 12686;
         public const uint CopyCat = 13071;
+        public const uint Soulshade = 13072;
+    }
+
+    public static class StatusId
+    {
+        public const ushort SlashingResistanceDown = 3130;
     }
 
     public static class LockonId
@@ -88,5 +94,30 @@ public static class M1sConstants
         public const uint ImpactLaunch = 0x9953;
         public const uint ImpactSmash = 0x9954;
         public const uint GrimalkinGale = 0x9B84;
+
+        public const uint QuadrupleCrossing = 0x943C;
+        public const uint QuadrupleCrossingSecond = 0x943D;
+        public const uint QuadrupleCrossingThird = 0x943E;
+        public const uint QuadrupleCrossingCone = 0x943F;
+        public const uint QuadrupleCrossingLateCone = 0x9440;
+
+        public const uint NineLives = 0x9461;
+        public const uint Soulshade = 0x9462;
+        public const uint OneTwoPawRightLeft = 0x9436;
+        public const uint OneTwoPawRightFirst = 0x9437;
+        public const uint OneTwoPawLeftSecond = 0x9438;
+        public const uint OneTwoPawLeftRight = 0x9439;
+        public const uint OneTwoPawRightSecond = 0x943A;
+        public const uint OneTwoPawLeftFirst = 0x943B;
+        public const uint SoulshadeOneTwoPawRightLeft = 0x9464;
+        public const uint SoulshadeOneTwoPawRightFirst = 0x9465;
+        public const uint SoulshadeOneTwoPawLeftSecond = 0x9466;
+        public const uint SoulshadeOneTwoPawLeftRight = 0x9467;
+        public const uint SoulshadeOneTwoPawRightSecond = 0x9468;
+        public const uint SoulshadeOneTwoPawLeftFirst = 0x9469;
+        public const uint QuadrupleSwipe = 0x945D;
+        public const uint QuadrupleSwipeStack = 0x945E;
+        public const uint DoubleSwipe = 0x945F;
+        public const uint DoubleSwipeStack = 0x9460;
     }
 }
