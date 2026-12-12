@@ -20,10 +20,12 @@ public sealed record PawOrder(string Label, bool LeftFirst,
         ActionId.SoulshadeOneTwoPawRightLeft, M1sActions.SoulshadeOneTwoPawRightFirst, M1sActions.SoulshadeOneTwoPawLeftSecond);
 }
 
-public sealed record Swipe(string Label, uint BossCast, EnemyAction Stack) : IRollValue
+public sealed record Swipe(string Label, uint BossCast, EnemyAction Stack, uint ShadeCast, EnemyAction ShadeStack) : IRollValue
 {
-    public static readonly Swipe Quadruple = new("Quadruple Swipe (pairs)", ActionId.QuadrupleSwipe, M1sActions.QuadrupleSwipeStack);
-    public static readonly Swipe Double = new("Double Swipe (light parties)", ActionId.DoubleSwipe, M1sActions.DoubleSwipeStack);
+    public static readonly Swipe Quadruple = new("Quadruple Swipe (pairs)", ActionId.QuadrupleSwipe, M1sActions.QuadrupleSwipeStack,
+        ActionId.ShadeQuadrupleSwipe, M1sActions.ShadeQuadrupleSwipeStack);
+    public static readonly Swipe Double = new("Double Swipe (light parties)", ActionId.DoubleSwipe, M1sActions.DoubleSwipeStack,
+        ActionId.ShadeDoubleSwipe, M1sActions.ShadeDoubleSwipeStack);
 }
 
 // Nine Lives keeps the boss's One-two Paw for the two Soulshades, one on a cardinal and one on an
@@ -44,6 +46,8 @@ public sealed class M1sSoulshadeRolls : RollsDefinition<M1sSoulshadeRolls>
     public static readonly Roll<Swipe> SwipeKind = Roll.AnyOf<Swipe>().Ui("Swipe");
 
     public static readonly Roll<RoleGroup> QuadrupleSwipeGroup = Roll.SupportsOrDps().Ui("Quadruple Swipe on");
+
+    public static readonly Roll<bool> LeapsLeft = Roll.Bool().Ui("Leaping Quadruple Crossing to the left");
 }
 
 public static class M1sSoulshadeRollsExtensions
@@ -53,6 +57,7 @@ public static class M1sSoulshadeRollsExtensions
         public PawOrder Paw => rolls.Get(Paw);
         public Swipe SwipeKind => rolls.Get(SwipeKind);
         public RoleGroup QuadrupleSwipeGroup => rolls.Get(QuadrupleSwipeGroup);
+        public bool LeapsLeft => rolls.Get(LeapsLeft);
         public float CardinalShadeBearing => rolls.Get(CardinalShade).RadiansFromNorth;
 
         public float IntercardinalShadeBearing

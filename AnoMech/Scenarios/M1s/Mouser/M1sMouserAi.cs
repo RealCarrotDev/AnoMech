@@ -10,15 +10,18 @@ using static AnoMech.Scenarios.M1s.M1sConstants;
 
 namespace AnoMech.Scenarios.M1s.Mouser;
 
-public sealed class M1sMouserAi : IScenarioAi<Rolls<M1sMouserRolls>>
+public sealed class M1sMouserAi(MouserTimings timings, bool second) : IScenarioAi<Rolls<M1sMouserRolls>>
 {
-    public string Name => "Stack south middle, launch within the tile, light parties into the rebuilt corners";
+    public string Name => second
+        ? "Stack south middle, launch within the tile, nails tanks-healers-DPS, light parties into the rebuilt corners"
+        : "Stack south middle, launch within the tile, light parties into the rebuilt corners";
 
     private const int SouthwestMiddle = 0x09;
     private const int SoutheastMiddle = 0x0A;
     private static readonly float[] KnockbackBearings = [10f, 35f, 60f, 80f];
     private const float KnockbackStartRadius = 3f;
     private const float LaunchRunUp = 5f;
+    private const float NailsSpreadDegrees = 25f;
 
     private static readonly PartyRole[] FirstLightParty =
         [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.PhysRangedDps];
@@ -34,17 +37,18 @@ public sealed class M1sMouserAi : IScenarioAi<Rolls<M1sMouserRolls>>
             ai.Move(time, () => Everyone(Floor.Center(tile)));
 
         var freshTiles = TilesLeftFreshAfterMouser();
-        for (var i = 0; i < M1sMouserScenario.EviscerateAt.Length; i++)
+        for (var i = 0; i < timings.EviscerateAt.Length; i++)
         {
             var target = rolls.EviscerateTargets[i];
             var landing = freshTiles[i];
             var launches = rolls.Variants[i].Launches;
-            var moveAt = M1sMouserScenario.EviscerateAt[i] + 0.2f;
-            ai.Move(moveAt, () => ByRole(role => role == target ? null : Floor.Center(StackTileAwayFrom(landing))));
+            var moveAt = timings.EviscerateAt[i] + 0.2f;
+            var nails = second && rolls.Specials[i].IsNails;
+            ai.Move(moveAt, () => ByRole(role => role == target ? null : nails ? NailsSpot(StackTileAwayFrom(landing), role) : Floor.Center(StackTileAwayFrom(landing))));
             ai.Move(moveAt, () => ByRole(role => role == target ? LaunchStart(landing, launches) : null), jitter: 0.1f, facing: MathF.PI / 4f);
         }
 
-        ai.Move(84f, () => ByRole(role => KnockbackSpot(role, KnockbackStartRadius)), jitter: 0.05f);
+        ai.Move(timings.ShockwaveAt - 11.89f, () => ByRole(role => KnockbackSpot(role, KnockbackStartRadius)), jitter: 0.05f);
     }
 
     private IEnumerable<(float Time, int Tile)> MouserStackMoves()
@@ -92,6 +96,15 @@ public sealed class M1sMouserAi : IScenarioAi<Rolls<M1sMouserRolls>>
         var west = rolls.Corners.Northwest ? -1f : 1f;
         var spot = new Vector3(west * MathF.Cos(bearing), 0f, -MathF.Sin(bearing)) * radius;
         return first ? spot : -spot;
+    }
+
+    private static Vector3 NailsSpot(int tile, PartyRole role)
+    {
+        var centre = Floor.Center(tile);
+        var bearing = MathF.Atan2(centre.X, centre.Z);
+        var offset = role.IsTank() ? -NailsSpreadDegrees : role.IsDps() ? NailsSpreadDegrees : 0f;
+        var theta = bearing + offset * MathF.PI / 180f;
+        return new Vector3(MathF.Sin(theta), 0f, MathF.Cos(theta)) * centre.Length();
     }
 
     private static IAiMove Everyone(Vector3 spot) => ByRole(_ => spot);

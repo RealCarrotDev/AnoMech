@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Numerics;
 using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
@@ -104,4 +106,98 @@ public static class M1sActions
         Effects = [Damage(split: Stack(4))],
         DeathExplanation = "Double Swipe is taken by a light party of four",
     };
+
+    public static readonly EnemyAction ShadeQuadrupleSwipeStack = QuadrupleSwipeStack with { ActionId = ActionId.ShadeQuadrupleSwipeStack };
+    public static readonly EnemyAction ShadeDoubleSwipeStack = DoubleSwipeStack with { ActionId = ActionId.ShadeDoubleSwipeStack };
+
+    // -- Leaping: the same cones and cleaves, ten yalms to the caster's left or right --
+
+    public static readonly EnemyAction LeapingQuadrupleCrossingCone = QuadrupleCrossingCone with { ActionId = ActionId.LeapingQuadrupleCrossingCone };
+    public static readonly EnemyAction LeapingQuadrupleCrossingLateCone = QuadrupleCrossingCone with { ActionId = ActionId.LeapingQuadrupleCrossingLateCone };
+    public static readonly EnemyAction ShadeLeapingQuadrupleCrossingCone = QuadrupleCrossingCone with { ActionId = ActionId.ShadeLeapingQuadrupleCrossingCone };
+    public static readonly EnemyAction ShadeLeapingQuadrupleCrossingLateCone = QuadrupleCrossingCone with { ActionId = ActionId.ShadeLeapingQuadrupleCrossingLateCone };
+
+    public static readonly EnemyAction LeapingOneTwoPawRightFirst = Cleave(ActionId.LeapingOneTwoPawCleaveRightFirst, -LeftOfFacing);
+    public static readonly EnemyAction LeapingOneTwoPawLeftSecond = Cleave(ActionId.LeapingOneTwoPawCleaveLeftSecond, LeftOfFacing);
+    public static readonly EnemyAction LeapingOneTwoPawLeftFirst = Cleave(ActionId.LeapingOneTwoPawCleaveLeftFirst, LeftOfFacing);
+    public static readonly EnemyAction LeapingOneTwoPawRightSecond = Cleave(ActionId.LeapingOneTwoPawCleaveRightSecond, -LeftOfFacing);
+    public static readonly EnemyAction ShadeLeapingOneTwoPawRightFirst = Cleave(ActionId.ShadeLeapingOneTwoPawCleaveRightFirst, -LeftOfFacing);
+    public static readonly EnemyAction ShadeLeapingOneTwoPawLeftSecond = Cleave(ActionId.ShadeLeapingOneTwoPawCleaveLeftSecond, LeftOfFacing);
+    public static readonly EnemyAction ShadeLeapingOneTwoPawLeftFirst = Cleave(ActionId.ShadeLeapingOneTwoPawCleaveLeftFirst, LeftOfFacing);
+    public static readonly EnemyAction ShadeLeapingOneTwoPawRightSecond = Cleave(ActionId.ShadeLeapingOneTwoPawCleaveRightSecond, -LeftOfFacing);
+
+    // A line from Black Cat through each healer, shared by their light party.
+    public static readonly EnemyAction TempestuousTearLine = new(ActionId.TempestuousTearLine)
+    {
+        Effects = [Damage(split: Stack(4))],
+        DeathExplanation = "Tempestuous Tear is a line stack: the healer's light party lines up behind them",
+    };
+
+    public static readonly EnemyAction NailchipperSpread = new(ActionId.NailchipperSpread)
+    {
+        Effects = [On(OnlyCastTarget, Damage()), On(ExceptCastTarget, Damage(Lethal))],
+        DeathExplanation = "stood in another player's Nailchipper",
+    };
+
+    // -- Mouser 2 --
+
+    public static readonly EnemyAction OvershadowLine = new(ActionId.OvershadowLine)
+    {
+        Effects = [Damage(split: Stack(6))],
+        DeathExplanation = "Overshadow is a line stack for everyone not being launched",
+    };
+
+    // UNVERIFIED: the cone's width and how long its vulnerability lasts.
+    public static readonly EnemyAction SplinteringNailsCone = new(ActionId.SplinteringNailsCone)
+    {
+        Area = new() { Size = MathF.PI / 12f },
+        Effects = [Damage(VulnerableTo(StatusId.SlashingResistanceDown)), ApplyStatus(StatusId.SlashingResistanceDown, 3f)],
+        DeathExplanation = "took two Splintering Nails cones: each role stands apart, looking out from Black Cat",
+    };
+
+    // -- Raining Cats --
+
+    // UNVERIFIED: the cone's width and how long its vulnerability lasts.
+    public static readonly EnemyAction RainingCatsCone = new(ActionId.RainingCatsCone)
+    {
+        Area = new() { Size = 35f * MathF.PI / 180f },
+        Effects = [Damage(VulnerableTo(StatusId.SlashingResistanceDown)), ApplyStatus(StatusId.SlashingResistanceDown, 30f)],
+        DeathExplanation = "took a second Raining Cats tether cone; each player takes the tether once",
+    };
+
+    public static readonly EnemyAction RainingCatsStack = new(ActionId.RainingCatsStack)
+    {
+        Effects = [Damage(split: Stack(3))],
+        DeathExplanation = "the stacks fall on whoever is nearest and furthest from Black Cat; three share each",
+    };
+
+    // -- Predaceous Pounce --
+
+    public static readonly EnemyAction PredaceousPounceFirstImpact = new(ActionId.PredaceousPounceFirstImpact)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "stood where Copy Cat landed",
+    };
+
+    public static readonly EnemyAction PredaceousPounceImpact = PredaceousPounceFirstImpact with { ActionId = ActionId.PredaceousPounceImpact };
+
+    public static readonly IReadOnlyList<EnemyAction> PounceChargesA = PounceCharges(PouncePathA);
+    public static readonly IReadOnlyList<EnemyAction> PounceChargesB = PounceCharges(PouncePathB);
+
+    private static List<EnemyAction> PounceCharges(Vector2[] path)
+    {
+        var charges = new List<EnemyAction>();
+        var from = PounceStart;
+        foreach (var to in path)
+        {
+            charges.Add(new(charges.Count == 0 ? ActionId.PredaceousPounceFirstCharge : ActionId.PredaceousPounceCharge)
+            {
+                Area = new() { Size = Vector2.Distance(from, to) },
+                Effects = [Damage(Lethal)],
+                DeathExplanation = "stood in Copy Cat's path between two landings",
+            });
+            from = to;
+        }
+        return charges;
+    }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using AnoMech.Core.Game;
 using AnoMech.Core.Game.Ai;
@@ -14,7 +15,9 @@ namespace AnoMech.Scenarios.M1s.Soulshade;
 
 // M1S Nine Lives into Soulshade: Black Cat's One-two Paw swipes one half of the room then the other,
 // Nine Lives keeps it, and the two Soulshades repeat it each along its own facing while Black Cat
-// adds Quadruple Swipe (pair stacks) or Double Swipe (light-party stacks on the healers).
+// adds Quadruple Swipe (pair stacks) or Double Swipe (light-party stacks on the healers). Black Cat
+// then hands that Swipe to a new Soulshade and leaps ten yalms aside into Quadruple Crossing; the
+// Swipe goes off again as the last cones land.
 public sealed class M1sSoulshadeScenario : IScenario<M1sSoulshadeRolls>
 {
     public string Name => "Soulshade";
@@ -28,6 +31,12 @@ public sealed class M1sSoulshadeScenario : IScenario<M1sSoulshadeRolls>
     // UNVERIFIED: where the Soulshades stand; one cardinal, the other on a corner of the middle tiles.
     public const float CardinalShadeRadius = 10f;
     public const float IntercardinalShadeRadius = 14.14f;
+    public const float LeapAt = 57.30f;
+    public const float LeapingConesAt = 58.10f;
+    public const float LeapingConesEvery = 2.90f;
+    public const float StoredSwipeAt = 61.90f;
+    private const float LateConesAfter = 4.33f;
+    private const float LeapDistance = 10f;
 
     private SimWorld world = null!;
     private Rolls<M1sSoulshadeRolls> rolls = null!;
@@ -53,6 +62,15 @@ public sealed class M1sSoulshadeScenario : IScenario<M1sSoulshadeRolls>
         world.Events.Add(ShadePawAt, () => ShadeSwipes(intercardinalShade));
         world.Events.Add(SwipeAt, () => blackCat?.Cast(rolls.SwipeKind.BossCast, animationLock: 1.1f));
         world.Events.Add(SwipeAt, SwipeStacks);
+        world.Events.Add(46.20f, () => blackCat?.Cast(ActionId.Soulshade, animationLock: 1.1f));
+        world.Events.Add(51.20f, () => blackCat?.Cast(rolls.LeapsLeft ? ActionId.LeapingQuadrupleCrossingLeft : ActionId.LeapingQuadrupleCrossingRight, animationLock: 1.1f));
+        world.Events.Add(LeapAt, () => blackCat?.TeleportTo(new Placement(LeapSpot(rolls.LeapsLeft), 0f)));
+        world.Events.Add(LeapingConesAt, LeapingConesAtTheNearestFour);
+        world.Events.Add(LeapingConesAt + 1.31f, () => blackCat?.Cast(ActionId.LeapingQuadrupleCrossingSecond, animationLock: 1.1f));
+        world.Events.Add(LeapingConesAt + LeapingConesEvery, LeapingConesAtTheNearestFour);
+        world.Events.Add(LeapingConesAt + 4.29f, () => blackCat?.Cast(ActionId.LeapingQuadrupleCrossingSecond, animationLock: 1.1f));
+        world.Events.Add(LeapingConesAt + 7.28f, () => blackCat?.Cast(ActionId.LeapingQuadrupleCrossingThird, animationLock: 1.1f));
+        world.Events.Add(StoredSwipeAt, StoredSwipeStacks);
     }
 
     public static Placement ShadePlacement(float bearing, float radius, float facingBearing)
@@ -95,5 +113,35 @@ public sealed class M1sSoulshadeScenario : IScenario<M1sSoulshadeRolls>
         foreach (var role in rolls.SwipeTargets)
             if (world.Party.Get(role) is { } target && target.IsAlive())
                 blackCat?.CastFromHelper(rolls.SwipeKind.Stack, target, at: target.Placement());
+    }
+
+    // Black Cat faces south here, so her left is east.
+    public static Vector3 LeapSpot(bool left) => new(left ? LeapDistance : -LeapDistance, 0f, 0f);
+
+    // Each cone set goes off again, telegraphed, a little over four seconds later.
+    private void LeapingConesAtTheNearestFour()
+    {
+        var origin = new Placement(LeapSpot(rolls.LeapsLeft), 0f);
+        var aims = world.Party.ActiveMembers()
+            .Where(m => m.IsAlive())
+            .OrderBy(m => Vector3.Distance(m.Position, origin.Position))
+            .Take(4)
+            .Select(m => origin.Face(m.Position))
+            .ToList();
+        foreach (var aim in aims)
+            blackCat?.CastFromHelper(M1sActions.LeapingQuadrupleCrossingCone, at: aim);
+        world.Events.Add(LateConesAfter, () =>
+        {
+            foreach (var aim in aims)
+                blackCat?.CastFromHelper(M1sActions.LeapingQuadrupleCrossingLateCone, at: aim);
+        });
+    }
+
+    // The Soulshade Black Cat made keeps the Swipe and lets it go as the last cones land.
+    private void StoredSwipeStacks()
+    {
+        foreach (var role in rolls.SwipeTargets)
+            if (world.Party.Get(role) is { } target && target.IsAlive())
+                blackCat?.CastFromHelper(rolls.SwipeKind.ShadeStack, target, at: target.Placement());
     }
 }

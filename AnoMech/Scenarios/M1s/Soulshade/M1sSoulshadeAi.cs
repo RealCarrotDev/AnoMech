@@ -12,7 +12,7 @@ namespace AnoMech.Scenarios.M1s.Soulshade;
 
 public sealed class M1sSoulshadeAi : IScenarioAi<Rolls<M1sSoulshadeRolls>>
 {
-    public string Name => "Dodge to the shared safe corner, then spread stacks into the opposite one";
+    public string Name => "Dodge to the shared safe corner, stack, then supports bait the leap first";
 
     private const float FirstSwipeLands = 5.85f;
     private const float SafeMargin = 1.5f;
@@ -21,6 +21,9 @@ public sealed class M1sSoulshadeAi : IScenarioAi<Rolls<M1sSoulshadeRolls>>
     private const float LightPartyOffset = 6f;
     private const float StackClamp = 12f;
     private const float CandidateReach = 18f;
+    private const float LeapBaitRadius = 2.5f;
+    private const float LeapWaitRadius = 7f;
+    private const float LeapSwipeRadius = 6f;
 
     private static readonly PartyRole[] FirstLightParty =
         [PartyRole.MainTank, PartyRole.RegenHealer, PartyRole.MeleeDpsA, PartyRole.PhysRangedDps];
@@ -35,11 +38,16 @@ public sealed class M1sSoulshadeAi : IScenarioAi<Rolls<M1sSoulshadeRolls>>
         ai.Move(0.5f, () => Everyone(new Vector3(-6f * bossSide, 0f, 0f)));
         ai.Move(M1sSoulshadeScenario.BossPawAt + FirstSwipeLands, () => Everyone(new Vector3(6f * bossSide, 0f, 0f)));
 
-var (firstSpot, secondSpot) = SafeSpots();
+        var (firstSpot, secondSpot) = SafeSpots();
         var stacks = StackSpotsAround(secondSpot);
         ai.Move(21f, () => Everyone(firstSpot));
         ai.Move(M1sSoulshadeScenario.ShadePawAt + FirstSwipeLands, () => Everyone(secondSpot), sprint: true);
         ai.Move(M1sSoulshadeScenario.ShadePawAt + SecondSwipeLands, () => ByRole(role => stacks[StackOf(role)]), jitter: 0.2f);
+
+        var leap = M1sSoulshadeScenario.LeapSpot(rolls.LeapsLeft);
+        ai.Move(46f, () => ByRole(role => role.IsDps() ? AroundLeap(leap, role, 0f, LeapWaitRadius) : AroundLeap(leap, role, 45f, LeapBaitRadius)));
+        ai.Move(M1sSoulshadeScenario.LeapingConesAt + 0.2f, () => ByRole(role => role.IsDps() ? AroundLeap(leap, role, 45f, LeapBaitRadius) : AroundLeap(leap, role, 0f, LeapWaitRadius)));
+        ai.Move(M1sSoulshadeScenario.LeapingConesAt + M1sSoulshadeScenario.LeapingConesEvery + 0.2f, () => ByRole(role => StoredSwipeSpot(leap, role)));
     }
 
     private float FirstSide => rolls.Paw.LeftFirst ? MathF.PI / 2f : -MathF.PI / 2f;
@@ -88,6 +96,19 @@ var (firstSpot, secondSpot) = SafeSpots();
         if (targets.Length == 2)
             return FirstLightParty.Contains(role) ? 0 : 1;
         return (int)role % 4;
+    }
+
+    private static Vector3 AroundLeap(Vector3 leap, PartyRole role, float offsetDegrees, float radius)
+    {
+        var theta = (offsetDegrees + (int)role % 4 * 90f) * MathF.PI / 180f;
+        return leap + new Vector3(MathF.Sin(theta), 0f, -MathF.Cos(theta)) * radius;
+    }
+
+    private Vector3 StoredSwipeSpot(Vector3 leap, PartyRole role)
+    {
+        if (rolls.SwipeTargets.Length != 2) return AroundLeap(leap, role, 0f, LeapSwipeRadius);
+        var north = FirstLightParty.Contains(role);
+        return leap + new Vector3(0f, 0f, north ? -LeapSwipeRadius : LeapSwipeRadius);
     }
 
     private static IAiMove Everyone(Vector3 spot) => ByRole(_ => spot);

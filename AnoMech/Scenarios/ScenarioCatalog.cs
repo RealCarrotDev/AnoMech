@@ -7,8 +7,11 @@ using AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P6WrothFlames;
 using AnoMech.Scenarios.Dsr.P7ExaflaresEdge;
 using AnoMech.Scenarios.Fru.P2DiamondDust;
+using AnoMech.Scenarios.M1s.LeapingShades;
 using AnoMech.Scenarios.M1s.Mouser;
+using AnoMech.Scenarios.M1s.PredaceousPounce;
 using AnoMech.Scenarios.M1s.QuadrupleCrossing;
+using AnoMech.Scenarios.M1s.RainingCats;
 using AnoMech.Scenarios.M1s.Soulshade;
 using AnoMech.Scenarios.M2s.StageCombo;
 using AnoMech.Scenarios.M2s.Venom;
@@ -135,7 +138,11 @@ public sealed class ScenarioCatalog
         new UcobP5ExaflaresScenario(),
         new M1sQuadrupleCrossingScenario(),
         new M1sSoulshadeScenario(),
+        new M1sLeapingShadesScenario(),
         new M1sMouserScenario(),
+        new M1sMouserTwoScenario(),
+        new M1sRainingCatsScenario(),
+        new M1sPredaceousPounceScenario(),
         new M2sVenomScenario(),
         new M2sStageComboScenario(),
         new M3sLariatDiveScenario(),

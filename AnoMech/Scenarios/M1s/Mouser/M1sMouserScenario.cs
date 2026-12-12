@@ -20,20 +20,29 @@ namespace AnoMech.Scenarios.M1s.Mouser;
 // Eviscerate: a smash where they stand or an uppercut a tile's length forward, a plus over the
 // target's row and column, and an Impact that cracks the tile they end on, or breaks it if it
 // already was. Shockwave knocks everyone out from the centre as the tiles by two opposite corners
-// rebuild first, and Grimalkin Gale spreads.
-public sealed class M1sMouserScenario : IScenario<M1sMouserRolls>
+// rebuild first, and Grimalkin Gale spreads. The second Mouser adds Splintering Nails or Overshadow
+// to each Elevate and Eviscerate.
+public class M1sMouserScenario : IScenario<M1sMouserRolls>
 {
-    public string Name => "Mouser";
+    private readonly bool second;
+
+    public M1sMouserScenario() : this(false) { }
+
+    protected M1sMouserScenario(bool second) => this.second = second;
+
+    public string Name => second ? "Mouser 2" : "Mouser";
+
+    public MouserTimings Timings => second ? MouserTimings.Second : MouserTimings.First;
     public IPhase Phase => M1sZone.BlackCat;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new M1sMouserAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new M1sMouserAi(Timings, second)];
 
     public static readonly float[] TelegraphAt = [2.05f, 3.11f, 4.09f, 5.12f, 6.09f, 7.12f, 8.10f, 9.12f, 10.10f, 11.12f];
     public static readonly float[] HitAt = [13.44f, 14.46f, 15.44f, 16.47f, 17.45f, 18.48f, 19.46f, 20.48f, 21.46f, 22.44f];
-    public static readonly float[] EviscerateAt = [37.24f, 48.38f, 59.55f, 70.73f];
-    public const float ShockwaveAt = 95.89f;
-    public const float GrimalkinGaleAt = 101.72f;
 
+    private const float SpecialCastAfter = 4.10f;
+    private const float SplinteringNailsAfter = 8.83f;
+    private const float OvershadowAfter = 9.30f;
     private const float CloneSlipsBehind = 7.5f;
     private const float EviscerateHits = 7.97f;
     private const float CloneShockwaveAfter = 8.82f;
@@ -41,8 +50,6 @@ public sealed class M1sMouserScenario : IScenario<M1sMouserRolls>
     private const float SmashImpactAfterShockwave = 0.57f;
     // UNVERIFIED: how long a broken middle tile takes to rebuild during Mouser, and the rebuilds at Shockwave.
     private const float MouserQuickRebuild = 1f;
-    private const float CornersSolidAt = 97.89f;
-    private const float ArenaSolidAt = 108f;
 
     private SimWorld world = null!;
     private Rolls<M1sMouserRolls> rolls = null!;
@@ -64,13 +71,16 @@ public sealed class M1sMouserScenario : IScenario<M1sMouserRolls>
         world.Events.Add(22.98f, () => blackCat?.Cast(ActionId.MouserEnd, animationLock: 1.1f));
         world.Events.Add(30.02f, () => blackCat?.Cast(ActionId.Copycat, animationLock: 1.1f));
         world.Events.Add(33.00f, SpawnCopyCat);
-        for (var i = 0; i < EviscerateAt.Length; i++) ScheduleEviscerate(i);
-        world.Events.Add(ShockwaveAt, () => blackCat?.Cast(ActionId.Shockwave, animationLock: 1.1f));
-        world.Events.Add(ShockwaveAt, StartRebuildingTheArena);
-        world.Events.Add(95.93f, () => blackCat?.CastFromHelper(Actions.ShockwaveKnockback, at: new Placement(Vector3.Zero, 0f)));
-        world.Events.Add(CornersSolidAt, () => RepairBroken(rolls.FastRebuildTiles));
-        world.Events.Add(GrimalkinGaleAt, GrimalkinGale);
-        world.Events.Add(ArenaSolidAt, RefreshTheWholeArena);
+        var timings = Timings;
+        for (var i = 0; i < timings.EviscerateAt.Length; i++) ScheduleEviscerate(i);
+        if (second)
+            for (var i = 0; i < timings.EviscerateAt.Length; i++) ScheduleSpecial(i);
+        world.Events.Add(timings.ShockwaveAt, () => blackCat?.Cast(ActionId.Shockwave, animationLock: 1.1f));
+        world.Events.Add(timings.ShockwaveAt, StartRebuildingTheArena);
+        world.Events.Add(timings.KnockbackAt, () => blackCat?.CastFromHelper(Actions.ShockwaveKnockback, at: new Placement(Vector3.Zero, 0f)));
+        world.Events.Add(timings.CornersSolidAt, () => RepairBroken(rolls.FastRebuildTiles));
+        world.Events.Add(timings.GrimalkinGaleAt, GrimalkinGale);
+        world.Events.Add(timings.ArenaSolidAt, RefreshTheWholeArena);
     }
 
     public void OnActionResolved(ActionResolved resolved)
@@ -123,7 +133,7 @@ public sealed class M1sMouserScenario : IScenario<M1sMouserRolls>
     {
         var target = rolls.EviscerateTargets[index];
         var variant = rolls.Variants[index];
-        var start = EviscerateAt[index];
+        var start = Timings.EviscerateAt[index];
         world.Events.Add(start, () => Living(target)?.AttachLockonVfx(LockonId.Pawprint));
         world.Events.Add(start, () => SlipBehind(target));
         world.Events.Add(start, () => { if (Living(target) is { } t) copyCat?.Cast(variant.CastActionId, t, animationLock: 1.1f); });
@@ -208,4 +218,46 @@ public sealed class M1sMouserScenario : IScenario<M1sMouserRolls>
             blackCat?.CastFromHelper(Actions.GrimalkinGale, member, at: new Placement(member.Position, 0f));
         }
     }
+
+    // Black Cat's own move with each Elevate and Eviscerate of the second Mouser: Splintering Nails cones
+    // at a tank, a healer and a DPS, or an Overshadow line stack, none of them the one being launched.
+    private void ScheduleSpecial(int index)
+    {
+        var special = rolls.Specials[index];
+        var start = Timings.EviscerateAt[index];
+        var launched = rolls.EviscerateTargets[index];
+        world.Events.Add(start + SpecialCastAfter, () => blackCat?.Cast(special.CastActionId, animationLock: 1.1f));
+        if (special.IsNails)
+            world.Events.Add(start + SplinteringNailsAfter, () => SplinteringNails(launched));
+        else
+            world.Events.Add(start + OvershadowAfter, () => Overshadow(launched));
+    }
+
+    private void SplinteringNails(PartyRole launched)
+    {
+        if (blackCat is null) return;
+        foreach (var order in new[] { rolls.TankOrder, rolls.HealerOrder, rolls.DpsOrder })
+            if (order.Where(r => r != launched).Select(Living).FirstOrDefault(m => m is not null) is { } target)
+                blackCat.CastFromHelper(Actions.SplinteringNailsCone, at: blackCat.Placement().Face(target.Position));
+    }
+
+    private void Overshadow(PartyRole launched)
+    {
+        if (blackCat is null) return;
+        if (rolls.OvershadowOrder.Where(r => r != launched).Select(Living).FirstOrDefault(m => m is not null) is { } target)
+            blackCat.CastFromHelper(Actions.OvershadowLine, target, at: blackCat.Placement().Face(target.Position));
+    }
 }
+
+public sealed record MouserTimings(float[] EviscerateAt, float ShockwaveAt)
+{
+    public static readonly MouserTimings First = new([37.24f, 48.38f, 59.55f, 70.73f], 95.89f);
+    public static readonly MouserTimings Second = new([37.27f, 49.50f, 61.74f, 74.26f], 100.62f);
+
+    public float KnockbackAt => ShockwaveAt + 0.04f;
+    public float CornersSolidAt => ShockwaveAt + 2.00f;
+    public float GrimalkinGaleAt => ShockwaveAt + 5.83f;
+    public float ArenaSolidAt => ShockwaveAt + 12.11f;
+}
+
+public sealed class M1sMouserTwoScenario() : M1sMouserScenario(true);

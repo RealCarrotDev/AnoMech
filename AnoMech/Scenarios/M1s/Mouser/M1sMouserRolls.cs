@@ -24,6 +24,14 @@ public sealed record EviscerateVariant(string Label, uint CastActionId, EnemyAct
     public override string ToString() => Label;
 }
 
+public sealed record MouserSpecial(string Label, uint CastActionId, bool IsNails) : IRollValue
+{
+    public static readonly MouserSpecial SplinteringNails = new("Splintering Nails", M1sConstants.ActionId.SplinteringNails, true);
+    public static readonly MouserSpecial Overshadow = new("Overshadow", M1sConstants.ActionId.Overshadow, false);
+
+    public override string ToString() => Label;
+}
+
 public sealed record ShockwaveCorners(string Label, bool Northwest) : IRollValue
 {
     public static readonly ShockwaveCorners NorthwestAndSoutheast = new("NW / SE", true);
@@ -31,7 +39,8 @@ public sealed record ShockwaveCorners(string Label, bool Northwest) : IRollValue
 }
 
 // Two patterns of Mouser, mirror images; Copy Cat takes the four of one role group in turn, two
-// uppercuts and two smashes in any order; the tiles by two opposite corners rebuild first.
+// uppercuts and two smashes in any order; the tiles by two opposite corners rebuild first. The second
+// Mouser pairs them with two Splintering Nails and two Overshadows in any order.
 public sealed class M1sMouserRolls : RollsDefinition<M1sMouserRolls>
 {
     public static readonly Roll<MouserPattern> Pattern = Roll.AnyOf<MouserPattern>().Ui("Mouser");
@@ -44,6 +53,20 @@ public sealed class M1sMouserRolls : RollsDefinition<M1sMouserRolls>
         EviscerateVariant.Uppercut, EviscerateVariant.Uppercut, EviscerateVariant.Smash, EviscerateVariant.Smash);
 
     public static readonly Roll<ShockwaveCorners> Corners = Roll.AnyOf<ShockwaveCorners>().Ui("Shockwave rebuilds first");
+
+    public static readonly Roll<IReadOnlyList<MouserSpecial>> Specials = Roll.Shuffle(
+        MouserSpecial.SplinteringNails, MouserSpecial.SplinteringNails, MouserSpecial.Overshadow, MouserSpecial.Overshadow);
+
+    public static readonly Roll<IReadOnlyList<PartyRole>> TankOrder = Roll.Shuffle(PartyRole.MainTank, PartyRole.OffTank);
+
+    public static readonly Roll<IReadOnlyList<PartyRole>> HealerOrder = Roll.Shuffle(PartyRole.RegenHealer, PartyRole.ShieldHealer);
+
+    public static readonly Roll<IReadOnlyList<PartyRole>> DpsOrder = Roll.Shuffle(PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps);
+
+    // UNVERIFIED: who Overshadow picks.
+    public static readonly Roll<IReadOnlyList<PartyRole>> OvershadowOrder = Roll.Shuffle(
+        PartyRole.MainTank, PartyRole.OffTank, PartyRole.RegenHealer, PartyRole.ShieldHealer,
+        PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.PhysRangedDps, PartyRole.CasterDps);
 }
 
 public static class M1sMouserRollsExtensions
@@ -54,6 +77,11 @@ public static class M1sMouserRollsExtensions
         public RoleGroup EviscerateGroup => rolls.Get(EviscerateGroup);
         public IReadOnlyList<EviscerateVariant> Variants => rolls.Get(Variants);
         public ShockwaveCorners Corners => rolls.Get(Corners);
+        public IReadOnlyList<MouserSpecial> Specials => rolls.Get(Specials);
+        public IReadOnlyList<PartyRole> TankOrder => rolls.Get(TankOrder);
+        public IReadOnlyList<PartyRole> HealerOrder => rolls.Get(HealerOrder);
+        public IReadOnlyList<PartyRole> DpsOrder => rolls.Get(DpsOrder);
+        public IReadOnlyList<PartyRole> OvershadowOrder => rolls.Get(OvershadowOrder);
 
         public IReadOnlyList<PartyRole> EviscerateTargets
             => rolls.Get(EviscerateOrder).Select(i => rolls.EviscerateGroup.Roles[i]).ToList();
