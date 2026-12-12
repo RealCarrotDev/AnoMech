@@ -233,6 +233,21 @@ public static class M4sActions
         DeathExplanation = "the tanks pass Mustard Bomb by touch to the two the Cauldron missed, who go off alone",
     };
 
+    // -- Aetherial Conversion --
+
+    public static readonly EnemyAction SwitchOfFlame = new(ActionId.SwitchOfFlame)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a fire tail bursts round its red dot: start away from the first tail, then cross over",
+    };
+
+    // UNVERIFIED: the push's speed.
+    public static readonly EnemyAction SwitchOfTides = new(ActionId.SwitchOfTides)
+    {
+        Effects = [Damage(), Push(25f, 50f)],
+        DeathExplanation = "a water tail knocks everyone away from its red dot: stand beside it, toward the middle",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

@@ -96,6 +96,21 @@ public static class M4sConstants
         public const uint KindlingCauldron = 0x9620;
         public const uint MustardBombSecond = 0x9621;
 
+        public const uint AetherialConversionFireWestFirst = 0x9602;
+        public const uint AetherialConversionWaterWestFirst = 0x9603;
+        public const uint AetherialConversionFireEastFirst = 0x9604;
+        public const uint AetherialConversionWaterEastFirst = 0x9605;
+        public const uint TailThrustFireWest = 0x9606;
+        public const uint TailThrustWaterWest = 0x9607;
+        public const uint TailThrustFireEast = 0x9608;
+        public const uint TailThrustWaterEast = 0x9609;
+        public const uint TailThrustSecondFireWest = 0x960A;
+        public const uint TailThrustSecondWaterWest = 0x960B;
+        public const uint TailThrustSecondFireEast = 0x960C;
+        public const uint TailThrustSecondWaterEast = 0x960D;
+        public const uint SwitchOfFlame = 0x960E;
+        public const uint SwitchOfTides = 0x960F;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;
