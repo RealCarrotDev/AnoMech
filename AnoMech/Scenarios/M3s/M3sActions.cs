@@ -2,6 +2,8 @@ using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
 using static AnoMech.Core.EnemyActions.Distribution;
+using static AnoMech.Core.EnemyActions.Targets;
+using AnoMech.Core.Game;
 using static AnoMech.Scenarios.M3s.M3sConstants;
 
 namespace AnoMech.Scenarios.M3s;
@@ -86,5 +88,66 @@ public static class M3sActions
     {
         Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3f)],
         DeathExplanation = "players whose fuse goes off spread; the others stack in the middle",
+    };
+
+    // -- Brutal Impact and Knuckle Sandwich: the first hit is the cast, the rest follow every 1.1s --
+
+    public static readonly EnemyAction BrutalImpact = new(ActionId.BrutalImpact) { Effects = [Damage()] };
+    public static readonly EnemyAction BrutalImpactHit = new(ActionId.BrutalImpactHit) { Effects = [Damage()] };
+
+    public static readonly EnemyAction KnuckleSandwich = Sandwich(ActionId.KnuckleSandwich);
+    public static readonly EnemyAction KnuckleSandwichHit = Sandwich(ActionId.KnuckleSandwichHit);
+
+    private static EnemyAction Sandwich(uint actionId) => new(actionId)
+    {
+        Effects = [Damage(TankBuster, split: Exactly(2))],
+        DeathExplanation = "Knuckle Sandwich is shared by the two tanks alone",
+    };
+
+    // -- Barbarous Barrage: each tower throws its soakers away from its centre --
+
+    // UNVERIFIED: the knockbacks' speed.
+    public static readonly EnemyAction BarrageFourTower = Tower(ActionId.BarrageFourTower, 23f);
+    public static readonly EnemyAction BarrageTwoTower = Tower(ActionId.BarrageTwoTower, 19f);
+    public static readonly EnemyAction BarrageEightTower = Tower(ActionId.BarrageEightTower, 15f);
+
+    private static EnemyAction Tower(uint actionId, float distance) => new(actionId)
+    {
+        Effects = [Damage(), Push(distance, 2f * distance)],
+    };
+
+    public static readonly EnemyAction BarrageUnmitigated = new(ActionId.BarrageUnmitigated)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a Barbarous Barrage tower went off short of soakers",
+    };
+
+    public static readonly EnemyAction MurderousMist = new(ActionId.MurderousMist)
+    {
+        Area = new() { Size = 3f * System.MathF.PI / 4f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Murderous Mist covers all but the quarter behind Brute Bomber",
+    };
+
+    // -- Tag Team: each clone's first Lariat must hit only the players chained to it --
+
+    public static readonly EnemyAction FirstCloneLariatRight = CloneLariat(ActionId.LariatComboFirstRight, Designations.ChainedToFirstClone, Designations.ChainedToSecondClone);
+    public static readonly EnemyAction FirstCloneLariatLeft = CloneLariat(ActionId.LariatComboFirstLeft, Designations.ChainedToFirstClone, Designations.ChainedToSecondClone);
+    public static readonly EnemyAction SecondCloneLariatRight = CloneLariat(ActionId.LariatComboFirstRight, Designations.ChainedToSecondClone, Designations.ChainedToFirstClone);
+    public static readonly EnemyAction SecondCloneLariatLeft = CloneLariat(ActionId.LariatComboFirstLeft, Designations.ChainedToSecondClone, Designations.ChainedToFirstClone);
+
+    private static EnemyAction CloneLariat(uint actionId, Designation own, Designation other) => new(actionId)
+    {
+        Effects = [On(Designated(own), Damage()), On(Designated(other), Damage(Lethal))],
+        DeathExplanation = "took the other clone's Lariat; be hit only by the clone you are chained to",
+    };
+
+    public static readonly EnemyAction LariatComboReturnRight = LariatReturn(ActionId.LariatComboSecondRight);
+    public static readonly EnemyAction LariatComboReturnLeft = LariatReturn(ActionId.LariatComboSecondLeft);
+
+    private static EnemyAction LariatReturn(uint actionId) => new(actionId)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the clones charge back with the same fist: the quarter both first Lariats hit is safe",
     };
 }

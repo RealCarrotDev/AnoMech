@@ -27,12 +27,14 @@ public static class M3sConstants
     {
         public const uint BruteBomber = 17094;
         public const uint LitFuse = 17095;
+        public const uint BruteDistortion = 17099;
     }
 
     public static class BNpcNameId
     {
         public const uint BruteBomber = 13356;
         public const uint LitFuse = 13357;
+        public const uint BruteDistortion = 13358;
     }
 
     public static class StatusId
@@ -40,6 +42,22 @@ public static class M3sConstants
         public const ushort PhysicalVulnerabilityUp = 4162;
         // UNVERIFIED: which of the Magic Vulnerability Up rows the fuse explosions apply.
         public const ushort MagicVulnerabilityUp = 3516;
+    }
+
+    public static class TetherId
+    {
+        public const ushort ChainDeathmatch = 274;
+    }
+
+    public static class Designations
+    {
+        public static readonly Designation ChainedToFirstClone = new("chained to the first clone");
+        public static readonly Designation ChainedToSecondClone = new("chained to the second clone");
+    }
+
+    public static class LockonId
+    {
+        public const uint KnuckleSandwich = 0x01D3;
     }
 
     public static class ActionId
@@ -66,5 +84,28 @@ public static class M3sConstants
         public const uint SelfDestructLong = 0x9402;
         public const uint FuseExplosionShort = 0x9404;
         public const uint FuseExplosionLong = 0x9405;
+
+        public const uint BrutalImpact = 0x9425;
+        public const uint BrutalImpactHit = 0x9426;
+        public const uint KnuckleSandwich = 0x9423;
+        public const uint KnuckleSandwichHit = 0x9424;
+        public const uint Teleport = 0x93F4;
+        public const uint BarbarousBarrage = 0x93FB;
+        public const uint BarrageFourTower = 0x968E;
+        public const uint BarrageTwoTower = 0x93FC;
+        public const uint BarrageEightTower = 0x968F;
+        public const uint BarrageUnmitigated = 0x93FD;
+        public const uint MurderousMist = 0x93FE;
+        public const uint TagTeam = 0x93E7;
+        public const uint ChainDeathmatch = 0x93E5;
+        public const uint CloneLariatFirstRight = 0x9B2C;
+        public const uint CloneLariatFirstLeft = 0x9B2E;
+        public const uint CloneLariatSecondRight = 0x9B30;
+        public const uint CloneLariatSecondLeft = 0x9B32;
+        public const uint LariatComboFirstRight = 0x9B34;
+        public const uint LariatComboFirstLeft = 0x9B35;
+        public const uint LariatComboSecondRight = 0x9B36;
+        public const uint LariatComboSecondLeft = 0x9B37;
+        public const uint PunishingChain = 0x9BCE;
     }
 }

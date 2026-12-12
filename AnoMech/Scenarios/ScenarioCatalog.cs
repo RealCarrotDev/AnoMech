@@ -23,6 +23,9 @@ using AnoMech.Scenarios.M2s.StageCombo;
 using AnoMech.Scenarios.M2s.Venom;
 using AnoMech.Scenarios.M3s.Fusedown;
 using AnoMech.Scenarios.M3s.LariatDive;
+using AnoMech.Scenarios.M3s.Opener;
+using AnoMech.Scenarios.M3s.BarbarousBarrage;
+using AnoMech.Scenarios.M3s.TagTeam;
 using AnoMech.Scenarios.M4s.MidnightSabbath;
 using AnoMech.Scenarios.M4s.WitchHunt;
 using AnoMech.Scenarios.M5s.SnapTwist;
@@ -157,7 +160,10 @@ public sealed class ScenarioCatalog
         new M2sPoisonStingScenario(),
         new M2sThirdBeatScenario(),
         new M2sRottenHeartScenario(),
+        new M3sOpenerScenario(),
         new M3sLariatDiveScenario(),
+        new M3sBarbarousBarrageScenario(),
+        new M3sTagTeamScenario(),
         new M3sFusedownScenario(),
         new M4sWitchHuntScenario(),
         new M4sMidnightSabbathScenario(),
