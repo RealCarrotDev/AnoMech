@@ -2,6 +2,7 @@ using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
 using static AnoMech.Core.EnemyActions.Distribution;
+using static AnoMech.Core.EnemyActions.Targets;
 using static AnoMech.Scenarios.M5s.M5sConstants;
 
 namespace AnoMech.Scenarios.M5s;
@@ -74,5 +75,13 @@ public static class M5sActions
     {
         Effects = [Damage(Lethal)],
         DeathExplanation = "Outside In: hug the middle first, then get out",
+    };
+
+    // -- Deep Cut --
+
+    public static readonly EnemyAction DeepCut = new(ActionId.DeepCut)
+    {
+        Effects = [On(OnlyCastTarget, Damage(TankBuster)), On(ExceptCastTarget, Damage(Lethal)), On(OnlyCastTarget, ApplyStatus(StatusId.Bleeding, 12f))],
+        DeathExplanation = "Deep Cut cleaves at the top two in enmity: tanks angle the cones apart, everyone else stays out",
     };
 }
