@@ -72,7 +72,6 @@ public sealed class M4sElectropeTransplantScenario : IScenario<M4sElectropeTrans
         }
     }
 
-    // UNVERIFIED: the turn alternates every volley; the logged helper facings are ambiguous.
     public static float ConeOffset(int volley) => volley % 2 == 0 ? 0f : MathF.PI / Cones;
 
     public void OnActionResolved(ActionResolved resolved)

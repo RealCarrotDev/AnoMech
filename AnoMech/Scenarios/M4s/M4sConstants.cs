@@ -80,6 +80,15 @@ public static class M4sConstants
         public const uint ConductionPoint = 0x98CE;
         public const uint ForkedFissures = 0x98CF;
 
+        public const uint SabertailFirst = 0x95F5;
+        public const uint SabertailRest = 0x95F6;
+        public const uint WickedBlaze = 0x95F7;
+        public const uint WickedBlazeStack = 0x95F8;
+        public const uint WickedSpecialCenter = 0x9610;
+        public const uint WickedSpecialCenterLine = 0x9611;
+        public const uint WickedSpecialSides = 0x9612;
+        public const uint WickedSpecialSidesLine = 0x9613;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;

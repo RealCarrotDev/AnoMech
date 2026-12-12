@@ -182,6 +182,35 @@ public static class M4sActions
         DeathExplanation = "Forked Fissures runs from the centre through each Conduction Point: a partner stands in front of it",
     };
 
+    // -- Sabertail into Wicked Special --
+
+    public static readonly EnemyAction SabertailFirst = new(ActionId.SabertailFirst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Sabertail runs exaflares across the grid; step in behind one once it has passed",
+    };
+
+    public static readonly EnemyAction SabertailRest = SabertailFirst with { ActionId = ActionId.SabertailRest };
+
+    // UNVERIFIED: the vulnerability; it stands for two stacks overlapping being lethal.
+    public static readonly EnemyAction WickedBlazeStack = new(ActionId.WickedBlazeStack)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 0.5f)],
+        DeathExplanation = "Wicked Blaze stacks on both healers: one light party on each, apart from the other",
+    };
+
+    public static readonly EnemyAction WickedSpecialCenterLine = new(ActionId.WickedSpecialCenterLine)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Wicked Special cleaves the middle: go to the sides",
+    };
+
+    public static readonly EnemyAction WickedSpecialSidesLine = new(ActionId.WickedSpecialSidesLine)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Wicked Special cleaves both sides: go to the middle",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

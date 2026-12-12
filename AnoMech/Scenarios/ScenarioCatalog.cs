@@ -36,6 +36,7 @@ using AnoMech.Scenarios.M4s.ElectropeEdge;
 using AnoMech.Scenarios.M4s.LightningCage;
 using AnoMech.Scenarios.M4s.ElectropeTransplant;
 using AnoMech.Scenarios.M4s.IonCluster;
+using AnoMech.Scenarios.M4s.Sabertail;
 using AnoMech.Scenarios.M4s.MidnightSabbath;
 using AnoMech.Scenarios.M4s.WitchHunt;
 using AnoMech.Scenarios.M5s.SnapTwist;
@@ -186,6 +187,7 @@ public sealed class ScenarioCatalog
         new M4sLightningCageScenario(),
         new M4sIonClusterScenario(),
         new M4sElectropeTransplantScenario(),
+        new M4sSabertailScenario(),
         new M4sMidnightSabbathScenario(),
         new M5sSnapTwistScenario(),
         new M6sSprayPainScenario(),

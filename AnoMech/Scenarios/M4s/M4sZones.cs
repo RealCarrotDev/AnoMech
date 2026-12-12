@@ -28,7 +28,7 @@ public abstract class M4sZoneBase : IZone
     public DutyInitData DutyInitData => new(
         new EntranceBarrier(2007457, 0, 0, Origin + new Vector3(0f, 0f, 20f), 0f),
         Origin + new Vector3(0f, 0f, 15f),
-        new HelperPool(9020, 24),
+        new HelperPool(9020, 40),
         [],
         [],
         []);
