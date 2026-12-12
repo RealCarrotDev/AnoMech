@@ -157,4 +157,14 @@ public static class M5sActions
         Effects = [Damage(split: Exactly(1)), ApplyStatus(StatusId.MagicVulnerabilityUp, 2f)],
         DeathExplanation = "Eighth Beats: everyone is marked, spread out",
     };
+
+    // -- Frogtourage: Moonburn --
+
+    public static readonly EnemyAction MoonburnA = new(ActionId.MoonburnA)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Moonburn: each frog burns the three columns or rows it danced down; frogs that parted leave the middle open",
+    };
+
+    public static readonly EnemyAction MoonburnB = MoonburnA with { ActionId = ActionId.MoonburnB };
 }
