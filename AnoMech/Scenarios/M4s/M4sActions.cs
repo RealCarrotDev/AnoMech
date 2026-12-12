@@ -323,6 +323,28 @@ public static class M4sActions
         DeathExplanation = "a Soaring Soulpress tower had fewer than two players",
     };
 
+    // -- Sword Quiver --
+
+    public static readonly EnemyAction SwordQuiverHit = new(ActionId.SwordQuiverHit)
+    {
+        Effects = [Damage()],
+        DeathExplanation = "Sword Quiver hits the whole party",
+    };
+
+    public static readonly EnemyAction SwordQuiverBurst = new(ActionId.SwordQuiverBurst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the four sword lines burst: stand in a gap between them",
+    };
+
+    // UNVERIFIED: the cone's width.
+    public static readonly EnemyAction SwordQuiverLaceration = new(ActionId.SwordQuiverLaceration)
+    {
+        Area = new() { Size = System.MathF.PI / 6f },
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), split: Exactly(2)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 1f)],
+        DeathExplanation = "Laceration cones from the middle at one role group: each shares with one partner of the other",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

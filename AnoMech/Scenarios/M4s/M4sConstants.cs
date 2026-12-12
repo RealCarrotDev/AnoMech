@@ -142,6 +142,13 @@ public static class M4sConstants
         public const uint SoaringSoulpressSecond = 0x995B;
         public const uint SoaringSoulpressUnsoaked = 0x9981;
 
+        public const uint SwordQuiverNorth = 0x95F9;
+        public const uint SwordQuiverCentre = 0x95FA;
+        public const uint SwordQuiverSouth = 0x95FB;
+        public const uint SwordQuiverHit = 0x95FC;
+        public const uint SwordQuiverBurst = 0x9600;
+        public const uint SwordQuiverLaceration = 0x9601;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;
