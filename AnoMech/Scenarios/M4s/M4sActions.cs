@@ -92,6 +92,29 @@ public static class M4sActions
         DeathExplanation = "Eight Star is a spread",
     };
 
+    // -- Lightning Cage --
+
+    public static readonly EnemyAction CageWitchgleam = new(ActionId.CageWitchgleam)
+    {
+        Effects = [Damage()],
+        DeathExplanation = "Witchgleam fires at a player and adds to the count of everyone in its line",
+    };
+
+    public static readonly EnemyAction LightningCageCell = new(ActionId.LightningCageCell)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Lightning Cage fills twelve of the twenty-five squares",
+    };
+
+    public static readonly EnemyAction SparkII = CondenserSpark(ActionId.SparkII);
+    public static readonly EnemyAction SparkIII = CondenserSpark(ActionId.SparkIII);
+
+    private static EnemyAction CondenserSpark(uint actionId) => new(actionId)
+    {
+        Effects = [On(OnlyCastTarget, Damage()), On(ExceptCastTarget, Damage(Lethal))],
+        DeathExplanation = "Electrical Condenser bursts over three squares a side at two hits, five at three: stand in your count's square",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

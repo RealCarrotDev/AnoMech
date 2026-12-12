@@ -33,6 +33,7 @@ using AnoMech.Scenarios.M3s.FuseOrFoe;
 using AnoMech.Scenarios.M3s.BarbarousBarrageTwo;
 using AnoMech.Scenarios.M4s.BewitchingFlight;
 using AnoMech.Scenarios.M4s.ElectropeEdge;
+using AnoMech.Scenarios.M4s.LightningCage;
 using AnoMech.Scenarios.M4s.MidnightSabbath;
 using AnoMech.Scenarios.M4s.WitchHunt;
 using AnoMech.Scenarios.M5s.SnapTwist;
@@ -180,6 +181,7 @@ public sealed class ScenarioCatalog
         new M4sBewitchingFlightScenario(),
         new M4sWitchHuntScenario(),
         new M4sElectropeEdgeScenario(),
+        new M4sLightningCageScenario(),
         new M4sMidnightSabbathScenario(),
         new M5sSnapTwistScenario(),
         new M6sSprayPainScenario(),
