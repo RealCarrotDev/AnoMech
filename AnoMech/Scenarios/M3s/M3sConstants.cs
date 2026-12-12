@@ -1,0 +1,70 @@
+using System.Collections.Generic;
+using System.Numerics;
+using AnoMech.Core.Game;
+
+namespace AnoMech.Scenarios.M3s;
+
+public static class M3sConstants
+{
+    public const byte Level = 100;
+
+    // UNVERIFIED: the square's half-width; Brute Bomber lands on the wall 15y from the centre.
+    public const float ArenaHalfWidth = 15f;
+
+    public static IReadOnlyList<Waymark> Waymarks =>
+    [
+        new(WaymarkSlot.A,     new Vector3(  0f, 0f, -11f)),
+        new(WaymarkSlot.B,     new Vector3( 11f, 0f,   0f)),
+        new(WaymarkSlot.C,     new Vector3(  0f, 0f,  11f)),
+        new(WaymarkSlot.D,     new Vector3(-11f, 0f,   0f)),
+        new(WaymarkSlot.One,   new Vector3(-11f, 0f, -11f)),
+        new(WaymarkSlot.Two,   new Vector3( 11f, 0f, -11f)),
+        new(WaymarkSlot.Three, new Vector3( 11f, 0f,  11f)),
+        new(WaymarkSlot.Four,  new Vector3(-11f, 0f,  11f)),
+    ];
+
+    public static class BNpcBaseId
+    {
+        public const uint BruteBomber = 17094;
+        public const uint LitFuse = 17095;
+    }
+
+    public static class BNpcNameId
+    {
+        public const uint BruteBomber = 13356;
+        public const uint LitFuse = 13357;
+    }
+
+    public static class StatusId
+    {
+        public const ushort PhysicalVulnerabilityUp = 4162;
+        // UNVERIFIED: which of the Magic Vulnerability Up rows the fuse explosions apply.
+        public const ushort MagicVulnerabilityUp = 3516;
+    }
+
+    public static class ActionId
+    {
+        public const uint OctupleLariatOut = 0x93D8;
+        public const uint OctupleLariatIn = 0x93D9;
+        public const uint QuadrupleLariatOut = 0x93DA;
+        public const uint QuadrupleLariatIn = 0x93DB;
+        public const uint OctupleBlazingLariat = 0x93DC;
+        public const uint QuadrupleBlazingLariat = 0x93DD;
+        public const uint OctoboomDive = 0x93DE;
+        public const uint QuadroboomDive = 0x93E0;
+        public const uint OctoboomDiveboom = 0x93E2;
+        public const uint QuadroboomDiveboom = 0x93E3;
+        public const uint OctupleLariatCircle = 0x93E8;
+        public const uint OctupleLariatDonut = 0x93E9;
+        public const uint QuadrupleLariatCircle = 0x93EA;
+        public const uint QuadrupleLariatDonut = 0x93EB;
+        public const uint OctoboomDiveProximity = 0x93EC;
+        public const uint QuadroboomDiveProximity = 0x93F5;
+
+        public const uint FinalFusedown = 0x9406;
+        public const uint SelfDestructShort = 0x9401;
+        public const uint SelfDestructLong = 0x9402;
+        public const uint FuseExplosionShort = 0x9404;
+        public const uint FuseExplosionLong = 0x9405;
+    }
+}
