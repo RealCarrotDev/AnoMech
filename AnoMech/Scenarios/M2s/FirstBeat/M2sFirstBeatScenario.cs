@@ -58,7 +58,7 @@ public sealed class M2sFirstBeatScenario : IScenario<M2sFirstBeatRolls>
 
         world.Events.Add(0.00f, SpawnHoney);
         world.Events.Add(2.00f, () => honey?.Cast(ActionId.HoneyBLiveFirstBeat, animationLock: 1.1f));
-        world.Events.Add(HeartsAt - 1.0f, () => honey?.CastFromHelper(M2sActions.BeatRaidwide));
+        world.Events.Add(HeartsAt, () => honey?.CastFromHelper(M2sActions.BeatRaidwide));
         world.Events.Add(HeartsAt, GiveStartingHearts);
         M2sStageComboScenario.Schedule(world, () => honey, rolls.FirstCombo, FirstComboAt);
         world.Events.Add(29.70f, () => honey?.Cast(ActionId.LoveMeTender, animationLock: 1.1f));
@@ -69,7 +69,7 @@ public sealed class M2sFirstBeatScenario : IScenario<M2sFirstBeatRolls>
         world.Events.Add(LoveseekerAt, () => honey?.CastFromHelper(M2sActions.LoveseekerCircle));
         world.Events.Add(77.09f, () => honey?.Cast(ActionId.LoveMeTender, animationLock: 1.1f));
         world.Events.Add(HeartsickMarkedAt, () => HeartsickTarget(world, rolls.HeartsickPick)?.AttachLockonVfx(LockonId.Heartsick));
-        world.Events.Add(HeartsickAt - 1.0f, Heartsick);
+        world.Events.Add(HeartsickAt, Heartsick);
         M2sStageComboScenario.Schedule(world, () => honey, rolls.SecondCombo, SecondComboAt);
         world.Events.Add(FinaleAt, () => honey?.Cast(ActionId.HoneyBFinale, animationLock: 1.1f));
         world.Events.Add(FinaleAt + 5.0f, () => world.Party.ActiveMembers().ToList().ForEach(M2sHearts.Clear));

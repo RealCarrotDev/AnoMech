@@ -77,6 +77,7 @@ public static class M2sActions
 
     public static readonly EnemyAction BeatRaidwide = new(ActionId.HoneyBLiveFirstBeatHit) { Effects = [Damage()] };
     public static readonly EnemyAction SecondBeatRaidwide = BeatRaidwide with { ActionId = ActionId.HoneyBLiveSecondBeatHit };
+    public static readonly EnemyAction ThirdBeatRaidwide = BeatRaidwide with { ActionId = ActionId.HoneyBLiveThirdBeatHit };
 
     public static readonly EnemyAction Fracture = new(ActionId.Fracture)
     {
@@ -126,5 +127,51 @@ public static class M2sActions
     public static readonly EnemyAction PoisonNPopBurst = new(ActionId.PoisonNPopBurst)
     {
         Effects = [Damage(), M2sHearts.Gain(1)],
+    };
+
+    // -- Alarm Pheromones --
+
+    public static readonly EnemyAction BlindingLoveCharge = new(ActionId.BlindingLoveCharge)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a groupbee charged down its lane; wait in the middle box or a cardinal pocket",
+    };
+
+    // The knockback is left out.
+    public static readonly EnemyAction BlindingLoveBait = new(ActionId.BlindingLoveBait)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.DamageDown)), ApplyStatus(StatusId.DamageDown, 10f)],
+        DeathExplanation = "took a second groupbee line; step out of each line before it fires",
+    };
+
+    // UNVERIFIED: the vulnerability's length. The puddle each leaves is left out.
+    public static readonly EnemyAction PoisonStingHit = new(ActionId.PoisonStingHit)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 4f)],
+        DeathExplanation = "Poison Sting is dropped alone; stood in a second circle",
+    };
+
+    // UNVERIFIED: the debuff, shown as Physical Vulnerability Up.
+    public static readonly EnemyAction BeeStingStack = new(ActionId.BeeStingStack)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), split: Stack(4)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 3f)],
+        DeathExplanation = "Bee Sting is two role stacks of four; keep the stacks apart",
+    };
+
+    // -- Rotten Heart --
+
+    public static readonly EnemyAction RottenHeartRaidwide = new(ActionId.RottenHeartHit) { Effects = [Damage()] };
+
+    // UNVERIFIED: the vulnerability's length, taken from the guide's six seconds before each Call Me Honey.
+    public static readonly EnemyAction RottenHeartBigBurst = new(ActionId.RottenHeartBigBurst)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 10f)],
+        DeathExplanation = "a second Big Burst while the last one's vulnerability was up; pop the pairs one at a time",
+    };
+
+    public static readonly EnemyAction CallMeHoneyAfterBurst = CallMeHoney with
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp))],
+        DeathExplanation = "Call Me Honey landed on a Big Burst's vulnerability; pop each pair with six seconds or more left",
     };
 }

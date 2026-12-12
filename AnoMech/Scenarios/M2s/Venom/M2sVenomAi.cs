@@ -66,7 +66,7 @@ public sealed class M2sVenomAi : IScenarioAi<Rolls<M2sVenomRolls>>
             ? OnBearing(SpreadBearing[role], role.IsDps() ? DpsSpreadRadius : SupportSpreadRadius)
             : OnBearing(PairBearing[role], PairRadius);
 
-    private static Vector3 BusterSpot(bool killerSting, PartyRole role) =>
+    internal static Vector3 BusterSpot(bool killerSting, PartyRole role) =>
         (killerSting, role) switch
         {
             (_, PartyRole.MainTank) => OnBearing(0f, 5f),

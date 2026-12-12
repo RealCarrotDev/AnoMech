@@ -53,7 +53,7 @@ public sealed class M2sSecondBeatScenario : IScenario<M2sSecondBeatRolls>
 
         world.Events.Add(0.00f, SpawnHoney);
         world.Events.Add(1.99f, () => honey?.Cast(ActionId.HoneyBLiveSecondBeat, animationLock: 1.1f));
-        world.Events.Add(HeartsAt - 1.0f, () => honey?.CastFromHelper(M2sActions.SecondBeatRaidwide));
+        world.Events.Add(HeartsAt, () => honey?.CastFromHelper(M2sActions.SecondBeatRaidwide));
         world.Events.Add(HeartsAt, GiveStartingHearts);
         world.Events.Add(13.11f, () => honey?.Cast(rolls.DropOfLove ? ActionId.DropOfLove : ActionId.SpreadLove, animationLock: 1.1f));
         world.Events.Add(24.22f, () => honey?.Cast(ActionId.LoveMeTender, animationLock: 1.1f));
@@ -63,10 +63,10 @@ public sealed class M2sSecondBeatScenario : IScenario<M2sSecondBeatRolls>
         world.Events.Add(HeartsoreMarkedAt, () => Mark(rolls.HeartsoreTargets, LockonId.Heartsore));
         foreach (var tower in Towers(rolls.TowersNorthSouth))
             world.Events.Add(TowersAt, () => honey?.CastFromHelper(M2sActions.Fracture, at: new Placement(tower, 0f)));
-        world.Events.Add(HeartsickAt - 1.0f, () => HitEach(rolls.HeartsickTargets, M2sActions.Heartsick));
-        world.Events.Add(HeartsoreAt - 1.0f, () => HitEach(rolls.HeartsoreTargets, M2sActions.Heartsore));
+        world.Events.Add(HeartsickAt, () => HitEach(rolls.HeartsickTargets, M2sActions.Heartsick));
+        world.Events.Add(HeartsoreAt, () => HitEach(rolls.HeartsoreTargets, M2sActions.Heartsore));
         world.Events.Add(PatternAt, Pattern);
-        world.Events.Add(LoveAt - 1.0f, ReleaseLove);
+        world.Events.Add(LoveAt, ReleaseLove);
         world.Events.Add(FinaleAt, () => honey?.Cast(ActionId.HoneyBFinale, animationLock: 1.1f));
         world.Events.Add(FinaleAt + 5.0f, () => world.Party.ActiveMembers().ToList().ForEach(M2sHearts.Clear));
     }

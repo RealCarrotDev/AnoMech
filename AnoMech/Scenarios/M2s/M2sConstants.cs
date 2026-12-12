@@ -35,6 +35,11 @@ public static class M2sConstants
     public static class StatusId
     {
         public const ushort PoisonResistanceDownII = 3935;
+        public const ushort PhysicalVulnerabilityUp = 2940;
+        public const ushort MagicVulnerabilityUp = 2941;
+        public const ushort DamageDown = 2911;
+        public const ushort BeelovedVenomAlpha = 3932;
+        public const ushort BeelovedVenomBeta = 3933;
     }
 
     public static class ActionId
@@ -91,6 +96,14 @@ public static class M2sConstants
         public const uint RottenHeart = 0x91AA;
         public const uint RottenHeartHit = 0x91D2;
         public const uint RottenHeartBigBurst = 0x91AB;
+        public const uint AlarmPheromones = 0x917D;
+        public const uint BlindingLoveCharge = 0x9ACC;
+        public const uint BlindingLoveBait = 0x9ACD;
+        public const uint PoisonSting = 0x9194;
+        public const uint PoisonStingRest = 0x9195;
+        public const uint PoisonStingHit = 0x9193;
+        public const uint BeeSting = 0x91A8;
+        public const uint BeeStingStack = 0x91A9;
     }
 
     public static class LockonId
@@ -101,5 +114,10 @@ public static class M2sConstants
         public const uint Heartsore = 0x0203;
         public const uint PoisonSting = 0x00EA;
         public const uint BeeSting = 0x00A1;
+    }
+
+    public static class TetherId
+    {
+        public const ushort RottenHeart = 224;
     }
 }

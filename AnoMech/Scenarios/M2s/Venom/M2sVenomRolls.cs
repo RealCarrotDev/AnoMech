@@ -25,8 +25,7 @@ public sealed record SpearPattern(string Label, uint BossCast, EnemyAction Hit, 
 }
 
 // Honey stores Splash and Drop of Venom one after the other and lets each out a few seconds after
-// the next Tempting Twist or Honey Beeline; each pattern is used once. A tank buster follows:
-// Stinging Slash cones on both tanks, or Killer Sting shared on the main tank (UNVERIFIED: which tank).
+// the next Tempting Twist or Honey Beeline; each pattern is used once. Then Stinging Slash or Killer Sting.
 public sealed class M2sVenomRolls : RollsDefinition<M2sVenomRolls>
 {
     public static readonly Roll<StoredVenom> FirstVenom = Roll.AnyOf<StoredVenom>().Ui("First stored venom");

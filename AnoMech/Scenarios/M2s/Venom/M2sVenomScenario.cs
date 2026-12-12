@@ -49,9 +49,7 @@ public sealed class M2sVenomScenario : IScenario<M2sVenomRolls>
         world.Events.Add(31.31f, () => honey?.Cast(rolls.SecondVenom.BossCast, animationLock: 1.1f));
         world.Events.Add(SecondPatternAt, () => Spears(rolls.SecondPattern));
         world.Events.Add(SecondVenomAt, () => ReleaseVenom(rolls.SecondVenom));
-        world.Events.Add(BusterCastAt - 0.1f, MarkTanks);
-        world.Events.Add(BusterCastAt, () => honey?.Cast(rolls.KillerSting ? ActionId.KillerSting : ActionId.StingingSlash, animationLock: 1.1f));
-        world.Events.Add(BusterHitsAt - 1f, TankBuster);
+        M2sTankBuster.Schedule(world, () => honey, rolls.KillerSting, BusterCastAt, BusterHitsAt);
     }
 
     private void SpawnHoney()
@@ -76,26 +74,5 @@ public sealed class M2sVenomScenario : IScenario<M2sVenomRolls>
         foreach (var role in roles)
             if (world.Party.Get(role) is { } target && target.IsAlive())
                 honey?.CastFromHelper(venom.Hit, target, at: target.Placement());
-    }
-
-    private IEnumerable<SimCharacter> BusterTargets()
-    {
-        PartyRole[] roles = rolls.KillerSting ? [PartyRole.MainTank] : [PartyRole.MainTank, PartyRole.OffTank];
-        foreach (var role in roles)
-            if (world.Party.Get(role) is { } tank && tank.IsAlive())
-                yield return tank;
-    }
-
-    private void MarkTanks()
-    {
-        foreach (var tank in BusterTargets())
-            tank.AttachLockonVfx(rolls.KillerSting ? LockonId.KillerSting : LockonId.StingingSlash);
-    }
-
-    private void TankBuster()
-    {
-        foreach (var tank in BusterTargets())
-            if (rolls.KillerSting) honey?.CastFromHelper(M2sActions.KillerStingStack, tank, at: tank.Placement());
-            else honey?.CastFromHelper(M2sActions.StingingSlashCone, tank, at: honey.Placement());
     }
 }

@@ -15,6 +15,10 @@ using AnoMech.Scenarios.M1s.RainingCats;
 using AnoMech.Scenarios.M1s.Soulshade;
 using AnoMech.Scenarios.M2s.FirstBeat;
 using AnoMech.Scenarios.M2s.SecondBeat;
+using AnoMech.Scenarios.M2s.ThirdBeat;
+using AnoMech.Scenarios.M2s.PoisonSting;
+using AnoMech.Scenarios.M2s.BlindingLove;
+using AnoMech.Scenarios.M2s.RottenHeart;
 using AnoMech.Scenarios.M2s.StageCombo;
 using AnoMech.Scenarios.M2s.Venom;
 using AnoMech.Scenarios.M3s.Fusedown;
@@ -148,7 +152,11 @@ public sealed class ScenarioCatalog
         new M2sVenomScenario(),
         new M2sStageComboScenario(),
         new M2sFirstBeatScenario(),
+        new M2sBlindingLoveScenario(),
         new M2sSecondBeatScenario(),
+        new M2sPoisonStingScenario(),
+        new M2sThirdBeatScenario(),
+        new M2sRottenHeartScenario(),
         new M3sLariatDiveScenario(),
         new M3sFusedownScenario(),
         new M4sWitchHuntScenario(),
