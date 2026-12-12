@@ -167,4 +167,14 @@ public static class M5sActions
     };
 
     public static readonly EnemyAction MoonburnB = MoonburnA with { ActionId = ActionId.MoonburnB };
+
+    // -- Disco Infernal 2: Back-Up Dance --
+
+    // UNVERIFIED: a cone that takes anyone besides its bait as lethal.
+    public static readonly EnemyAction BackUpDance = new(ActionId.BackUpDance)
+    {
+        Area = new() { Size = GetDownHalfAngle },
+        Effects = [On(OnlyCastTarget, Damage()), On(OnlyCastTarget, ApplyStatus(StatusId.FrogtourageFan, 3f)), On(ExceptCastTarget, Damage(Lethal))],
+        DeathExplanation = "Back-Up Dance: each frog cones whoever is nearest; its bait stands right outside it, everyone else well away",
+    };
 }
