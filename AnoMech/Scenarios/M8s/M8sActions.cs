@@ -30,7 +30,6 @@ public static class M8sActions
         DeathExplanation = "Howling Blade dashes from the glowing wolf head straight across the arena",
     };
 
-    // UNVERIFIED: the cone's width.
     public static readonly EnemyAction EminentCleave = new(ActionId.EminentCleave)
     {
         Area = new() { Size = MathF.PI / 3f },
@@ -47,10 +46,10 @@ public static class M8sActions
     public static readonly EnemyAction ReignsEnd = new(ActionId.ReignsEnd)
     {
         Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), TankBuster), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 1f)],
-        DeathExplanation = "Reign's End cleaves the two players nearest the boss: tanks, apart from each other and the party",
+        DeathExplanation = "Reign's End cleaves at the first and second in aggro: tanks, apart from each other and the party",
     };
 
-    // UNVERIFIED: the cone's width, and that it follows the healers.
+    // UNVERIFIED: the cone's width.
     public static readonly EnemyAction SovereignScar = new(ActionId.SovereignScar)
     {
         Area = new() { Size = MathF.PI / 12f },

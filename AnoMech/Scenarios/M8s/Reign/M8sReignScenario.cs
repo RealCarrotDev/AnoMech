@@ -15,7 +15,7 @@ namespace AnoMech.Scenarios.M8s.Reign;
 
 // Eminent / Revolutionary Reign: the middle and the three wolf heads erupt, Howling Blade dashes from
 // the glowing head across the arena and lands past the middle, then cleaves back toward the head
-// (Eminent) or bursts around itself (Revolutionary). Reign's End then hits the two players nearest it
+// (Eminent) or bursts around itself (Revolutionary). Reign's End then cleaves at the two tanks
 // and Sovereign Scar a light party each.
 public sealed class M8sReignScenario : IScenario<M8sReignRolls>
 {
@@ -84,16 +84,14 @@ public sealed class M8sReignScenario : IScenario<M8sReignRolls>
 
     private void Cleaves(Vector3 from)
     {
-        var alive = Enum.GetValues<PartyRole>()
-            .Select(world.Party.Get)
-            .OfType<SimCharacter>()
-            .Where(m => m.IsAlive())
-            .ToList();
-        foreach (var target in alive.OrderBy(m => Vector3.DistanceSquared(m.Position, from)).Take(2).ToList())
-            ConeAt(M8sActions.ReignsEnd, from, target);
-        foreach (var healer in new[] { PartyRole.ShieldHealer, PartyRole.RegenHealer }.Select(world.Party.Get).OfType<SimCharacter>().Where(m => m.IsAlive()).ToList())
+        foreach (var tank in Alive(PartyRole.MainTank, PartyRole.OffTank))
+            ConeAt(M8sActions.ReignsEnd, from, tank);
+        foreach (var healer in Alive(PartyRole.ShieldHealer, PartyRole.RegenHealer))
             ConeAt(M8sActions.SovereignScar, from, healer);
     }
+
+    private List<SimCharacter> Alive(params PartyRole[] roles) =>
+        roles.Select(world.Party.Get).OfType<SimCharacter>().Where(m => m.IsAlive()).ToList();
 
     private void ConeAt(EnemyAction action, Vector3 from, SimCharacter target)
     {
