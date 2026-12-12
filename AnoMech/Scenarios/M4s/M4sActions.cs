@@ -2,12 +2,53 @@ using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
 using static AnoMech.Core.EnemyActions.Distribution;
+using static AnoMech.Core.EnemyActions.Targets;
 using static AnoMech.Scenarios.M4s.M4sConstants;
 
 namespace AnoMech.Scenarios.M4s;
 
 public static class M4sActions
 {
+    // -- Bewitching Flight into Electrifying Witch Hunt --
+
+    public static readonly EnemyAction BewitchingFlightLine = new(ActionId.BewitchingFlightLine)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Bewitching Flight's wings fire lines down the arena; stand between them",
+    };
+
+    public static readonly EnemyAction Electray = new(ActionId.Electray)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the gun batteries on the walls fire Electray across the arena",
+    };
+
+    public static readonly EnemyAction ElectrifyingBurst = new(ActionId.ElectrifyingBurst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the wing lines burst wide, the inner three or the outer two at a time",
+    };
+
+    // UNVERIFIED: the vulnerability's length; the guide says it lasts into the physical Witch Hunt bait.
+    public static readonly EnemyAction ElectrifyingWitchHuntSpread = new(ActionId.ElectrifyingWitchHuntSpread)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 10f),
+            On(OnlyCastTarget, ApplyStatus(StatusId.ForkedLightning, 8.5f))],
+        DeathExplanation = "Electrifying Witch Hunt hits one role group: everyone spreads",
+    };
+
+    public static readonly EnemyAction ElectrifyingWitchHuntBait = new(ActionId.ElectrifyingWitchHuntBait)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 2f)],
+        DeathExplanation = "Witch Hunt hits the four nearest or farthest: the role without Forked Lightning takes it, spread",
+    };
+
+    public static readonly EnemyAction ForkedLightning = new(ActionId.ForkedLightning)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 2f)],
+        DeathExplanation = "Forked Lightning goes off round its holder: stand clear of them",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

@@ -27,10 +27,22 @@ public static class M4sConstants
         public const ushort PhysicalVulnerabilityUp = 4162;
         // UNVERIFIED: which Magic Vulnerability Up row the Bursts apply.
         public const ushort MagicVulnerabilityUp = 3516;
+        public const ushort ForkedLightning = 587;
     }
 
     public static class ActionId
     {
+        public const uint BewitchingFlightRight = 0x8DEF;
+        public const uint BewitchingFlightLeft = 0x9671;
+        public const uint BewitchingFlightLine = 0x95E9;
+        public const uint Electray = 0x95EB;
+        public const uint ElectrifyingWitchHunt = 0x95E5;
+        public const uint ElectrifyingWitchHuntSpread = 0x95E6;
+        public const uint ElectrifyingBurst = 0x95EA;
+        public const uint ForkedLightning = 0x95E7;
+        public const uint WitchHunt = 0x95DE;
+        public const uint ElectrifyingWitchHuntBait = 0x95DF;
+
         public const uint WideningWitchHunt = 0x95E0;
         public const uint NarrowingWitchHunt = 0x95E1;
         public const uint LightningVortexCast = 0x95E2;
