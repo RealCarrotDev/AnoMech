@@ -26,4 +26,12 @@ public static class M10sActions
         Effects = [Damage(split: Stack(6))],
         DeathExplanation = "Pyrotation is a party stack, three times over",
     };
+
+    // UNVERIFIED: the fire's size and how much it hurts.
+    public static readonly EnemyAction PyrotationFire = new(ActionId.Pyrotation)
+    {
+        Cast = new() { CastSecondsOverride = 1.5f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "each Pyrotation hit leaves fire where it landed: step out together before the next",
+    };
 }

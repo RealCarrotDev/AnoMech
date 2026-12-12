@@ -14,7 +14,7 @@ using static AnoMech.Scenarios.M10s.M10sConstants;
 namespace AnoMech.Scenarios.M10s.Opener;
 
 // Red Hot's opener: Hot Impact shared by the tanks, Alley-oop Inferno on everyone, then a
-// three-hit Pyrotation stack on the main tank.
+// three-hit Pyrotation stack on a healer, each hit leaving fire behind.
 public sealed class M10sOpenerScenario : IScenario<M10sOpenerRolls>
 {
     public string Name => "Hot Impact, Alley-oop Inferno, Pyrotation";
@@ -27,13 +27,16 @@ public sealed class M10sOpenerScenario : IScenario<M10sOpenerRolls>
     public const float InfernoLands = 14.0f;
     public const float PyrotationStarts = 16.0f;
     public static readonly float[] PyrotationHits = [21.2f, 23.2f, 25.2f];
+    public const float FireAfter = 1.0f;
 
     private SimWorld world = null!;
+    private Rolls<M10sOpenerRolls> rolls = null!;
     private SimEnemy? redHot;
 
-    public void Run(SimWorld worldParam, Rolls<M10sOpenerRolls> rolls, int? selectedAi)
+    public void Run(SimWorld worldParam, Rolls<M10sOpenerRolls> rollsParam, int? selectedAi)
     {
         world = worldParam;
+        rolls = rollsParam;
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sOpenerRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -52,7 +55,14 @@ public sealed class M10sOpenerScenario : IScenario<M10sOpenerRolls>
         });
         world.Events.Add(PyrotationStarts, () => redHot?.Cast(ActionId.PyrotationCast, animationLock: 1.1f));
         foreach (var hit in PyrotationHits)
-            world.Events.Add(hit, () => OnMainTank(M10sActions.Pyrotation));
+            world.Events.Add(hit, PyrotationHit);
+    }
+
+    private void PyrotationHit()
+    {
+        if (world.Party.Get(rolls.PyrotationTarget) is not { } healer || !healer.IsAlive()) return;
+        redHot?.CastFromHelper(M10sActions.Pyrotation, healer, at: healer.Placement());
+        world.Events.Add(FireAfter, () => redHot?.CastFromHelper(M10sActions.PyrotationFire, at: healer.Placement()));
     }
 
     private IEnumerable<SimCharacter> Alive() =>
