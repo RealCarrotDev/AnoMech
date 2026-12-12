@@ -49,6 +49,7 @@ using AnoMech.Scenarios.M4s.WitchHunt;
 using AnoMech.Scenarios.M5s.SnapTwist;
 using AnoMech.Scenarios.M5s.DiscoInfernal;
 using AnoMech.Scenarios.M5s.DeepCut;
+using AnoMech.Scenarios.M5s.ArcadyNightFever;
 using AnoMech.Scenarios.M6s.SprayPain;
 using AnoMech.Scenarios.M7s.Stoneringer;
 using AnoMech.Scenarios.M8s.Reign;
@@ -208,6 +209,7 @@ public sealed class ScenarioCatalog
         new M5sDeepCutScenario(),
         new M5sSnapTwistScenario(),
         new M5sDiscoInfernalScenario(),
+        new M5sArcadyNightFeverScenario(),
         new M6sSprayPainScenario(),
         new M7sStoneringerScenario(),
         new M8sReignScenario(),

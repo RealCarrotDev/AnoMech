@@ -84,4 +84,58 @@ public static class M5sActions
         Effects = [On(OnlyCastTarget, Damage(TankBuster)), On(ExceptCastTarget, Damage(Lethal)), On(OnlyCastTarget, ApplyStatus(StatusId.Bleeding, 12f))],
         DeathExplanation = "Deep Cut cleaves at the top two in enmity: tanks angle the cones apart, everyone else stays out",
     };
+
+    // -- Arcady Night Fever / Encore --
+
+    private const float GetDownHalfAngle = 22.5f * System.MathF.PI / 180f;
+
+    public static readonly EnemyAction GetDownFirst = new(ActionId.GetDownFirst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Get Down!: out of the middle first, then in and out by turns",
+    };
+
+    public static readonly EnemyAction GetDownCircle = new(ActionId.GetDownCircle)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Get Down!: out of the middle first, then in and out by turns",
+    };
+
+    public static readonly EnemyAction GetDownDonut = new(ActionId.GetDownDonut)
+    {
+        Area = new() { Size = 5f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Get Down!: out of the middle first, then in and out by turns",
+    };
+
+    public static readonly EnemyAction GetDownProtean = new(ActionId.GetDownProtean)
+    {
+        Area = new() { Size = GetDownHalfAngle },
+        Effects = [On(OnlyCastTarget, Damage()), On(ExceptCastTarget, Damage(Lethal))],
+        DeathExplanation = "Get Down!'s cone takes one player at a time: keep your own bearing, away from the others",
+    };
+
+    public static readonly EnemyAction GetDownRepeat = new(ActionId.GetDownRepeat)
+    {
+        Area = new() { Size = GetDownHalfAngle },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Get Down!'s cone strikes again where it hit: whoever it took steps aside",
+    };
+
+    public static readonly EnemyAction LetsDance = new(ActionId.LetsDanceAoe)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Let's Dance!: each frog in turn points at the half Dancing Green sweeps",
+    };
+
+    public static readonly EnemyAction LetsDanceRemix = new(ActionId.LetsDanceRemixAoe)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Let's Dance! Remix: each frog in turn points at the half Dancing Green sweeps, any of the four",
+    };
+
+    public static readonly EnemyAction MinorFreakOut = new(ActionId.MinorFreakOut)
+    {
+        Area = new() { AdjustTargets = Nobody },
+    };
 }
