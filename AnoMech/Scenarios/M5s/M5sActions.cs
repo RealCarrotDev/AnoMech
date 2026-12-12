@@ -138,4 +138,23 @@ public static class M5sActions
     {
         Area = new() { AdjustTargets = Nobody },
     };
+
+    // -- Ride the Waves / Quarter and Eighth Beats --
+
+    public static readonly EnemyAction RideTheWavesFlash = new(ActionId.RideTheWaves)
+    {
+        Area = new() { AdjustTargets = Nobody },
+    };
+
+    public static readonly EnemyAction QuarterBeats = new(ActionId.QuarterBeats)
+    {
+        Effects = [Damage(split: Exactly(2)), ApplyStatus(StatusId.MagicVulnerabilityUp, 2f)],
+        DeathExplanation = "Quarter Beats: four of one role are stacked on, each by exactly one partner",
+    };
+
+    public static readonly EnemyAction EighthBeats = new(ActionId.EighthBeats)
+    {
+        Effects = [Damage(split: Exactly(1)), ApplyStatus(StatusId.MagicVulnerabilityUp, 2f)],
+        DeathExplanation = "Eighth Beats: everyone is marked, spread out",
+    };
 }
