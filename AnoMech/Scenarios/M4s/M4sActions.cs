@@ -115,6 +115,49 @@ public static class M4sActions
         DeathExplanation = "Electrical Condenser bursts over three squares a side at two hits, five at three: stand in your count's square",
     };
 
+    // -- Ion Cluster --
+
+    // UNVERIFIED: that a second hit inside the vulnerability kills; the guide says three or more do.
+    public static readonly EnemyAction StampedingThunder = new(ActionId.StampedingThunder)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1.5f)],
+        DeathExplanation = "Stampeding Thunder pounds three of the four columns: run to the one the cannon isn't aimed at",
+    };
+
+    public static readonly EnemyAction StampedingThunderFinish = new(ActionId.StampedingThunderFinish)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Stampeding Thunder breaks three of the four columns",
+    };
+
+    public static readonly EnemyAction PositronStream = new(ActionId.PositronStream) { Effects = [Damage()] };
+    public static readonly EnemyAction NegatronStream = new(ActionId.NegatronStream) { Effects = [Damage()] };
+
+    public static readonly EnemyAction AxeCurrent = new(ActionId.AxeCurrent)
+    {
+        Area = new() { Size = 12.5f * System.MathF.PI / 180f },
+        Effects = [Damage()],
+    };
+
+    public static readonly EnemyAction SpinningCurrent = new(ActionId.SpinningCurrent)
+    {
+        Effects = [On(OnlyCastTarget, Damage()), On(ExceptCastTarget, Damage(Lethal))],
+        DeathExplanation = "Spinning Conductor bursts a little round its holder",
+    };
+
+    public static readonly EnemyAction RoundhouseCurrent = new(ActionId.RoundhouseCurrent)
+    {
+        Area = new() { Size = 10f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Roundhouse Conductor is a donut round its holder: keep within ten yalms of it",
+    };
+
+    public static readonly EnemyAction ColliderCurrent = new(ActionId.ColliderCurrent)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a Collider Conductor was not hit by a current",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

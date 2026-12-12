@@ -8,7 +8,7 @@ using static AnoMech.Scenarios.M3s.FuseOrFoe.M3sFuseOrFoeRolls;
 namespace AnoMech.Scenarios.M3s.FuseOrFoe;
 
 // UNVERIFIED: that the spin can start on any cardinal, turn either way, and that either diagonal can
-// take the first Explosive Rain; one log had east, clockwise, and northwest and southeast first.
+// take the first Explosive Rain; one log had south, counterclockwise, and northwest and southeast first.
 public sealed class M3sFuseOrFoeRolls : RollsDefinition<M3sFuseOrFoeRolls>
 {
     public static readonly Roll<Direction> SpinStart = Roll.AnyCardinal().Ui("Infernal Spin starts facing");

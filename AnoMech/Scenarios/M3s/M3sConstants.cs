@@ -122,8 +122,8 @@ public static class M3sConstants
         public const uint FuryLariatComboSecondRight = 0x9BEF;
         public const uint FuryLariatComboSecondLeft = 0x9BF0;
         public const uint FuseOrFoe = 0x9403;
-        public const uint InfernalSpinFirstClockwise = 0x941D;
-        public const uint InfernalSpinFirstCounterclockwise = 0x941C;
+        public const uint InfernalSpinFirstClockwise = 0x941C;
+        public const uint InfernalSpinFirstCounterclockwise = 0x941D;
         public const uint InfernalSpinFirst = 0x9BAF;
         public const uint InfernalSpinRest = 0x9BB0;
         public const uint ExplosiveRainCircleOne = 0x9416;

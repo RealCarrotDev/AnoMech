@@ -31,6 +31,13 @@ public static class M4sConstants
         public const ushort MagicVulnerabilityUp = 3516;
         public const ushort ForkedLightning = 587;
         public const ushort ElectricalCondenser = 3999;
+        public const ushort Positron = 4000;
+        public const ushort Negatron = 4001;
+        public const ushort RemoteCurrent = 4002;
+        public const ushort ProximateCurrent = 4003;
+        public const ushort SpinningConductor = 4004;
+        public const ushort RoundhouseConductor = 4005;
+        public const ushort ColliderConductor = 4006;
     }
 
     public static class ActionId
@@ -52,6 +59,20 @@ public static class M4sConstants
         public const uint LightningCageCell = 0x95CF;
         public const uint SparkII = 0x95CB;
         public const uint SparkIII = 0x95CC;
+
+        public const uint IonCluster = 0x95D4;
+        public const uint AimRight = 0x95D2;
+        public const uint AimLeft = 0x95D3;
+        public const uint StampedingThunder = 0x8D37;
+        public const uint StampedingThunderFinish = 0x8E2F;
+        public const uint ElectronStreamPositronNorth = 0x95D6;
+        public const uint ElectronStreamPositronSouth = 0x95D7;
+        public const uint PositronStream = 0x95D8;
+        public const uint NegatronStream = 0x95D9;
+        public const uint AxeCurrent = 0x95DA;
+        public const uint SpinningCurrent = 0x95DB;
+        public const uint RoundhouseCurrent = 0x95DC;
+        public const uint ColliderCurrent = 0x95DD;
 
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
