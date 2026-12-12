@@ -29,6 +29,8 @@ using AnoMech.Scenarios.M3s.TagTeam;
 using AnoMech.Scenarios.M3s.Fusefield;
 using AnoMech.Scenarios.M3s.BombarianSpecial;
 using AnoMech.Scenarios.M3s.FusesOfFury;
+using AnoMech.Scenarios.M3s.FuseOrFoe;
+using AnoMech.Scenarios.M3s.BarbarousBarrageTwo;
 using AnoMech.Scenarios.M4s.MidnightSabbath;
 using AnoMech.Scenarios.M4s.WitchHunt;
 using AnoMech.Scenarios.M5s.SnapTwist;
@@ -171,6 +173,8 @@ public sealed class ScenarioCatalog
         new M3sFusefieldScenario(),
         new M3sBombarianSpecialScenario(),
         new M3sFusesOfFuryScenario(),
+        new M3sFuseOrFoeScenario(),
+        new M3sBarbarousBarrageTwoScenario(),
         new M4sWitchHuntScenario(),
         new M4sMidnightSabbathScenario(),
         new M5sSnapTwistScenario(),

@@ -88,7 +88,7 @@ public static class M3sActions
     private static EnemyAction FuseExplosion(uint actionId) => new(actionId)
     {
         Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 3f)],
-        DeathExplanation = "players whose fuse goes off spread; the others stack in the middle",
+        DeathExplanation = "a fuse went off on another player or on you twice: players whose fuse goes off stand clear of everyone",
     };
 
     // -- Brutal Impact and Knuckle Sandwich: the first hit is the cast, the rest follow every 1.1s --
@@ -166,6 +166,39 @@ public static class M3sActions
     {
         Area = new() { Size = System.MathF.PI / 4f },
         Effects = [Damage()],
+    };
+
+    // -- Fuse or Foe: a turning cone, two waves of rings out of the corners, then everyone's fuse --
+
+    public static readonly EnemyAction InfernalSpinFirst = InfernalSpin(ActionId.InfernalSpinFirst);
+    public static readonly EnemyAction InfernalSpinRest = InfernalSpin(ActionId.InfernalSpinRest);
+
+    private static EnemyAction InfernalSpin(uint actionId) => new(actionId)
+    {
+        Area = new() { Size = System.MathF.PI / 6f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Infernal Spin turns a cone round Brute Bomber; follow just behind it",
+    };
+
+    public static readonly EnemyAction[] ExplosiveRainOne = ExplosiveRain(ActionId.ExplosiveRainCircleOne, ActionId.ExplosiveRainInnerOne, ActionId.ExplosiveRainOuterOne);
+    public static readonly EnemyAction[] ExplosiveRainTwo = ExplosiveRain(ActionId.ExplosiveRainCircleTwo, ActionId.ExplosiveRainInnerTwo, ActionId.ExplosiveRainOuterTwo);
+
+    private static EnemyAction[] ExplosiveRain(uint circle, uint inner, uint outer) =>
+    [
+        new(circle) { Effects = [Damage(Lethal)], DeathExplanation = "Explosive Rain starts as a circle, then rings out from it" },
+        new(inner) { Area = new() { Size = 8f }, Effects = [Damage(Lethal)], DeathExplanation = "Explosive Rain's first ring: stand where its circle went off" },
+        new(outer) { Area = new() { Size = 16f }, Effects = [Damage(Lethal)], DeathExplanation = "Explosive Rain's last ring: stand where its first ring went off" },
+    ];
+
+    // -- Barbarous Barrage 2: Brute Bomber charges across from a wall and back, each time with a fist up --
+
+    public static readonly EnemyAction[] BarrageLariatFirst = [BarrageLariat(ActionId.BarrageLariatComboFirstRight), BarrageLariat(ActionId.BarrageLariatComboFirstLeft)];
+    public static readonly EnemyAction[] BarrageLariatSecond = [BarrageLariat(ActionId.BarrageLariatComboSecondRight), BarrageLariat(ActionId.BarrageLariatComboSecondLeft)];
+
+    private static EnemyAction BarrageLariat(uint actionId) => new(actionId)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Lariat Combo covers the charge and the raised fist's whole side",
     };
 
     // -- Fusefield: a spark that meets a player bursts for everyone --
