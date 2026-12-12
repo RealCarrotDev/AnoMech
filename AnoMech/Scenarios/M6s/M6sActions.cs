@@ -1,3 +1,4 @@
+using System;
 using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
@@ -48,5 +49,44 @@ public static class M6sActions
     {
         Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1f)],
         DeathExplanation = "Sticky Mousse bursts on each rooted player: four to a stack, and never both",
+    };
+
+    // -- Wingmark and Double Style --
+
+    public static readonly EnemyAction DarkMist = new(ActionId.DarkMist)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the succubus's Dark Mist covers everything near it: get launched away from it",
+    };
+
+    public static readonly EnemyAction BadBreath = new(ActionId.BadBreath)
+    {
+        Area = new() { Size = 50f * MathF.PI / 180f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the morbol's Bad Breath sweeps the far side: the corners beside it are safe",
+    };
+
+    public static readonly EnemyAction PaintBombBurst = new(ActionId.PaintBombBurst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a paint bomb bursts where it sits",
+    };
+
+    public static readonly EnemyAction HeavenBombBurst = new(ActionId.HeavenBombBurst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a winged bomb flies forward before it bursts: where it sits is safe, where it faces is not",
+    };
+
+    public static readonly EnemyAction ColorClashParty = new(ActionId.ColorClash)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(4)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1f)],
+        DeathExplanation = "Color Clash, two shots: a four-player stack on each healer, never both",
+    };
+
+    public static readonly EnemyAction ColorClashPairs = new(ActionId.ColorClashPair)
+    {
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(2)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1f)],
+        DeathExplanation = "Color Clash, four shots: a pair stack on each support, never two",
     };
 }
