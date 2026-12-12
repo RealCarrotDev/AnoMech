@@ -7,6 +7,7 @@ using AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P6WrothFlames;
 using AnoMech.Scenarios.Dsr.P7ExaflaresEdge;
 using AnoMech.Scenarios.Fru.P2DiamondDust;
+using AnoMech.Scenarios.M1s.Mouser;
 using AnoMech.Scenarios.Fru.P2LightRampant;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
@@ -115,5 +116,6 @@ public sealed class ScenarioCatalog
         new UltimateAnnihilationScenario(),
         new UltimateSuppressionScenario(),
         new UcobP5ExaflaresScenario(),
+        new M1sMouserScenario(),
     ]);
 }
