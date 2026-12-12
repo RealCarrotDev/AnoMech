@@ -248,6 +248,24 @@ public static class M4sActions
         DeathExplanation = "a water tail knocks everyone away from its red dot: stand beside it, toward the middle",
     };
 
+    // -- Twilight Sabbath --
+
+    public static readonly EnemyAction WickedFirePuddle = new(ActionId.WickedFirePuddle)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Wicked Fire drops a big puddle where each player stood: bait it together, then leave",
+    };
+
+    public static readonly EnemyAction TwilightSidewiseSparkRight = TwilightSidewiseSpark(ActionId.TwilightSidewiseSparkRight);
+    public static readonly EnemyAction TwilightSidewiseSparkLeft = TwilightSidewiseSpark(ActionId.TwilightSidewiseSparkLeft);
+
+    private static EnemyAction TwilightSidewiseSpark(uint actionId) => new(actionId)
+    {
+        Area = new() { Size = System.MathF.PI / 2f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "each Wicked Replica cleaves half the arena to one side: two together leave one quarter",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

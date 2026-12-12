@@ -111,6 +111,12 @@ public static class M4sConstants
         public const uint SwitchOfFlame = 0x960E;
         public const uint SwitchOfTides = 0x960F;
 
+        public const uint TwilightSabbath = 0x9623;
+        public const uint WickedFire = 0x9630;
+        public const uint WickedFirePuddle = 0x9631;
+        public const uint TwilightSidewiseSparkRight = 0x9629;
+        public const uint TwilightSidewiseSparkLeft = 0x962A;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;

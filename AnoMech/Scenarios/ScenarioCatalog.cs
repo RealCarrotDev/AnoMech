@@ -39,6 +39,7 @@ using AnoMech.Scenarios.M4s.AetherialConversion;
 using AnoMech.Scenarios.M4s.IonCluster;
 using AnoMech.Scenarios.M4s.MustardBomb;
 using AnoMech.Scenarios.M4s.Sabertail;
+using AnoMech.Scenarios.M4s.TwilightSabbath;
 using AnoMech.Scenarios.M4s.MidnightSabbath;
 using AnoMech.Scenarios.M4s.WitchHunt;
 using AnoMech.Scenarios.M5s.SnapTwist;
@@ -192,6 +193,7 @@ public sealed class ScenarioCatalog
         new M4sSabertailScenario(),
         new M4sMustardBombScenario(),
         new M4sAetherialConversionScenario(),
+        new M4sTwilightSabbathScenario(),
         new M4sMidnightSabbathScenario(),
         new M5sSnapTwistScenario(),
         new M6sSprayPainScenario(),
