@@ -15,8 +15,8 @@ public static class M12sActions
 
     public static readonly EnemyAction MortalSlayerPurple = new(ActionId.MortalSlayerPurple)
     {
-        Effects = [Damage(TankBuster)],
-        DeathExplanation = "a purple Mortal Slayer orb is a tank buster: only tanks take it",
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), TankBuster), ApplyStatus(StatusId.MagicVulnerabilityUp, 15f)],
+        DeathExplanation = "a purple Mortal Slayer orb is a tank buster: main tank takes the first, off tank the second",
     };
 
     public static readonly EnemyAction PhagocyteSpotlight = new(ActionId.PhagocyteSpotlight)

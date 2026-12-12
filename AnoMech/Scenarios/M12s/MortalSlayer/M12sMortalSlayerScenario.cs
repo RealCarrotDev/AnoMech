@@ -12,8 +12,8 @@ using static AnoMech.Scenarios.M12s.M12sConstants;
 
 namespace AnoMech.Scenarios.M12s.MortalSlayer;
 
-// Mortal Slayer: four waves of two orbs from beyond the north wall, each taken by the player nearest
-// it. Green orbs are for the six non-tanks, one each; the purple wave is a buster for the tanks.
+// Mortal Slayer: four orbs on each side of Lindwurm, two at a time, each striking the player nearest
+// it on its side. Green orbs are for non-tanks, one each; the two purple orbs are tank busters.
 public sealed class M12sMortalSlayerScenario : IScenario<M12sMortalSlayerRolls>
 {
     public string Name => "Mortal Slayer";
@@ -22,7 +22,9 @@ public sealed class M12sMortalSlayerScenario : IScenario<M12sMortalSlayerRolls>
     public IReadOnlyList<IScenarioAi> AiStrats => [new M12sMortalSlayerAi()];
 
     public static readonly float[] Waves = [14.05f, 17.08f, 20.05f, 23.08f];
-    public static readonly Vector3[] Orbs = [new(-14f, 0f, -30f), new(14f, 0f, -30f)];
+
+    // UNVERIFIED: where the orbs hang; roughly level with the boss's hands on each side.
+    public static Vector3 OrbAt(float side) => new(14f * side, 0f, -30f);
 
     private SimWorld world = null!;
     private Rolls<M12sMortalSlayerRolls> rolls = null!;
@@ -44,18 +46,22 @@ public sealed class M12sMortalSlayerScenario : IScenario<M12sMortalSlayerRolls>
         world.Events.Add(2.00f, () => lindwurm?.Cast(ActionId.MortalSlayerCast, animationLock: 1.1f));
         for (var wave = 0; wave < Waves.Length; wave++)
         {
-            var w = wave;
-            world.Events.Add(Waves[w], () => Drop(rolls.IsPurple(w)));
+            var pair = new[] { rolls.Order[2 * wave], rolls.Order[2 * wave + 1] };
+            world.Events.Add(Waves[wave], () => Strike(pair));
         }
     }
 
-    private void Drop(bool purple)
+    private void Strike(SlayerOrb[] pair)
     {
         var alive = Enum.GetValues<PartyRole>().Select(world.Party.Get).OfType<SimCharacter>().Where(m => m.IsAlive()).ToList();
-        foreach (var orb in Orbs)
+        foreach (var side in pair.GroupBy(rolls.SideOf))
         {
-            if (alive.OrderBy(m => Vector3.DistanceSquared(m.Position, orb)).FirstOrDefault() is not { } target) continue;
-            lindwurm?.CastFromHelper(purple ? M12sActions.MortalSlayerPurple : M12sActions.MortalSlayerGreen, target, at: target.Placement());
+            var orbAt = OrbAt(side.Key);
+            var nearest = alive.Where(m => MathF.Sign(m.Position.X) == MathF.Sign(side.Key))
+                .OrderBy(m => Vector3.DistanceSquared(m.Position, orbAt))
+                .ToList();
+            foreach (var (orb, target) in side.Zip(nearest))
+                lindwurm?.CastFromHelper(orb.Purple ? M12sActions.MortalSlayerPurple : M12sActions.MortalSlayerGreen, target, at: target.Placement());
         }
     }
 }

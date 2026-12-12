@@ -28,7 +28,7 @@ public static class M12sConstants
 
     public static class StatusId
     {
-        // UNVERIFIED: which Magic Vulnerability Up row a green orb applies, and for how long.
+        // UNVERIFIED: which Magic Vulnerability Up row an orb applies, and for how long.
         public const ushort MagicVulnerabilityUp = 3516;
     }
 }
