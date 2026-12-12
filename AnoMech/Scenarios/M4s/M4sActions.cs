@@ -345,6 +345,14 @@ public static class M4sActions
         DeathExplanation = "Laceration cones from the middle at one role group: each shares with one partner of the other",
     };
 
+    // -- Wicked Bolt --
+
+    public static readonly EnemyAction WickedBoltStack = new(ActionId.WickedBoltStack)
+    {
+        Effects = [Damage(split: Stack(8))],
+        DeathExplanation = "Wicked Bolt is a five-hit stack for the whole party",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

@@ -149,6 +149,9 @@ public static class M4sConstants
         public const uint SwordQuiverBurst = 0x9600;
         public const uint SwordQuiverLaceration = 0x9601;
 
+        public const uint WickedBolt = 0x92C2;
+        public const uint WickedBoltStack = 0x95EE;
+
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
         public const uint BewitchingFlightLine = 0x95E9;

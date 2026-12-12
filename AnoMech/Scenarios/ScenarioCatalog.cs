@@ -42,6 +42,7 @@ using AnoMech.Scenarios.M4s.MustardBomb;
 using AnoMech.Scenarios.M4s.Sabertail;
 using AnoMech.Scenarios.M4s.SunriseSabbath;
 using AnoMech.Scenarios.M4s.SwordQuiver;
+using AnoMech.Scenarios.M4s.WickedBolt;
 using AnoMech.Scenarios.M4s.TwilightSabbath;
 using AnoMech.Scenarios.M4s.MidnightSabbath;
 using AnoMech.Scenarios.M4s.WitchHunt;
@@ -200,6 +201,7 @@ public sealed class ScenarioCatalog
         new M4sFlameSlashScenario(),
         new M4sSunriseSabbathScenario(),
         new M4sSwordQuiverScenario(),
+        new M4sWickedBoltScenario(),
         new M4sMidnightSabbathScenario(),
         new M5sSnapTwistScenario(),
         new M6sSprayPainScenario(),
