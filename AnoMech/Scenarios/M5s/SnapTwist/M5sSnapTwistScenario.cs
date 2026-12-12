@@ -77,9 +77,9 @@ public sealed class M5sSnapTwistScenario : IScenario<M5sSnapTwistRolls>
     {
         if (rolls.Record.Roles)
         {
-            AimAt(PartyRole.MainTank, M5sActions.PlayASideTanks);
-            AimAt(PartyRole.RegenHealer, M5sActions.PlayASideHealers);
-            AimAt(PartyRole.MeleeDpsA, M5sActions.PlayASideDps);
+            AimAt(rolls.ASideTank, M5sActions.PlayASideTanks);
+            AimAt(rolls.ASideHealer, M5sActions.PlayASideHealers);
+            AimAt(rolls.ASideDps, M5sActions.PlayASideDps);
         }
         else
         {

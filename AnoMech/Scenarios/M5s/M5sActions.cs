@@ -23,8 +23,6 @@ public static class M5sActions
     public static readonly EnemyAction[] FourSnap =
         [Snap(ActionId.FourSnapFirst), Snap(ActionId.FourSnapSecond), Snap(ActionId.FourSnapThird), Snap(ActionId.FourSnapNeedle)];
 
-    // UNVERIFIED: that A-side is one cone per role and B-side one line per light party, aimed at a
-    // player of each.
     public static readonly EnemyAction PlayASideTanks = PlayASide(2);
     public static readonly EnemyAction PlayASideHealers = PlayASide(2);
     public static readonly EnemyAction PlayASideDps = PlayASide(4);
