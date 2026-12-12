@@ -54,6 +54,7 @@ using AnoMech.Scenarios.M5s.ArcadyNightEncore;
 using AnoMech.Scenarios.M5s.RideTheWaves;
 using AnoMech.Scenarios.M5s.Moonburn;
 using AnoMech.Scenarios.M5s.BackUpDance;
+using AnoMech.Scenarios.M5s.Hustle;
 using AnoMech.Scenarios.M6s.SprayPain;
 using AnoMech.Scenarios.M7s.Stoneringer;
 using AnoMech.Scenarios.M8s.Reign;
@@ -217,6 +218,7 @@ public sealed class ScenarioCatalog
         new M5sRideTheWavesScenario(),
         new M5sMoonburnScenario(),
         new M5sBackUpDanceScenario(),
+        new M5sHustleScenario(),
         new M5sArcadyNightEncoreScenario(),
         new M6sSprayPainScenario(),
         new M7sStoneringerScenario(),

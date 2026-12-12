@@ -170,11 +170,28 @@ public static class M5sActions
 
     // -- Disco Infernal 2: Back-Up Dance --
 
-    // UNVERIFIED: a cone that takes anyone besides its bait as lethal.
+    // UNVERIFIED: a cone that takes anyone besides its bait as lethal, and the Fan lasting long enough
+    // that no one baits twice.
     public static readonly EnemyAction BackUpDance = new(ActionId.BackUpDance)
     {
         Area = new() { Size = GetDownHalfAngle },
-        Effects = [On(OnlyCastTarget, Damage()), On(OnlyCastTarget, ApplyStatus(StatusId.FrogtourageFan, 3f)), On(ExceptCastTarget, Damage(Lethal))],
+        Effects = [On(OnlyCastTarget, Damage(VulnerableTo(StatusId.FrogtourageFan))), On(OnlyCastTarget, ApplyStatus(StatusId.FrogtourageFan, 20f)), On(ExceptCastTarget, Damage(Lethal))],
         DeathExplanation = "Back-Up Dance: each frog cones whoever is nearest; its bait stands right outside it, everyone else well away",
+    };
+
+    // -- Frogtourage 2: Do the Hustle --
+
+    public static readonly EnemyAction DoTheHustleFrog = new(ActionId.DoTheHustleFrogA)
+    {
+        Area = new() { Size = System.MathF.PI / 2f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Do the Hustle: two frogs each sweep the half before them, leaving the cardinal behind both safe",
+    };
+
+    public static readonly EnemyAction DoTheHustleBoss = new(ActionId.DoTheHustleBossA)
+    {
+        Area = new() { Size = System.MathF.PI / 2f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Do the Hustle: Dancing Green sweeps the half he faces",
     };
 }

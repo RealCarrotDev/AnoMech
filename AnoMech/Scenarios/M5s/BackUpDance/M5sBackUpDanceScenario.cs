@@ -38,7 +38,7 @@ public sealed class M5sBackUpDanceScenario : IScenario<M5sBackUpDanceRolls>
 
     private const float CastShortfall = 0.3f;
     private const float DiscoCast = 4f;
-    private const float DanceCast = 9.2f;
+    private const float DanceCast = 8.9f;
 
     public static float Bearing(int index, bool intercardinal) => (index * 90f + (intercardinal ? 45f : 0f)) * MathF.PI / 180f;
 
