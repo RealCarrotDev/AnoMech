@@ -295,6 +295,34 @@ public static class M4sActions
 
     public static readonly EnemyAction ChainLightningRest = ChainLightningFirst with { ActionId = ActionId.ChainLightningRest };
 
+    // -- Sunrise Sabbath --
+
+    public static readonly EnemyAction SunrisePositronStream = SunriseStream(ActionId.SunrisePositronStream);
+    public static readonly EnemyAction SunriseNegatronStream = SunriseStream(ActionId.SunriseNegatronStream);
+    public static readonly EnemyAction SunrisePositronStreamSecond = SunriseStream(ActionId.SunrisePositronStreamSecond);
+    public static readonly EnemyAction SunriseNegatronStreamSecond = SunriseStream(ActionId.SunriseNegatronStreamSecond);
+
+    private static EnemyAction SunriseStream(uint actionId) => new(actionId)
+    {
+        Effects = [Damage()],
+        DeathExplanation = "each cannon fires at whoever is nearest: that must be a player of the other charge whose turn it is, alone in the line",
+    };
+
+    public static readonly EnemyAction SoaringSoulpress = new(ActionId.SoaringSoulpress)
+    {
+        Effects = [Damage()],
+        DeathExplanation = "each Soaring Soulpress tower takes two players",
+    };
+
+    public static readonly EnemyAction SoaringSoulpressSecond = SoaringSoulpress with { ActionId = ActionId.SoaringSoulpressSecond };
+
+    // UNVERIFIED: lethal stands in for the heavy raidwide and Sustained Damage a missed tower deals.
+    public static readonly EnemyAction SoaringSoulpressUnsoaked = new(ActionId.SoaringSoulpressUnsoaked)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a Soaring Soulpress tower had fewer than two players",
+    };
+
     // -- Widening / Narrowing Witch Hunt --
 
     public static readonly EnemyAction LightningVortex = new(ActionId.LightningVortex)

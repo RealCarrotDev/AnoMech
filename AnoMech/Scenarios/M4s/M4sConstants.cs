@@ -42,6 +42,10 @@ public static class M4sConstants
         public const ushort ColliderConductor = 4006;
         public const ushort MustardBomb = 4007;
         public const ushort MustardBombproof = 4008;
+        public const ushort Marker = 2970;
+        public const ushort PositronCannon = 0x2F5;
+        // UNVERIFIED: the negatron cannon's marker.
+        public const ushort NegatronCannon = 0x2F4;
     }
 
     public static class ActionId
@@ -127,6 +131,16 @@ public static class M4sConstants
         public const uint ChainLightning = 0x9619;
         public const uint ChainLightningFirst = 0x961A;
         public const uint ChainLightningRest = 0x961B;
+
+        public const uint SunriseIonCluster = 0x9622;
+        public const uint SunriseSabbath = 0x9ABA;
+        public const uint SunrisePositronStream = 0x9625;
+        public const uint SunriseNegatronStream = 0x9626;
+        public const uint SoaringSoulpress = 0x9628;
+        public const uint SunrisePositronStreamSecond = 0x9959;
+        public const uint SunriseNegatronStreamSecond = 0x995A;
+        public const uint SoaringSoulpressSecond = 0x995B;
+        public const uint SoaringSoulpressUnsoaked = 0x9981;
 
         public const uint BewitchingFlightRight = 0x8DEF;
         public const uint BewitchingFlightLeft = 0x9671;
