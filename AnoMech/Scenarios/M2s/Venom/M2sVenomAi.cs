@@ -19,8 +19,8 @@ public sealed class M2sVenomAi : IScenarioAi<Rolls<M2sVenomRolls>>
     private const float PairRadius = 12f;
     private const float HugRadius = 2f;
     private const float FlankX = 11f;
-    private const float MoveInBefore = 4.5f;
-    private const float MoveOutAfter = 0.2f;
+    internal const float MoveInBefore = 4.5f;
+    internal const float MoveOutAfter = 0.2f;
 
     private static readonly Dictionary<PartyRole, float> SpreadBearing = new()
     {
@@ -42,28 +42,39 @@ public sealed class M2sVenomAi : IScenarioAi<Rolls<M2sVenomRolls>>
         ai.Move(1f, () => ByRole(role => OnBearing(SpreadBearing[role], 5f)));
         DodgeThenRelease(ai, M2sVenomScenario.FirstPatternAt, rolls.FirstPattern, rolls.FirstVenom);
         DodgeThenRelease(ai, M2sVenomScenario.SecondPatternAt, rolls.SecondPattern, rolls.SecondVenom);
+        ai.Move(M2sVenomScenario.SecondVenomAt + 1.5f, () => ByRole(role => BusterSpot(rolls.KillerSting, role)), jitter: 0.2f);
     }
 
     private static void DodgeThenRelease(AiManager ai, float patternAt, SpearPattern pattern, StoredVenom venom)
     {
         var resolves = patternAt + M2sVenomScenario.PatternResolvesAfter;
-        ai.Move(resolves - MoveInBefore, () => ByRole(role => SafeFrom(pattern, role)), jitter: 0.2f);
-        ai.Move(resolves + MoveOutAfter, () => ByRole(role => ReleaseSpot(venom, role)), jitter: 0.2f, sprint: true);
+        ai.Move(resolves - MoveInBefore, () => ByRole(role => SafeFrom(pattern == SpearPattern.Twist, role)), jitter: 0.2f);
+        ai.Move(resolves + MoveOutAfter, () => ByRole(role => ReleaseSpot(venom.OnEveryone, role)), jitter: 0.2f, sprint: true);
     }
 
-    private static Vector3 SafeFrom(SpearPattern pattern, PartyRole role)
+    internal static Vector3 SafeFrom(bool twist, PartyRole role)
     {
         var bearing = SpreadBearing[role];
-        if (pattern == SpearPattern.Twist) return OnBearing(bearing, HugRadius);
+        if (twist) return OnBearing(bearing, HugRadius);
         var east = bearing is > 0f and < 180f || role == PartyRole.MainTank;
         var spot = OnBearing(bearing, 4f);
         return new Vector3(east ? FlankX : -FlankX, 0f, spot.Z);
     }
 
-    private static Vector3 ReleaseSpot(StoredVenom venom, PartyRole role)
-        => venom.OnEveryone
+    internal static Vector3 ReleaseSpot(bool spread, PartyRole role)
+        => spread
             ? OnBearing(SpreadBearing[role], role.IsDps() ? DpsSpreadRadius : SupportSpreadRadius)
             : OnBearing(PairBearing[role], PairRadius);
+
+    private static Vector3 BusterSpot(bool killerSting, PartyRole role) =>
+        (killerSting, role) switch
+        {
+            (_, PartyRole.MainTank) => OnBearing(0f, 5f),
+            (true, PartyRole.OffTank) => OnBearing(0f, 4f),
+            (false, PartyRole.OffTank) => OnBearing(180f, 5f),
+            (true, _) => OnBearing(180f, 8f),
+            _ => OnBearing(role is PartyRole.ShieldHealer or PartyRole.MeleeDpsB or PartyRole.CasterDps ? 90f : 270f, 6f),
+        };
 
     private static Vector3 OnBearing(float degrees, float radius)
     {

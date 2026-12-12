@@ -14,7 +14,7 @@ namespace AnoMech.Scenarios.M2s.Venom;
 // M2S opener: Call Me Honey, then Splash of Venom (eight spreads) and Drop of Venom (partner stacks on
 // one role group), each held until a few seconds after the next Tempting Twist or Honey Beeline.
 // Both leave Poison Resistance Down II, so a second circle on anyone kills. The Splinter globs are
-// left out.
+// left out. Honey closes with a tank buster.
 public sealed class M2sVenomScenario : IScenario<M2sVenomRolls>
 {
     public string Name => "Splash / Drop of Venom";
@@ -27,6 +27,8 @@ public sealed class M2sVenomScenario : IScenario<M2sVenomRolls>
     public const float SecondPatternAt = 38.48f;
     public const float SecondVenomAt = 49.15f;
     public const float PatternResolvesAfter = 6.19f;
+    public const float BusterCastAt = 55.00f;
+    public const float BusterHitsAt = 61.20f;
 
     private SimWorld world = null!;
     private Rolls<M2sVenomRolls> rolls = null!;
@@ -47,6 +49,9 @@ public sealed class M2sVenomScenario : IScenario<M2sVenomRolls>
         world.Events.Add(31.31f, () => honey?.Cast(rolls.SecondVenom.BossCast, animationLock: 1.1f));
         world.Events.Add(SecondPatternAt, () => Spears(rolls.SecondPattern));
         world.Events.Add(SecondVenomAt, () => ReleaseVenom(rolls.SecondVenom));
+        world.Events.Add(BusterCastAt - 0.1f, MarkTanks);
+        world.Events.Add(BusterCastAt, () => honey?.Cast(rolls.KillerSting ? ActionId.KillerSting : ActionId.StingingSlash, animationLock: 1.1f));
+        world.Events.Add(BusterHitsAt - 1f, TankBuster);
     }
 
     private void SpawnHoney()
@@ -71,5 +76,26 @@ public sealed class M2sVenomScenario : IScenario<M2sVenomRolls>
         foreach (var role in roles)
             if (world.Party.Get(role) is { } target && target.IsAlive())
                 honey?.CastFromHelper(venom.Hit, target, at: target.Placement());
+    }
+
+    private IEnumerable<SimCharacter> BusterTargets()
+    {
+        PartyRole[] roles = rolls.KillerSting ? [PartyRole.MainTank] : [PartyRole.MainTank, PartyRole.OffTank];
+        foreach (var role in roles)
+            if (world.Party.Get(role) is { } tank && tank.IsAlive())
+                yield return tank;
+    }
+
+    private void MarkTanks()
+    {
+        foreach (var tank in BusterTargets())
+            tank.AttachLockonVfx(rolls.KillerSting ? LockonId.KillerSting : LockonId.StingingSlash);
+    }
+
+    private void TankBuster()
+    {
+        foreach (var tank in BusterTargets())
+            if (rolls.KillerSting) honey?.CastFromHelper(M2sActions.KillerStingStack, tank, at: tank.Placement());
+            else honey?.CastFromHelper(M2sActions.StingingSlashCone, tank, at: honey.Placement());
     }
 }

@@ -76,6 +76,7 @@ public static class M2sActions
     // -- Honey B. Live beats: what hits there adds to the Heart Gauge --
 
     public static readonly EnemyAction BeatRaidwide = new(ActionId.HoneyBLiveFirstBeatHit) { Effects = [Damage()] };
+    public static readonly EnemyAction SecondBeatRaidwide = BeatRaidwide with { ActionId = ActionId.HoneyBLiveSecondBeatHit };
 
     public static readonly EnemyAction Fracture = new(ActionId.Fracture)
     {
