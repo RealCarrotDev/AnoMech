@@ -20,6 +20,7 @@ using AnoMech.Scenarios.M5s.SnapTwist;
 using AnoMech.Scenarios.M6s.SprayPain;
 using AnoMech.Scenarios.M7s.Stoneringer;
 using AnoMech.Scenarios.M8s.Reign;
+using AnoMech.Scenarios.M9s.HalfMoon;
 using AnoMech.Scenarios.Fru.P2LightRampant;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
@@ -141,5 +142,6 @@ public sealed class ScenarioCatalog
         new M6sSprayPainScenario(),
         new M7sStoneringerScenario(),
         new M8sReignScenario(),
+        new M9sHalfMoonScenario(),
     ]);
 }
