@@ -12,7 +12,7 @@ namespace AnoMech.Scenarios.M6s.SprayPain;
 
 public sealed class M6sSprayPainAi : IScenarioAi<Rolls<M6sSprayPainRolls>>
 {
-    public string Name => "Step to the nearest spot outside the next five cacti";
+    public string Name => "Step to the nearest spot outside the next five cacti; then the Heating Up tank goes to the east wall, the DPS to the west, and the rest stack in the middle";
 
     private const float CactusRadius = 10f;
     private const float Margin = 1.5f;
@@ -29,6 +29,10 @@ public sealed class M6sSprayPainAi : IScenarioAi<Rolls<M6sSprayPainRolls>>
             var lands = M6sSprayPainScenario.FirstWaveStarts + i * M6sSprayPainScenario.WaveEvery + M6sSprayPainScenario.WaveCast;
             ai.Move(i == 0 ? 2f : lands - M6sSprayPainScenario.WaveEvery + 0.1f, () => Everyone(spot), jitter: 0.3f, sprint: true);
         }
+        ai.Move(M6sSprayPainScenario.LastCacti + 0.1f, () => AiMove.Create(Enum.GetValues<PartyRole>().Select(role => (Vector2?)(
+            role == rolls.HeatingTank ? new Vector2(18f, 0f)
+            : role == rolls.HeatingDps ? new Vector2(-18f, 0f)
+            : Vector2.Zero)).ToArray()).NaturalOrder(), jitter: 0.3f, sprint: true);
     }
 
     private static Vector2 NearestSafe(Vector2 from, Vector2[] cacti)

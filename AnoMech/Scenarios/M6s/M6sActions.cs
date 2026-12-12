@@ -51,6 +51,21 @@ public static class M6sActions
         DeathExplanation = "Sticky Mousse bursts on each rooted player: four to a stack, and never both",
     };
 
+    // -- Desert --
+
+    public static readonly EnemyAction Brulee = new(ActionId.Brulee)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Heating Up explodes 15 around its player: take it to a wall away from the party",
+    };
+
+    // UNVERIFIED: how many Burning Up needs; the guide has the whole party take it.
+    public static readonly EnemyAction CrowdBrulee = new(ActionId.CrowdBrulee)
+    {
+        Effects = [Damage(split: Stack(6))],
+        DeathExplanation = "Burning Up is a party stack: everyone but the two Heating Up players shares it",
+    };
+
     // -- Wingmark and Double Style --
 
     public static readonly EnemyAction DarkMist = new(ActionId.DarkMist)
