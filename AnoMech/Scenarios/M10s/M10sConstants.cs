@@ -27,6 +27,8 @@ public static class M10sConstants
         public const uint AlleyOopInferno = 0xB5C1;
         public const uint PyrotationCast = 0xB5C2;
         public const uint Pyrotation = 0xB5C3;
+        public const uint CutbackBlazeCast = 46537;
+        public const uint CutbackBlaze = 46538;
         public const uint SickSwellCast = 46539;
         public const uint SickSwell = 46540;
         public const uint SickestTakeOffCast = 46541;

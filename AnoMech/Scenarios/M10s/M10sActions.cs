@@ -36,6 +36,13 @@ public static class M10sActions
         DeathExplanation = "each Pyrotation hit leaves fire where it landed: step out together before the next",
     };
 
+    public static readonly EnemyAction CutbackBlaze = new(ActionId.CutbackBlaze)
+    {
+        Area = new() { Size = 11f * MathF.PI / 12f },
+        Effects = [Damage()],
+        DeathExplanation = "Cutback Blaze sets all but a 30° cone behind Red Hot alight, the cone pointing away from the furthest player",
+    };
+
     public static readonly EnemyAction SickSwell = new(ActionId.SickSwell)
     {
         Effects = [Damage()],
