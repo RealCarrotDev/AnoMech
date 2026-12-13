@@ -60,6 +60,7 @@ using AnoMech.Scenarios.M6s.SprayPain;
 using AnoMech.Scenarios.M6s.ColorRiot;
 using AnoMech.Scenarios.M6s.Wingmark;
 using AnoMech.Scenarios.M6s.Quicksand;
+using AnoMech.Scenarios.M6s.River;
 using AnoMech.Scenarios.M7s.Stoneringer;
 using AnoMech.Scenarios.M8s.Reign;
 using AnoMech.Scenarios.M9s.HalfMoon;
@@ -229,6 +230,7 @@ public sealed class ScenarioCatalog
         new M6sWingmarkScenario(),
         new M6sSprayPainScenario(),
         new M6sQuicksandScenario(),
+        new M6sRiverScenario(),
         new M7sStoneringerScenario(),
         new M8sReignScenario(),
         new M9sHalfMoonScenario(),

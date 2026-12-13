@@ -78,6 +78,20 @@ public static class M6sActions
         DeathExplanation = "Pudding Graf drops a bomb on everyone: spread six apart",
     };
 
+    // -- River --
+
+    public static readonly EnemyAction TasteOfFire = new(ActionId.TasteOfFire)
+    {
+        Effects = [Damage(split: Stack(4))],
+        DeathExplanation = "Taste of Fire: a four-player stack on each healer, taken in the water",
+    };
+
+    public static readonly EnemyAction TasteOfThunder = new(ActionId.TasteOfThunder)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Taste of Thunder: everyone spreads six apart, out of the water",
+    };
+
     // -- Wingmark and Double Style --
 
     public static readonly EnemyAction DarkMist = new(ActionId.DarkMist)
