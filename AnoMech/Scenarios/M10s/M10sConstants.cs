@@ -72,11 +72,16 @@ public static class M10sConstants
         public const uint ReverseAlleyOopRepeat = 46562;
         public const uint DeepImpactCast = 46519;
         public const uint DeepImpact = 44486;
+        public const uint HotImpact2 = 46464;
+        public const uint FiresnakingCast = 45953;
+        public const uint WatersnakingCast = 45954;
     }
 
     public static class StatusId
     {
         // UNVERIFIED: which Magic Vulnerability Up row the spread applies.
         public const ushort MagicVulnerabilityUp = 3516;
+        public const ushort Firesnaking = 4974;
+        public const ushort Watersnaking = 4975;
     }
 }

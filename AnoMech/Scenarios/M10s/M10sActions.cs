@@ -16,6 +16,12 @@ public static class M10sActions
         DeathExplanation = "Hot Impact is shared by the two tanks, and only them",
     };
 
+    public static readonly EnemyAction HotImpact2 = HotImpact with
+    {
+        ActionId = ActionId.HotImpact2,
+        DeathExplanation = "in the snaking phase Hot Impact lands on the fire team's tank: the water team's tank comes to share it, everyone else stays clear",
+    };
+
     public static readonly EnemyAction AlleyOopInferno = new(ActionId.AlleyOopInferno)
     {
         Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 2f)],
