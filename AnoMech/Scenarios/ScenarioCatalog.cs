@@ -80,6 +80,7 @@ using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.AssaultApex;
 using AnoMech.Scenarios.M11s.DanceOfDomination;
 using AnoMech.Scenarios.M11s.GreatWallOfFire;
+using AnoMech.Scenarios.M11s.Meteorain;
 using AnoMech.Scenarios.M11s.AssaultEvolved;
 using AnoMech.Scenarios.M11s.OrbitalOmen;
 using AnoMech.Scenarios.M11s.PowerfulGust;
@@ -273,6 +274,7 @@ public sealed class ScenarioCatalog
         new M11sAssaultApexScenario(),
         new M11sDanceOfDominationScenario(),
         new M11sGreatWallOfFireScenario(),
+        new M11sMeteorainScenario(),
         new M11sRawSteelScenario(),
         new M11sVoidStardustScenario(),
         new M11sOrbitalOmenScenario(),

@@ -60,6 +60,15 @@ public static class M11sConstants
         public const uint GreatWallOfFire = 46123;
         public const uint GreatWallOfFireLine = 46124;
         public const uint WallExplosion = 46126;
+        public const uint Meteorain = 46132;
+        public const uint CosmicKiss = 46133;
+        public const uint ForegoneFatality = 46134;
+        public const uint CometExplosion = 46136;
+        public const uint FearsomeFireball = 46137;
+        public const uint FearsomeFireballCharge = 46138;
+        public const uint TripleTyrannhilation = 46139;
+        public const uint TripleTyrannhilationCast = 46140;
+        public const uint Shockwave = 46141;
     }
 
     public static class StatusId

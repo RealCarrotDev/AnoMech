@@ -3,6 +3,7 @@ using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
 using static AnoMech.Core.EnemyActions.Distribution;
+using static AnoMech.Core.EnemyActions.Targets;
 using static AnoMech.Scenarios.M11s.M11sConstants;
 
 namespace AnoMech.Scenarios.M11s;
@@ -130,6 +131,24 @@ public static class M11sActions
     {
         Effects = [Damage(Lethal)],
         DeathExplanation = "the Great Wall of Fire line explodes where the Tyrant was facing just after it: the tanks walk round before it goes off",
+    };
+
+    public static readonly EnemyAction CosmicKiss = new(ActionId.CosmicKiss)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction CometExplosion = new(ActionId.CometExplosion)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a rock broken by Fearsome Fireball explodes: get well clear of it",
+    };
+
+    public static readonly EnemyAction Shockwave = new(ActionId.Shockwave)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
     };
 
     public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
