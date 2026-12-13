@@ -35,6 +35,34 @@ public static class M9sActions
 
     public static readonly EnemyAction AetherlettingX = AetherlettingPlus with { Area = new() { Rotation = MathF.PI / 4f } };
 
+    public static readonly EnemyAction BloodyBondageParty = new(ActionId.BloodyBondageParty)
+    {
+        Effects = [Damage(split: Exactly(4))],
+        DeathExplanation = "Undead Deathmatch's towers each take exactly four: light party 1 north, light party 2 south",
+    };
+
+    public static readonly EnemyAction SanguineScratchFirst = new(ActionId.SanguineScratchFirst)
+    {
+        Area = new() { Size = MathF.PI / 12f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Sanguine Scratch's cones repeat 22.5° over every 2.5 s: step into the slice just hit, the way the bat travels",
+    };
+
+    public static readonly EnemyAction SanguineScratchRepeat = SanguineScratchFirst with { ActionId = ActionId.SanguineScratchRepeat };
+
+    public static readonly EnemyAction BreakdownDrop = new(ActionId.BreakdownDrop)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Breakdown Drop is a circle on the bat: leave it for the boss's hitbox",
+    };
+
+    public static readonly EnemyAction BreakwingBeat = new(ActionId.BreakwingBeat)
+    {
+        Area = new() { Size = 4f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Breakwing Beat is a donut around the bat: stand right on it",
+    };
+
     private static EnemyAction HalfMoon(uint id) => new(id)
     {
         Area = new() { Size = MathF.PI / 2f },

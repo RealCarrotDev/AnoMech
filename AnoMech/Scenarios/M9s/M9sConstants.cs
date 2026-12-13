@@ -31,5 +31,12 @@ public static class M9sConstants
         public const uint AetherlettingCone = 45969;
         public const uint AetherlettingSpread = 45970;
         public const uint AetherlettingCross = 45971;
+        public const uint UndeadDeathmatch = 45984;
+        public const uint BloodyBondageParty = 45985;
+        public const uint SanguineScratchCast = 45988;
+        public const uint SanguineScratchFirst = 45989;
+        public const uint SanguineScratchRepeat = 45991;
+        public const uint BreakdownDrop = 45992;
+        public const uint BreakwingBeat = 45993;
     }
 }

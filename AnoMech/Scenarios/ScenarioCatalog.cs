@@ -70,6 +70,7 @@ using AnoMech.Scenarios.M8s.Fangs;
 using AnoMech.Scenarios.M8s.Titans;
 using AnoMech.Scenarios.M9s.Aetherletting;
 using AnoMech.Scenarios.M9s.HalfMoon;
+using AnoMech.Scenarios.M9s.UndeadDeathmatch;
 using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.AssaultEvolved;
 using AnoMech.Scenarios.M12s.MortalSlayer;
@@ -246,6 +247,7 @@ public sealed class ScenarioCatalog
         new M8sTitansScenario(),
         new M9sHalfMoonScenario(),
         new M9sAetherlettingScenario(),
+        new M9sUndeadDeathmatchScenario(),
         new M10sOpenerScenario(),
         new M11sAssaultEvolvedScenario(),
         new M12sMortalSlayerScenario(),
