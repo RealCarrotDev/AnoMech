@@ -106,4 +106,23 @@ public static class M10sActions
         Effects = [Damage(split: Exactly(1))],
         DeathExplanation = "Hot Aerial jumps four times, each onto the fire player furthest from where it last landed: one at a time, alone",
     };
+
+    public static readonly EnemyAction DeepVarial = new(ActionId.DeepVarial)
+    {
+        Area = new() { Size = MathF.PI / 3f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Deep Varial cleaves 120° in from the wall Deep Blue lands on: hug that wall, out to its sides",
+    };
+
+    public static readonly EnemyAction AwesomeSplash2 = new(ActionId.AwesomeSplash2)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Four orbs on the wave: Awesome Splash hits everyone, spread 5 apart",
+    };
+
+    public static readonly EnemyAction AwesomeSlab2 = new(ActionId.AwesomeSlab2)
+    {
+        Effects = [Damage(split: Stack(6))],
+        DeathExplanation = "One orb on the wave: Awesome Slab is one stack on a healer, everyone in",
+    };
 }

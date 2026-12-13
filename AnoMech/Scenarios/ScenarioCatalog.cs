@@ -74,6 +74,7 @@ using AnoMech.Scenarios.M9s.HalfMoon;
 using AnoMech.Scenarios.M9s.UndeadDeathmatch;
 using AnoMech.Scenarios.M10s.Cutback;
 using AnoMech.Scenarios.M10s.DeepBlue;
+using AnoMech.Scenarios.M10s.DeepVarial;
 using AnoMech.Scenarios.M10s.HotAerial;
 using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.AssaultEvolved;
@@ -264,6 +265,7 @@ public sealed class ScenarioCatalog
         new M10sDeepBlueScenario(),
         new M10sCutbackScenario(),
         new M10sHotAerialScenario(),
+        new M10sDeepVarialScenario(),
         new M11sAssaultEvolvedScenario(),
         new M11sRawSteelScenario(),
         new M11sVoidStardustScenario(),

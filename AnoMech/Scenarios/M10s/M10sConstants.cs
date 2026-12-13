@@ -34,6 +34,10 @@ public static class M10sConstants
         public const uint HotAerial2 = 47391;
         public const uint HotAerial3 = 47392;
         public const uint HotAerial4 = 47393;
+        public const uint DeepVarialBoss = 47249;
+        public const uint DeepVarial = 46547;
+        public const uint AwesomeSplash2 = 46551;
+        public const uint AwesomeSlab2 = 46552;
         public const uint SickSwellCast = 46539;
         public const uint SickSwell = 46540;
         public const uint SickestTakeOffCast = 46541;
