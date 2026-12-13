@@ -21,6 +21,8 @@ public sealed class M12sAct1Rolls : RollsDefinition<M12sAct1Rolls>
     public static readonly Roll<int> StackOn = Roll.OneOf(0, 1, 2, 3).Ui("Shared Grotesquerie on that role's player number");
 
     public static readonly Roll<IReadOnlyList<CellFacing>> Cells = Roll.Repeat(8, Roll.AnyOf<CellFacing>());
+
+    public static readonly Roll<bool> FusionOnRegen = Roll.Bool().Ui("Fourth-wall Fusion marks the regen healer (else the shield healer)");
 }
 
 public static class M12sAct1RollsExtensions
@@ -31,5 +33,6 @@ public static class M12sAct1RollsExtensions
         public bool SupportsSpread => rolls.Get(SupportsSpread);
         public int StackOn => rolls.Get(StackOn);
         public float CellOffset(int slot) => rolls.Get(Cells)[slot].Offset;
+        public bool FusionOnRegen => rolls.Get(FusionOnRegen);
     }
 }

@@ -32,6 +32,9 @@ public static class M12sConstants
         public const uint HemorrhagicProjection = 46255;
         public const uint DramaticLysis = 46250;
         public const uint FourthWallFusion = 46254;
+        public const uint Burst = 46239;
+        public const uint VisceralBurst = 46294;
+        public const uint Act1FourthWallFusion = 47545;
         public const uint SnakingKick = 46375;
         public const uint DoubleSobatCast = 46368;
         public const uint DoubleSobatBuster = 46369;

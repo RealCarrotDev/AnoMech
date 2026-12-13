@@ -53,6 +53,18 @@ public static class M12sActions
         DeathExplanation = "Shared Grotesquerie: the other role's four stack on it, in the corner",
     };
 
+    public static readonly EnemyAction Burst = new(ActionId.Burst)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Burst: the flesh Ravenous Reach left grows into five big puddles: find the gaps, the party in the small one on the arm's side",
+    };
+
+    public static readonly EnemyAction Act1FourthWallFusion = new(ActionId.Act1FourthWallFusion)
+    {
+        Effects = [Damage(split: Stack(6))],
+        DeathExplanation = "Fourth-wall Fusion: the six non-tanks share the healer's stack",
+    };
+
     public static readonly EnemyAction SnakingKick = new(ActionId.SnakingKick)
     {
         Area = new() { Size = MathF.PI / 2f },
