@@ -175,6 +175,12 @@ public static class M10sActions
         Effects = [],
     };
 
+    public static readonly EnemyAction Bailout = new(ActionId.BailoutRed)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
     public static readonly EnemyAction InsaneAirCone = new(ActionId.BlastingSnap)
     {
         Area = new() { Size = MathF.PI / 8f, AdjustTargets = Nobody },

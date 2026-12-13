@@ -89,6 +89,14 @@ public static class M10sConstants
         public const uint FreakyPyrotationCast = 46486;
         public const uint FreakyPyrotation = 46487;
         public const uint SteamBurst = 46587;
+        public const uint XtremeFiresnakingCast = 46510;
+        public const uint XtremeWatersnakingCast = 46511;
+        public const uint InsaneAir2RedFirst = 46566;
+        public const uint InsaneAir2BlueFirst = 46567;
+        public const uint InsaneAir2RedRest = 46568;
+        public const uint InsaneAir2BlueRest = 46569;
+        public const uint BailoutRed = 46512;
+        public const uint BailoutBlue = 46513;
     }
 
     public static class StatusId
@@ -98,5 +106,7 @@ public static class M10sConstants
         public const ushort Firesnaking = 4974;
         public const ushort Watersnaking = 4975;
         public const ushort WateryGrave = 4829;
+        public const ushort XtremeFiresnaking = 4827;
+        public const ushort XtremeWatersnaking = 4828;
     }
 }
