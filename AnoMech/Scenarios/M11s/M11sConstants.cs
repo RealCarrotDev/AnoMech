@@ -84,6 +84,17 @@ public static class M11sConstants
         public const uint MassiveMeteorStack = 46153;
         public const uint ArcadionAvalanche = 46158;
         public const uint ArcadionAvalanchePlatform = 46159;
+        public const uint EclipticStampede = 46162;
+        public const uint MammothMeteor = 46163;
+        public const uint AtomicImpact = 46164;
+        public const uint EclipticMajesticMeteor = 46165;
+        public const uint EclipticCosmicKiss = 46166;
+        public const uint WeightyImpact = 46167;
+        public const uint EclipticMeteowrath = 46169;
+        public const uint FourWayFireball = 46170;
+        public const uint FourWayFireballLine = 46171;
+        public const uint TwoWayFireball = 47037;
+        public const uint TwoWayFireballLine = 47038;
     }
 
     public static class StatusId

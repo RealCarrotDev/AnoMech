@@ -80,6 +80,7 @@ using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.ArcadionAvalanche;
 using AnoMech.Scenarios.M11s.AssaultApex;
 using AnoMech.Scenarios.M11s.DanceOfDomination;
+using AnoMech.Scenarios.M11s.EclipticStampede;
 using AnoMech.Scenarios.M11s.Flatliner;
 using AnoMech.Scenarios.M11s.GreatWallOfFire;
 using AnoMech.Scenarios.M11s.HeartbreakKick;
@@ -281,6 +282,7 @@ public sealed class ScenarioCatalog
         new M11sHeartbreakKickScenario(),
         new M11sFlatlinerScenario(),
         new M11sArcadionAvalancheScenario(),
+        new M11sEclipticStampedeScenario(),
         new M11sRawSteelScenario(),
         new M11sVoidStardustScenario(),
         new M11sOrbitalOmenScenario(),

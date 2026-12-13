@@ -199,6 +199,48 @@ public static class M11sActions
         Effects = [],
     };
 
+    public static readonly EnemyAction MammothMeteor = new(ActionId.MammothMeteor)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction AtomicImpact = new(ActionId.AtomicImpact)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction EclipticMajesticMeteor = new(ActionId.EclipticMajesticMeteor)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Majestic Meteor drops six puddles under everyone without prey: move a puddle's width each time",
+    };
+
+    public static readonly EnemyAction EclipticCosmicKiss = new(ActionId.EclipticCosmicKiss)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "the Cosmic Kiss towers take exactly one tank each",
+    };
+
+    public static readonly EnemyAction WeightyImpact = new(ActionId.WeightyImpact)
+    {
+        Effects = [Damage(split: Exactly(2))],
+        DeathExplanation = "the Weighty Impact towers take exactly two players each, not tanks or prey",
+    };
+
+    public static readonly EnemyAction EclipticMeteowrath = new(ActionId.EclipticMeteowrath)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction FireballLine = new(ActionId.FourWayFireballLine)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
     public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
     {
         Area = new() { Size = MathF.PI / 4f },
