@@ -66,6 +66,18 @@ public static class M6sActions
         DeathExplanation = "Burning Up is a party stack: everyone but the two Heating Up players shares it",
     };
 
+    public static readonly EnemyAction SprayPain2 = new(ActionId.SprayPain2)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "a cactus by the corner: stand on the side of the corner it leaves",
+    };
+
+    public static readonly EnemyAction PuddingGraf = new(ActionId.PuddingGraf)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Pudding Graf drops a bomb on everyone: spread six apart",
+    };
+
     // -- Wingmark and Double Style --
 
     public static readonly EnemyAction DarkMist = new(ActionId.DarkMist)

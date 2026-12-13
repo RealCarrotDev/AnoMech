@@ -59,6 +59,11 @@ public static class M6sConstants
         public const uint ColorClashPair = 42640;
         public const uint Brulee = 42658;
         public const uint CrowdBrulee = 39469;
+        public const uint LayerDesert2 = 42604;
+        public const uint SprayPain2 = 39468;
+        public const uint PuddingGrafVisual = 42677;
+        public const uint DoubleStyleBombs = 42627;
+        public const uint PuddingGraf = 42678;
         public const uint DarkMist = 42629;
         public const uint BadBreath = 42628;
         public const uint PaintBombBurst = 42617;
