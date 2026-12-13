@@ -10,11 +10,14 @@ public static class M10sConstants
     public static class BNpcBaseId
     {
         public const uint RedHot = 19287;
+        // UNVERIFIED: the BNpcBase row after Red Hot's, of a similar size.
+        public const uint DeepBlue = 19288;
     }
 
     public static class BNpcNameId
     {
         public const uint RedHot = 14370;
+        public const uint DeepBlue = 14369;
     }
 
     public static class ActionId
@@ -24,6 +27,20 @@ public static class M10sConstants
         public const uint AlleyOopInferno = 0xB5C1;
         public const uint PyrotationCast = 0xB5C2;
         public const uint Pyrotation = 0xB5C3;
+        public const uint SickSwellCast = 46539;
+        public const uint SickSwell = 46540;
+        public const uint SickestTakeOffCast = 46541;
+        public const uint SickestTakeOff = 46542;
+        public const uint AwesomeSplash = 46543;
+        public const uint AwesomeSlab = 46544;
+        public const uint AlleyOopDoubleDipCast = 46557;
+        public const uint AlleyOopDoubleDipFirst = 46558;
+        public const uint AlleyOopDoubleDipRepeat = 46559;
+        public const uint ReverseAlleyOopCast = 46560;
+        public const uint ReverseAlleyOopFirst = 46561;
+        public const uint ReverseAlleyOopRepeat = 46562;
+        public const uint DeepImpactCast = 46519;
+        public const uint DeepImpact = 44486;
     }
 
     public static class StatusId

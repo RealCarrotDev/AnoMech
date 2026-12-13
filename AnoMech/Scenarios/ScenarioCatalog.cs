@@ -72,6 +72,7 @@ using AnoMech.Scenarios.M9s.Aetherletting;
 using AnoMech.Scenarios.M9s.Coffinmaker;
 using AnoMech.Scenarios.M9s.HalfMoon;
 using AnoMech.Scenarios.M9s.UndeadDeathmatch;
+using AnoMech.Scenarios.M10s.DeepBlue;
 using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.AssaultEvolved;
 using AnoMech.Scenarios.M12s.MortalSlayer;
@@ -251,6 +252,7 @@ public sealed class ScenarioCatalog
         new M9sUndeadDeathmatchScenario(),
         new M9sCoffinmakerScenario(),
         new M10sOpenerScenario(),
+        new M10sDeepBlueScenario(),
         new M11sAssaultEvolvedScenario(),
         new M12sMortalSlayerScenario(),
         new M12sPhagocyteSpotlightScenario(),

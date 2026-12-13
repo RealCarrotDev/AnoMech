@@ -1,3 +1,4 @@
+using System;
 using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
@@ -33,5 +34,58 @@ public static class M10sActions
         Cast = new() { CastSecondsOverride = 1.5f },
         Effects = [Damage(Lethal)],
         DeathExplanation = "each Pyrotation hit leaves fire where it landed: step out together before the next",
+    };
+
+    public static readonly EnemyAction SickSwell = new(ActionId.SickSwell)
+    {
+        Effects = [Damage()],
+        DeathExplanation = "Sick Swell washes 10 away from Deep Blue's wall: don't start within 10 of the far wall",
+    };
+
+    public static readonly EnemyAction SickestTakeOff = new(ActionId.SickestTakeOff)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Sickest Take-off crosses the arena down Deep Blue's own lane: take one of the two lanes beside it",
+    };
+
+    public static readonly EnemyAction AwesomeSplash = new(ActionId.AwesomeSplash)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Eight orbs: Awesome Splash hits everyone, spread in a line down your lane",
+    };
+
+    public static readonly EnemyAction AwesomeSlab = new(ActionId.AwesomeSlab)
+    {
+        Effects = [Damage(split: Exactly(4))],
+        DeathExplanation = "Two orbs: Awesome Slab on each healer, stack with your light party",
+    };
+
+    public static readonly EnemyAction AlleyOopDoubleDipFirst = new(ActionId.AlleyOopDoubleDipFirst)
+    {
+        Area = new() { Size = MathF.PI / 12f },
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Alley-oop fires a cone at everyone: stand on your clock spot, 45° from the next",
+    };
+
+    public static readonly EnemyAction AlleyOopDoubleDipRepeat = new(ActionId.AlleyOopDoubleDipRepeat)
+    {
+        Area = new() { Size = MathF.PI / 12f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Double-dip fires again where everyone stood: step between the first cones",
+    };
+
+    public static readonly EnemyAction ReverseAlleyOopFirst = AlleyOopDoubleDipFirst with { ActionId = ActionId.ReverseAlleyOopFirst };
+
+    public static readonly EnemyAction ReverseAlleyOopRepeat = new(ActionId.ReverseAlleyOopRepeat)
+    {
+        Area = new() { Size = MathF.PI / 24f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Reverse Alley-oop fires again between where everyone stood: stay put",
+    };
+
+    public static readonly EnemyAction DeepImpact = new(ActionId.DeepImpact)
+    {
+        Effects = [Damage(TankBuster)],
+        DeathExplanation = "Deep Impact hits whoever is furthest from Deep Blue: the main tank at max melee, everyone else behind him",
     };
 }
