@@ -66,6 +66,7 @@ using AnoMech.Scenarios.M7s.SinisterSeeds;
 using AnoMech.Scenarios.M7s.PulpSmash;
 using AnoMech.Scenarios.M7s.Stoneringers;
 using AnoMech.Scenarios.M8s.Reign;
+using AnoMech.Scenarios.M8s.Fangs;
 using AnoMech.Scenarios.M9s.HalfMoon;
 using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.AssaultEvolved;
@@ -239,6 +240,7 @@ public sealed class ScenarioCatalog
         new M7sPulpSmashScenario(),
         new M7sStoneringersScenario(),
         new M8sReignScenario(),
+        new M8sFangsScenario(),
         new M9sHalfMoonScenario(),
         new M10sOpenerScenario(),
         new M11sAssaultEvolvedScenario(),

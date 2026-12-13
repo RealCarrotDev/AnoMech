@@ -38,6 +38,17 @@ public static class M8sConstants
         public const uint RevolutionaryDash = 0xA96A;
         public const uint EminentCleave = 0xA7B1;
         public const uint RevolutionaryBurst = 0xA7B2;
+
+        public const uint WindfangCards = 41885;
+        public const uint WindfangIntercards = 41886;
+        public const uint WindfangDonut = 41887;
+        public const uint WindfangProtean = 41888;
+        public const uint StonefangCards = 41889;
+        public const uint StonefangIntercards = 41890;
+        public const uint StonefangCircle = 41904;
+        public const uint StonefangProtean = 41905;
+        public const uint TrackingTremorsVisual = 41913;
+        public const uint TrackingTremors = 41915;
     }
 
     public static class StatusId

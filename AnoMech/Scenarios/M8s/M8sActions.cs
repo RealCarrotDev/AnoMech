@@ -56,4 +56,47 @@ public static class M8sActions
         Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp), split: Stack(3)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1f)],
         DeathExplanation = "Sovereign Scar is a light-party stack cone on each healer: three in each, not both",
     };
+
+    // -- Windfang and Stonefang --
+
+    public static readonly EnemyAction WindfangCards = Cross(ActionId.WindfangCards, 0f);
+    public static readonly EnemyAction WindfangIntercards = Cross(ActionId.WindfangIntercards, MathF.PI / 4f);
+    public static readonly EnemyAction StonefangCards = Cross(ActionId.StonefangCards, 0f);
+    public static readonly EnemyAction StonefangIntercards = Cross(ActionId.StonefangIntercards, MathF.PI / 4f);
+
+    public static readonly EnemyAction WindfangDonut = new(ActionId.WindfangDonut)
+    {
+        Area = new() { Size = 8f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Windfang is a donut: stay within 8 of the boss",
+    };
+
+    public static readonly EnemyAction StonefangCircle = new(ActionId.StonefangCircle)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Stonefang is a circle: get 9 out",
+    };
+
+    public static readonly EnemyAction WindfangProtean = Protean(ActionId.WindfangProtean);
+    public static readonly EnemyAction StonefangProtean = Protean(ActionId.StonefangProtean);
+
+    public static readonly EnemyAction TrackingTremors = new(ActionId.TrackingTremors)
+    {
+        Effects = [Damage(split: Stack(8))],
+        DeathExplanation = "Tracking Tremors hits the marked player eight times: the whole party stays in the stack",
+    };
+
+    private static EnemyAction Cross(uint id, float rotation) => new(id)
+    {
+        Area = new() { Rotation = rotation },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Windfang and Stonefang carry a cross: stand between its arms",
+    };
+
+    // The cones' damage is judged by the scenario: pairs for Windfang, alone for Stonefang.
+    private static EnemyAction Protean(uint id) => new(id)
+    {
+        Area = new() { Size = 12.5f * MathF.PI / 180f },
+        Effects = [Damage()],
+    };
 }
