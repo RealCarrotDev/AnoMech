@@ -32,6 +32,16 @@ public static class M11sConstants
         public const uint AxeDash = 0xB543;
         public const uint ScytheDash = 0xB544;
         public const uint SwordDash = 0xB545;
+        public const uint RawSteelTrophyAxe = 46114;
+        public const uint RawSteelTrophyScythe = 46115;
+        public const uint RawSteelAxeBuster = 46091;
+        public const uint RawSteelAxeImpact = 46092;
+        public const uint RawSteelScytheBuster = 46095;
+        public const uint RawSteelScytheHeavyHitter = 46096;
+        public const uint VoidStardust = 46098;
+        public const uint Cometite = 46099;
+        public const uint CometSpread = 46100;
+        public const uint CrushingCometStack = 46101;
     }
 
     public static class StatusId

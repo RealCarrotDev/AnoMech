@@ -76,6 +76,8 @@ using AnoMech.Scenarios.M10s.Cutback;
 using AnoMech.Scenarios.M10s.DeepBlue;
 using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.AssaultEvolved;
+using AnoMech.Scenarios.M11s.RawSteel;
+using AnoMech.Scenarios.M11s.VoidStardust;
 using AnoMech.Scenarios.M12s.MortalSlayer;
 using AnoMech.Scenarios.M12s.PhagocyteSpotlight;
 using AnoMech.Scenarios.Fru.P2LightRampant;
@@ -256,6 +258,8 @@ public sealed class ScenarioCatalog
         new M10sDeepBlueScenario(),
         new M10sCutbackScenario(),
         new M11sAssaultEvolvedScenario(),
+        new M11sRawSteelScenario(),
+        new M11sVoidStardustScenario(),
         new M12sMortalSlayerScenario(),
         new M12sPhagocyteSpotlightScenario(),
     ]);

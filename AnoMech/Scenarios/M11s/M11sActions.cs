@@ -49,4 +49,48 @@ public static class M11sActions
         Effects = [Damage(VulnerableTo(StatusId.PhysicalVulnerabilityUp), split: Stack(4)), ApplyStatus(StatusId.PhysicalVulnerabilityUp, 1f)],
         DeathExplanation = "Sharp Taste is a line stack on each healer after the sword: four in each, not both",
     };
+
+    public static readonly EnemyAction RawSteelAxeBuster = new(ActionId.RawSteelAxeBuster)
+    {
+        Effects = [Damage(TankBuster, split: Exactly(2))],
+        DeathExplanation = "Axe: Raw Steel is shared by the two tanks, and only them",
+    };
+
+    public static readonly EnemyAction RawSteelAxeImpact = new(ActionId.RawSteelAxeImpact)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Axe: Impact drops on every non-tank, spread out away from the tanks",
+    };
+
+    public static readonly EnemyAction RawSteelScytheBuster = new(ActionId.RawSteelScytheBuster)
+    {
+        Area = new() { Size = MathF.PI / 4f },
+        Effects = [Damage(TankBuster, split: Exactly(1))],
+        DeathExplanation = "Scythe: a wide cone on each tank, apart from each other and away from the party",
+    };
+
+    public static readonly EnemyAction RawSteelScytheHeavyHitter = new(ActionId.RawSteelScytheHeavyHitter)
+    {
+        Area = new() { Size = MathF.PI / 8f },
+        Effects = [Damage(split: Stack(4))],
+        DeathExplanation = "Scythe: Heavy Hitter is a cone shared by the party, stacked behind the boss",
+    };
+
+    public static readonly EnemyAction Cometite = new(ActionId.Cometite)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Cometite drops under everyone three times: keep moving",
+    };
+
+    public static readonly EnemyAction CometSpread = new(ActionId.CometSpread)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Comet hits everyone: fan out 6 apart",
+    };
+
+    public static readonly EnemyAction CrushingCometStack = new(ActionId.CrushingCometStack)
+    {
+        Effects = [Damage(split: Stack(6))],
+        DeathExplanation = "Crushing Comet is a stack on a healer: everyone in",
+    };
 }
