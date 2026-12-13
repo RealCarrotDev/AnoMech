@@ -17,6 +17,11 @@ public static class M7sConstants
         public const uint BruteAbombinator = 13756;
     }
 
+    public static class StatusId
+    {
+        public const ushort MagicVulnerabilityUp = 2941;
+    }
+
     public static class ActionId
     {
         public const uint StoneringerCircle = 0xA55D;
@@ -28,5 +33,13 @@ public static class M7sConstants
         public const uint BrutishSwingCircleVisual = 0xA563;
         public const uint BrutishSwingDonutVisual = 0xA564;
         public const uint BrutalSmash = 0xA566;
+
+        public const uint BrutalImpact = 42331;
+        public const uint SinisterSeedsVisual = 42349;
+        public const uint SinisterSeedsSpread = 42350;
+        public const uint SinisterSeedsChase = 42353;
+        public const uint RootsOfEvil = 42354;
+        public const uint Impact = 42355;
+        public const uint TendrilsOfTerror = 42352;
     }
 }

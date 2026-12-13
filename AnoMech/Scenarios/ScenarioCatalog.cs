@@ -62,6 +62,7 @@ using AnoMech.Scenarios.M6s.Wingmark;
 using AnoMech.Scenarios.M6s.Quicksand;
 using AnoMech.Scenarios.M6s.River;
 using AnoMech.Scenarios.M7s.Stoneringer;
+using AnoMech.Scenarios.M7s.SinisterSeeds;
 using AnoMech.Scenarios.M8s.Reign;
 using AnoMech.Scenarios.M9s.HalfMoon;
 using AnoMech.Scenarios.M10s.Opener;
@@ -232,6 +233,7 @@ public sealed class ScenarioCatalog
         new M6sQuicksandScenario(),
         new M6sRiverScenario(),
         new M7sStoneringerScenario(),
+        new M7sSinisterSeedsScenario(),
         new M8sReignScenario(),
         new M9sHalfMoonScenario(),
         new M10sOpenerScenario(),
