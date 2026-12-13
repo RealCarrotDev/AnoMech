@@ -42,6 +42,11 @@ public static class M11sConstants
         public const uint Cometite = 46099;
         public const uint CometSpread = 46100;
         public const uint CrushingCometStack = 46101;
+        public const uint OrbitalOmenBoss = 46130;
+        public const uint OrbitalOmen = 46131;
+        public const uint FireAndFuryBoss = 46127;
+        public const uint FireAndFuryFront = 46128;
+        public const uint FireAndFuryBack = 46129;
     }
 
     public static class StatusId

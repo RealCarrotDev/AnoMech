@@ -93,4 +93,20 @@ public static class M11sActions
         Effects = [Damage(split: Stack(6))],
         DeathExplanation = "Crushing Comet is a stack on a healer: everyone in",
     };
+
+    // UNVERIFIED: the guide calls these a 35% damage down rather than a death.
+    public static readonly EnemyAction OrbitalOmen = new(ActionId.OrbitalOmen)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Orbital Omen fires a row and a column at a time, in the order the portals appeared: wait out the first pair, then step into where they crossed",
+    };
+
+    public static readonly EnemyAction FireAndFuryFront = new(ActionId.FireAndFuryFront)
+    {
+        Area = new() { Size = MathF.PI / 4f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Fire and Fury cleaves his front and back: stand to his sides",
+    };
+
+    public static readonly EnemyAction FireAndFuryBack = FireAndFuryFront with { ActionId = ActionId.FireAndFuryBack };
 }
