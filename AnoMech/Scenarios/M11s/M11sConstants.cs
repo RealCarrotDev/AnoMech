@@ -57,6 +57,9 @@ public static class M11sConstants
         public const uint DanceOfDominationLast = 47082;
         public const uint EyeOfTheHurricane = 46116;
         public const uint HurricaneExplosion = 46112;
+        public const uint GreatWallOfFire = 46123;
+        public const uint GreatWallOfFireLine = 46124;
+        public const uint WallExplosion = 46126;
     }
 
     public static class StatusId

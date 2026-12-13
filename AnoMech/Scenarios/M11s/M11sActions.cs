@@ -126,6 +126,12 @@ public static class M11sActions
         DeathExplanation = "the Dance of Domination lines explode: find the gap between the parallel lines that the diagonals miss",
     };
 
+    public static readonly EnemyAction WallExplosion = new(ActionId.WallExplosion)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the Great Wall of Fire line explodes where the Tyrant was facing just after it: the tanks walk round before it goes off",
+    };
+
     public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
     {
         Area = new() { Size = MathF.PI / 4f },
