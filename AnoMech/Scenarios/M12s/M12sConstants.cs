@@ -63,6 +63,8 @@ public static class M12sConstants
         public const uint MetamitosisTower = 47395;
         public const uint SplitScourge = 46251;
         public const uint VenomousScourge = 46248;
+        public const uint GrotesquerieCurtainCall = 48832;
+        public const uint CellShedding = 46252;
     }
 
     public static class StatusId
@@ -73,5 +75,7 @@ public static class M12sConstants
         public const ushort BondsBeta = 4754;
         public static readonly ushort[] InLine = [3004, 3005, 3006, 3451];
         public const ushort MitoticPhase = 4764;
+        public const ushort BurstingGrotesquerie = 4761;
+        public const ushort RottingFlesh = 4763;
     }
 }

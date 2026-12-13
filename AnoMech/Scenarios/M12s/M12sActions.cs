@@ -104,6 +104,12 @@ public static class M12sActions
         DeathExplanation = "Mitotic Phase bursts 9 round everyone: spread to the corners of your platform",
     };
 
+    public static readonly EnemyAction CellShedding = new(ActionId.CellShedding)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Rotting Flesh bursts 6 round each player Ravenous Reach cleansed: spread inside the cleave",
+    };
+
     public static EnemyAction Visual(uint actionId) => new(actionId)
     {
         Area = new() { AdjustTargets = Nobody },
