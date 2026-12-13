@@ -40,11 +40,25 @@ public static class M12sConstants
         public const uint NetherwrathNear = 46382;
         public const uint NetherwrathFar = 46383;
         public const uint TimelessSpite = 46384;
+        public const uint GrotesquerieActTwo = 48830;
+        public const uint Act2Spotlight = 46262;
+        public const uint CruelCoil = 46266;
+        public const uint CruelCoilBind = 46194;
+        public const uint SkinsplitterBoss = 46268;
+        public const uint Skinsplitter = 46398;
+        public const uint LysisBreak = 46260;
+        public const uint RoilingMassChain = 46259;
+        public const uint RoilingMassBlob = 46263;
+        public const uint ConstrictorBoss = 46271;
+        public const uint Constrictor = 46274;
     }
 
     public static class StatusId
     {
         // UNVERIFIED: which Magic Vulnerability Up row an orb applies, and for how long.
         public const ushort MagicVulnerabilityUp = 3516;
+        public const ushort BondsAlpha = 4752;
+        public const ushort BondsBeta = 4754;
+        public static readonly ushort[] InLine = [3004, 3005, 3006, 3451];
     }
 }

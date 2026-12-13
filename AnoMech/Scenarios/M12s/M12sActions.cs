@@ -85,4 +85,10 @@ public static class M12sActions
         Effects = [Damage(split: Exactly(4))],
         DeathExplanation = "Netherwrath: two stacks on the two players nearest (or furthest from) Lindwurm, four in each, light parties apart",
     };
+
+    public static EnemyAction Visual(uint actionId) => new(actionId)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
 }
