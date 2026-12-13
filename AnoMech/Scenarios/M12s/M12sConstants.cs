@@ -24,6 +24,11 @@ public static class M12sConstants
         public const uint MortalSlayerPurple = 0xB498;
         public const uint GrotesquerieActOne = 0xBEBD;
         public const uint PhagocyteSpotlight = 0xB49E;
+        public const uint RavenousReachBoss = 46185;
+        public const uint RavenousReachCone = 46237;
+        public const uint HemorrhagicProjection = 46255;
+        public const uint DramaticLysis = 46250;
+        public const uint FourthWallFusion = 46254;
     }
 
     public static class StatusId

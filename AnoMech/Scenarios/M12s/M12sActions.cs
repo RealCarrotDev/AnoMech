@@ -1,6 +1,9 @@
+using System;
 using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
+using static AnoMech.Core.EnemyActions.Distribution;
+using static AnoMech.Core.EnemyActions.Targets;
 using static AnoMech.Scenarios.M12s.M12sConstants;
 
 namespace AnoMech.Scenarios.M12s;
@@ -23,5 +26,30 @@ public static class M12sActions
     {
         Effects = [Damage(Lethal)],
         DeathExplanation = "Phagocyte Spotlight drops where you stand, four times: keep moving forward",
+    };
+
+    public static readonly EnemyAction RavenousReachCone = new(ActionId.RavenousReachCone)
+    {
+        Area = new() { Size = MathF.PI / 3f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Ravenous Reach: the arm moves to one side, then looks across and cleaves 120°: get behind it, on the arm's side",
+    };
+
+    public static readonly EnemyAction HemorrhagicProjection = new(ActionId.HemorrhagicProjection)
+    {
+        Area = new() { Size = MathF.PI / 12f, AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction DramaticLysis = new(ActionId.DramaticLysis)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Bursting Grotesquerie: the spreading role spreads, 6 apart and away from the stack",
+    };
+
+    public static readonly EnemyAction FourthWallFusion = new(ActionId.FourthWallFusion)
+    {
+        Effects = [Damage(split: Exactly(4))],
+        DeathExplanation = "Shared Grotesquerie: the other role's four stack on it, in the corner",
     };
 }
