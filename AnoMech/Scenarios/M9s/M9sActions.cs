@@ -63,6 +63,22 @@ public static class M9sActions
         DeathExplanation = "Breakwing Beat is a donut around the bat: stand right on it",
     };
 
+    public static readonly EnemyAction DeadWake = new(ActionId.DeadWake)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Dead Wake: the Coffinmaker rolls forward a row, crushing whoever is still in it",
+    };
+
+    public static readonly EnemyAction CoffinfillerLong = Coffinfiller(ActionId.CoffinfillerLong);
+    public static readonly EnemyAction CoffinfillerMedium = Coffinfiller(ActionId.CoffinfillerMedium);
+    public static readonly EnemyAction CoffinfillerShort = Coffinfiller(ActionId.CoffinfillerShort);
+
+    private static EnemyAction Coffinfiller(uint id) => new(id)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Coffinfiller: two of the Coffinmaker's columns fire, then a third: stand in the column that never glows",
+    };
+
     private static EnemyAction HalfMoon(uint id) => new(id)
     {
         Area = new() { Size = MathF.PI / 2f },

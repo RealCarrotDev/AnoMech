@@ -38,5 +38,11 @@ public static class M9sConstants
         public const uint SanguineScratchRepeat = 45991;
         public const uint BreakdownDrop = 45992;
         public const uint BreakwingBeat = 45993;
+        public const uint DeadWakeCast = 46853;
+        public const uint DeadWake = 45927;
+        public const uint CoffinfillerCast = 46854;
+        public const uint CoffinfillerLong = 45928;
+        public const uint CoffinfillerMedium = 45929;
+        public const uint CoffinfillerShort = 45930;
     }
 }

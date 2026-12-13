@@ -11,6 +11,8 @@ public sealed class M9sZone : IZone
     public static readonly M9sZone Instance = new();
     public static readonly Phase VampFatale = new(Instance, "", null, 0,
         init: world => world.EnforceArenaBoundary(new SquareArena(M9sConstants.ArenaHalfWidth)));
+    public static readonly Phase Coffinmaker = new(Instance, "Coffinmaker", null, 0,
+        init: world => world.EnforceArenaBoundary(new RectArena(-10f, 10f, -M9sConstants.ArenaHalfWidth, M9sConstants.ArenaHalfWidth)));
     public static readonly Phase VampFataleRing = new(Instance, "Finale Fatale ring", null, 0,
         init: world => world.EnforceArenaBoundary(new CircleArena(M9sConstants.RingRadius)));
 
