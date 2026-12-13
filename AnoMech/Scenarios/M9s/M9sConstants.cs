@@ -4,6 +4,8 @@ public static class M9sConstants
 {
     public const byte Level = 100;
 
+    public const float RingRadius = 20f;
+
     // UNVERIFIED: the arena's half-width.
     public const float ArenaHalfWidth = 20f;
 
@@ -25,5 +27,9 @@ public static class M9sConstants
         public const uint HalfMoonLeftFirstB = 0xB378;
         public const uint HalfMoonRightFirstA = 0xB37B;
         public const uint HalfMoonRightFirstB = 0xB37C;
+        public const uint AetherlettingBoss = 45967;
+        public const uint AetherlettingCone = 45969;
+        public const uint AetherlettingSpread = 45970;
+        public const uint AetherlettingCross = 45971;
     }
 }
