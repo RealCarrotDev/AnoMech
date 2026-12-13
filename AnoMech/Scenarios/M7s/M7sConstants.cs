@@ -41,5 +41,12 @@ public static class M7sConstants
         public const uint RootsOfEvil = 42354;
         public const uint Impact = 42355;
         public const uint TendrilsOfTerror = 42352;
+
+        public const uint Explosion = 42358;
+        public const uint PulpSmashVisual = 42359;
+        public const uint PulpSmashJump = 42360;
+        public const uint PulpSmashStack = 42361;
+        public const uint ItCameFromTheDirt = 42362;
+        public const uint TheUnpotted = 42363;
     }
 }

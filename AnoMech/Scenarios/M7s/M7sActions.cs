@@ -27,6 +27,29 @@ public static class M7sActions
         DeathExplanation = "Brutal Smash is shared by the two tanks, on the nearest (Here) or furthest (There) player",
     };
 
+    // -- Explosion and Pulp Smash --
+
+    public static readonly EnemyAction Explosion = new(ActionId.Explosion) { Effects = [Damage()] };
+
+    public static readonly EnemyAction PulpSmashStack = new(ActionId.PulpSmashStack)
+    {
+        Effects = [Damage(split: Stack(8))],
+        DeathExplanation = "Pulp Smash: the whole party stacks on the marked healer",
+    };
+
+    public static readonly EnemyAction ItCameFromTheDirt = new(ActionId.ItCameFromTheDirt)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the boss lands on the stack and the ground erupts under it: step out",
+    };
+
+    public static readonly EnemyAction TheUnpotted = new(ActionId.TheUnpotted)
+    {
+        Area = new() { Size = 15f * System.MathF.PI / 180f },
+        Effects = [Damage(VulnerableTo(StatusId.MagicVulnerabilityUp)), ApplyStatus(StatusId.MagicVulnerabilityUp, 1f)],
+        DeathExplanation = "The Unpotted: a narrow cone at every player from where the boss landed; spread to your own clock spot",
+    };
+
     // -- Sinister Seeds --
 
     public static readonly EnemyAction SinisterSeedsSpread = new(ActionId.SinisterSeedsSpread)
