@@ -98,6 +98,12 @@ public static class M12sActions
         DeathExplanation = "Netherwrath: two stacks on the two players nearest (or furthest from) Lindwurm, four in each, light parties apart",
     };
 
+    public static readonly EnemyAction MitoticLysis = new(ActionId.MitoticLysis)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Mitotic Phase bursts 9 round everyone: spread to the corners of your platform",
+    };
+
     public static EnemyAction Visual(uint actionId) => new(actionId)
     {
         Area = new() { AdjustTargets = Nobody },

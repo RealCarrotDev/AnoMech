@@ -54,6 +54,15 @@ public static class M12sConstants
         public const uint RoilingMassBlob = 46263;
         public const uint ConstrictorBoss = 46271;
         public const uint Constrictor = 46274;
+        public const uint GrotesquerieActThree = 48831;
+        public const uint FeralFission = 48649;
+        public const uint GrandEntrance = 46243;
+        public const uint BringDownTheHouse = 48650;
+        public const uint BringDownTheHouseLarge = 46244;
+        public const uint MitoticLysis = 46256;
+        public const uint MetamitosisTower = 47395;
+        public const uint SplitScourge = 46251;
+        public const uint VenomousScourge = 46248;
     }
 
     public static class StatusId
@@ -63,5 +72,6 @@ public static class M12sConstants
         public const ushort BondsAlpha = 4752;
         public const ushort BondsBeta = 4754;
         public static readonly ushort[] InLine = [3004, 3005, 3006, 3451];
+        public const ushort MitoticPhase = 4764;
     }
 }
