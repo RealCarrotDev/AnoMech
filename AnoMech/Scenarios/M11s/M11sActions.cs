@@ -110,6 +110,22 @@ public static class M11sActions
 
     public static readonly EnemyAction FireAndFuryBack = FireAndFuryFront with { ActionId = ActionId.FireAndFuryBack };
 
+    public static readonly EnemyAction DanceOfDominationFirst = new(ActionId.DanceOfDominationFirst) { Effects = [Damage()] };
+    public static readonly EnemyAction DanceOfDominationRepeat = DanceOfDominationFirst with { ActionId = ActionId.DanceOfDominationRepeat };
+    public static readonly EnemyAction DanceOfDominationLast = DanceOfDominationFirst with { ActionId = ActionId.DanceOfDominationLast };
+
+    public static readonly EnemyAction EyeOfTheHurricane = new(ActionId.EyeOfTheHurricane)
+    {
+        Effects = [Damage(split: Exactly(2))],
+        DeathExplanation = "Eye of the Hurricane is a partner stack: exactly two players in each",
+    };
+
+    public static readonly EnemyAction HurricaneExplosion = new(ActionId.HurricaneExplosion)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the Dance of Domination lines explode: find the gap between the parallel lines that the diagonals miss",
+    };
+
     public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
     {
         Area = new() { Size = MathF.PI / 4f },

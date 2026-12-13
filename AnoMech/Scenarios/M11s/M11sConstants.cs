@@ -50,6 +50,13 @@ public static class M11sConstants
         public const uint FireAndFuryFront = 46128;
         public const uint FireAndFuryBack = 46129;
         public const uint PowerfulGust = 46119;
+        public const uint DanceOfDominationTrophy = 47035;
+        public const uint DanceOfDominationBoss = 46110;
+        public const uint DanceOfDominationFirst = 46111;
+        public const uint DanceOfDominationRepeat = 46113;
+        public const uint DanceOfDominationLast = 47082;
+        public const uint EyeOfTheHurricane = 46116;
+        public const uint HurricaneExplosion = 46112;
     }
 
     public static class StatusId
