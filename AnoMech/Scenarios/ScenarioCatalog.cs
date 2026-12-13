@@ -81,6 +81,7 @@ using AnoMech.Scenarios.M11s.RawSteel;
 using AnoMech.Scenarios.M11s.VoidStardust;
 using AnoMech.Scenarios.M12s.Act1;
 using AnoMech.Scenarios.M12s.MortalSlayer;
+using AnoMech.Scenarios.M12s.Netherwrath;
 using AnoMech.Scenarios.M12s.LindwurmII;
 using AnoMech.Scenarios.M12s.PhagocyteSpotlight;
 using AnoMech.Scenarios.Fru.P2LightRampant;
@@ -268,5 +269,6 @@ public sealed class ScenarioCatalog
         new M12sPhagocyteSpotlightScenario(),
         new M12sAct1Scenario(),
         new M12sLindwurmIIScenario(),
+        new M12sNetherwrathScenario(),
     ]);
 }

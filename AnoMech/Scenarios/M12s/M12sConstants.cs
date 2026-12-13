@@ -37,6 +37,9 @@ public static class M12sConstants
         public const uint DoubleSobatBuster = 46369;
         public const uint DoubleSobatRepeat = 46373;
         public const uint EsotericFinisher = 46374;
+        public const uint NetherwrathNear = 46382;
+        public const uint NetherwrathFar = 46383;
+        public const uint TimelessSpite = 46384;
     }
 
     public static class StatusId

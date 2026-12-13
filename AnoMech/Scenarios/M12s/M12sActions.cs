@@ -79,4 +79,10 @@ public static class M12sActions
         Effects = [Damage(TankBuster, split: Exactly(1))],
         DeathExplanation = "Esoteric Finisher: 10y busters on both tanks: tanks out through the boss, apart from each other and the party",
     };
+
+    public static readonly EnemyAction TimelessSpite = new(ActionId.TimelessSpite)
+    {
+        Effects = [Damage(split: Exactly(4))],
+        DeathExplanation = "Netherwrath: two stacks on the two players nearest (or furthest from) Lindwurm, four in each, light parties apart",
+    };
 }
