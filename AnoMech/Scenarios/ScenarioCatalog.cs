@@ -105,6 +105,7 @@ using AnoMech.Scenarios.M12s.Act3;
 using AnoMech.Scenarios.M12s.CurtainCall;
 using AnoMech.Scenarios.M12s.LindwurmII;
 using AnoMech.Scenarios.M12s.PhagocyteSpotlight;
+using AnoMech.Scenarios.M12s.Slaughtershed;
 using AnoMech.Scenarios.Fru.P2LightRampant;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
@@ -310,6 +311,7 @@ public sealed class ScenarioCatalog
         new M12sAct2Scenario(),
         new M12sAct3Scenario(),
         new M12sCurtainCallScenario(),
+        new M12sSlaughtershedScenario(),
         new M12sLindwurmIIScenario(),
         new M12sNetherwrathScenario(),
     ]);

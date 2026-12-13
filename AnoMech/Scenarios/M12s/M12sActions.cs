@@ -110,6 +110,18 @@ public static class M12sActions
         DeathExplanation = "Rotting Flesh bursts 6 round each player Ravenous Reach cleansed: spread inside the cleave",
     };
 
+    public static readonly EnemyAction SlaughtershedLysis = new(ActionId.SlaughtershedLysis)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Dramatic Lysis: the four marked spread, 6 apart, in the corner the puddles leave open",
+    };
+
+    public static readonly EnemyAction SlaughtershedFusion = new(ActionId.SlaughtershedFusion)
+    {
+        Effects = [Damage(split: Exactly(4))],
+        DeathExplanation = "Fourth-wall Fusion: the other role's four stack in the small gap in the other north corner",
+    };
+
     public static EnemyAction Visual(uint actionId) => new(actionId)
     {
         Area = new() { AdjustTargets = Nobody },

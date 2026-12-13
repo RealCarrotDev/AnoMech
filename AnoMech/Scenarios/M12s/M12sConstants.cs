@@ -65,6 +65,16 @@ public static class M12sConstants
         public const uint VenomousScourge = 46248;
         public const uint GrotesquerieCurtainCall = 48832;
         public const uint CellShedding = 46252;
+        public const uint SlaughtershedBoss = 46278;
+        public const uint SlaughtershedRaidwide = 44489;
+        public const uint SlaughtershedLysis = 46292;
+        public const uint SlaughtershedFusion = 46293;
+        public const uint RaptorKnucklesWestEast = 46284;
+        public const uint RaptorKnucklesEastWest = 46286;
+        public const uint RaptorKnucklesKnockback = 47559;
+        public const uint SerpentineScourgeWestEast = 46283;
+        public const uint SerpentineScourgeEastWest = 46285;
+        public const uint SerpentineScourgeRect = 47548;
     }
 
     public static class StatusId
