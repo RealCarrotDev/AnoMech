@@ -49,6 +49,13 @@ public static class M8sConstants
         public const uint StonefangProtean = 41905;
         public const uint TrackingTremorsVisual = 41913;
         public const uint TrackingTremors = 41915;
+
+        public const uint GreatDivide = 41944;
+        public const uint TerrestrialTitansVisual = 41924;
+        public const uint TerrestrialTitans = 41925;
+        public const uint TitanicPursuit = 42833;
+        public const uint Towerfall = 41926;
+        public const uint FangedCrossing = 41943;
     }
 
     public static class StatusId

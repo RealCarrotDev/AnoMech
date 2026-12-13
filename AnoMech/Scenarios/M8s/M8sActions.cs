@@ -57,6 +57,36 @@ public static class M8sActions
         DeathExplanation = "Sovereign Scar is a light-party stack cone on each healer: three in each, not both",
     };
 
+    // -- Terrestrial Titans --
+
+    public static readonly EnemyAction GreatDivide = new(ActionId.GreatDivide)
+    {
+        Effects = [Damage(TankBuster, split: Stack(2))],
+        DeathExplanation = "Great Divide is a line on the main tank that both tanks share",
+    };
+
+    public static readonly EnemyAction TerrestrialTitans = new(ActionId.TerrestrialTitans)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "the pillars land where they appear",
+    };
+
+    public static readonly EnemyAction TitanicPursuit = new(ActionId.TitanicPursuit) { Effects = [Damage()] };
+
+    public static readonly EnemyAction Towerfall = new(ActionId.Towerfall)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Towerfall: each pillar falls the way it was cut",
+    };
+
+    public static readonly EnemyAction FangedCrossing = new(ActionId.FangedCrossing)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Fanged Crossing: the plus-shaped bit cuts off one corner; the safe one is beside the X-shaped bit",
+    };
+
+    public static readonly EnemyAction FangedCrossingX = FangedCrossing with { Area = new() { Rotation = MathF.PI / 4f } };
+
     // -- Windfang and Stonefang --
 
     public static readonly EnemyAction WindfangCards = Cross(ActionId.WindfangCards, 0f);
