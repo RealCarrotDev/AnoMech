@@ -151,6 +151,12 @@ public static class M11sActions
         Effects = [],
     };
 
+    public static readonly EnemyAction HeartbreakKickTower = new(ActionId.HeartbreakKickTower)
+    {
+        Effects = [Damage(split: Stack(8))],
+        DeathExplanation = "Heartbreak Kick is a tower in the middle the whole party soaks, every hit",
+    };
+
     public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
     {
         Area = new() { Size = MathF.PI / 4f },

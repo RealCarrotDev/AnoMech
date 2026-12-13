@@ -69,6 +69,8 @@ public static class M11sConstants
         public const uint TripleTyrannhilation = 46139;
         public const uint TripleTyrannhilationCast = 46140;
         public const uint Shockwave = 46141;
+        public const uint HeartbreakKick = 46173;
+        public const uint HeartbreakKickTower = 46174;
     }
 
     public static class StatusId
