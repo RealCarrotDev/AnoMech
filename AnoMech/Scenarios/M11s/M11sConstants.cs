@@ -71,6 +71,15 @@ public static class M11sConstants
         public const uint Shockwave = 46141;
         public const uint HeartbreakKick = 46173;
         public const uint HeartbreakKickTower = 46174;
+        public const uint Flatliner = 46143;
+        public const uint FlatlinerKnockback = 47760;
+        public const uint MajesticMeteor = 46144;
+        public const uint MajesticMeteorPuddle = 46145;
+        public const uint MajesticMeteorain = 46146;
+        public const uint MajesticMeteowrath = 46147;
+        public const uint ExplosionTower = 46148;
+        public const uint FireBreath = 46150;
+        public const uint FireBreathLine = 46151;
     }
 
     public static class StatusId

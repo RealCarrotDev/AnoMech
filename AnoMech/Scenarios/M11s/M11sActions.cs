@@ -157,6 +157,36 @@ public static class M11sActions
         DeathExplanation = "Heartbreak Kick is a tower in the middle the whole party soaks, every hit",
     };
 
+    public static readonly EnemyAction ExplosionTower = new(ActionId.ExplosionTower)
+    {
+        Effects = [Damage(split: Exactly(2))],
+        DeathExplanation = "each Majestic Meteor tower needs exactly two players",
+    };
+
+    public static readonly EnemyAction MajesticMeteorPuddle = new(ActionId.MajesticMeteorPuddle)
+    {
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Majestic Meteor drops three puddles under everyone in turn: keep moving, away from everyone's puddles",
+    };
+
+    public static readonly EnemyAction FireBreathLine = new(ActionId.FireBreathLine)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction MajesticMeteowrath = new(ActionId.MajesticMeteowrath)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction MajesticMeteorain = new(ActionId.MajesticMeteorain)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
     public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
     {
         Area = new() { Size = MathF.PI / 4f },
