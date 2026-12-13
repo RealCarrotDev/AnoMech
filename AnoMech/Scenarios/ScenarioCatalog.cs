@@ -73,6 +73,7 @@ using AnoMech.Scenarios.M9s.Coffinmaker;
 using AnoMech.Scenarios.M9s.HalfMoon;
 using AnoMech.Scenarios.M9s.UndeadDeathmatch;
 using AnoMech.Scenarios.M10s.Cutback;
+using AnoMech.Scenarios.M10s.FlameFloater;
 using AnoMech.Scenarios.M10s.DeepBlue;
 using AnoMech.Scenarios.M10s.DeepVarial;
 using AnoMech.Scenarios.M10s.HotAerial;
@@ -274,6 +275,7 @@ public sealed class ScenarioCatalog
         new M10sCutbackScenario(),
         new M10sHotAerialScenario(),
         new M10sDeepVarialScenario(),
+        new M10sFlameFloaterScenario(),
         new M11sAssaultEvolvedScenario(),
         new M11sAssaultApexScenario(),
         new M11sDanceOfDominationScenario(),

@@ -3,6 +3,7 @@ using AnoMech.Core.EnemyActions;
 using static AnoMech.Core.EnemyActions.EnemyActionEffects;
 using static AnoMech.Core.EnemyActions.Severity;
 using static AnoMech.Core.EnemyActions.Distribution;
+using static AnoMech.Core.EnemyActions.Targets;
 using static AnoMech.Scenarios.M10s.M10sConstants;
 
 namespace AnoMech.Scenarios.M10s;
@@ -124,5 +125,11 @@ public static class M10sActions
     {
         Effects = [Damage(split: Stack(6))],
         DeathExplanation = "One orb on the wave: Awesome Slab is one stack on a healer, everyone in",
+    };
+
+    public static readonly EnemyAction FlameFloaterDash = new(ActionId.FlameFloater1)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
     };
 }

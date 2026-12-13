@@ -27,6 +27,11 @@ public static class M10sConstants
         public const uint PyrotationCast = 0xB5C2;
         public const uint Pyrotation = 0xB5C3;
         public const uint CutbackBlazeCast = 46537;
+        public const uint FlameFloaterCast = 46522;
+        public const uint FlameFloater1 = 46523;
+        public const uint FlameFloater2 = 46524;
+        public const uint FlameFloater3 = 46525;
+        public const uint FlameFloater4 = 46526;
         public const uint CutbackBlaze = 46538;
         public const uint HotAerialCast = 46532;
         public const uint HotAerial1 = 47390;
