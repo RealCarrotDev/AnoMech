@@ -10,7 +10,6 @@ public static class M10sConstants
     public static class BNpcBaseId
     {
         public const uint RedHot = 19287;
-        // UNVERIFIED: the BNpcBase row after Red Hot's, of a similar size.
         public const uint DeepBlue = 19288;
     }
 

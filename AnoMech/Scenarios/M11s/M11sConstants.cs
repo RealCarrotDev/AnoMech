@@ -23,6 +23,8 @@ public static class M11sConstants
     {
         public const uint TrophyWeapons = 0xB416;
         public const uint AssaultEvolved = 0xB417;
+        public const uint UltimateTrophyWeapons = 47085;
+        public const uint AssaultApex = 47086;
         public const uint AxeAssault = 0xB418;
         public const uint ScytheAssault = 0xB419;
         public const uint SwordAssault = 0xB41A;

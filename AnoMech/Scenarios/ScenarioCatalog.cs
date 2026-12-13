@@ -77,6 +77,7 @@ using AnoMech.Scenarios.M10s.DeepBlue;
 using AnoMech.Scenarios.M10s.DeepVarial;
 using AnoMech.Scenarios.M10s.HotAerial;
 using AnoMech.Scenarios.M10s.Opener;
+using AnoMech.Scenarios.M11s.AssaultApex;
 using AnoMech.Scenarios.M11s.AssaultEvolved;
 using AnoMech.Scenarios.M11s.OrbitalOmen;
 using AnoMech.Scenarios.M11s.PowerfulGust;
@@ -267,6 +268,7 @@ public sealed class ScenarioCatalog
         new M10sHotAerialScenario(),
         new M10sDeepVarialScenario(),
         new M11sAssaultEvolvedScenario(),
+        new M11sAssaultApexScenario(),
         new M11sRawSteelScenario(),
         new M11sVoidStardustScenario(),
         new M11sOrbitalOmenScenario(),
