@@ -77,6 +77,7 @@ using AnoMech.Scenarios.M10s.FlameFloater;
 using AnoMech.Scenarios.M10s.DeepBlue;
 using AnoMech.Scenarios.M10s.DeepVarial;
 using AnoMech.Scenarios.M10s.HotAerial;
+using AnoMech.Scenarios.M10s.InsaneAir;
 using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M11s.ArcadionAvalanche;
 using AnoMech.Scenarios.M11s.AssaultApex;
@@ -276,6 +277,7 @@ public sealed class ScenarioCatalog
         new M10sHotAerialScenario(),
         new M10sDeepVarialScenario(),
         new M10sFlameFloaterScenario(),
+        new M10sInsaneAirScenario(),
         new M11sAssaultEvolvedScenario(),
         new M11sAssaultApexScenario(),
         new M11sDanceOfDominationScenario(),

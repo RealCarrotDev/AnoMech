@@ -132,4 +132,16 @@ public static class M10sActions
         Area = new() { AdjustTargets = Nobody },
         Effects = [],
     };
+
+    public static readonly EnemyAction InsaneAirCone = new(ActionId.BlastingSnap)
+    {
+        Area = new() { Size = MathF.PI / 8f, AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction InsaneAirCircle = new(ActionId.VerticalBlast)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
 }
