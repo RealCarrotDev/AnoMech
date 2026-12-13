@@ -92,6 +92,14 @@ public static class M12sConstants
         public const uint HeavySlam = 46312;
         public const uint CloneGrotesquerie = 46313;
         public const uint CloneProjection = 46315;
+        public const uint BloodWakening = 46336;
+        public const uint LindwurmsWaterIII = 46337;
+        public const uint LindwurmsAeroIII = 46338;
+        public const uint StraightforwardThunderII = 46339;
+        public const uint SidewaysFireII = 46340;
+        public const uint NetherworldNear = 46379;
+        public const uint NetherworldFar = 46380;
+        public const uint WailingWave = 46381;
     }
 
     public static class StatusId
@@ -106,5 +114,7 @@ public static class M12sConstants
         public const ushort RottingFlesh = 4763;
         public const ushort FireResistanceDown = 2937;
         public const ushort DarkResistanceDown = 3323;
+        public const ushort MutationAlpha = 4769;
+        public const ushort MutationBeta = 4771;
     }
 }

@@ -102,6 +102,7 @@ using AnoMech.Scenarios.M12s.MortalSlayer;
 using AnoMech.Scenarios.M12s.Netherwrath;
 using AnoMech.Scenarios.M12s.Act2;
 using AnoMech.Scenarios.M12s.Act3;
+using AnoMech.Scenarios.M12s.BloodMana;
 using AnoMech.Scenarios.M12s.CurtainCall;
 using AnoMech.Scenarios.M12s.LindwurmII;
 using AnoMech.Scenarios.M12s.PhagocyteSpotlight;
@@ -317,6 +318,7 @@ public sealed class ScenarioCatalog
         new M12sReplication1Scenario(),
         new M12sReplication2Scenario(),
         new M12sLindwurmIIScenario(),
+        new M12sBloodManaScenario(),
         new M12sNetherwrathScenario(),
     ]);
 }
