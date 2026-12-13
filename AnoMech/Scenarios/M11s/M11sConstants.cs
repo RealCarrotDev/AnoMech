@@ -47,6 +47,7 @@ public static class M11sConstants
         public const uint FireAndFuryBoss = 46127;
         public const uint FireAndFuryFront = 46128;
         public const uint FireAndFuryBack = 46129;
+        public const uint PowerfulGust = 46119;
     }
 
     public static class StatusId

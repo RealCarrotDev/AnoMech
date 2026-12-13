@@ -109,4 +109,11 @@ public static class M11sActions
     };
 
     public static readonly EnemyAction FireAndFuryBack = FireAndFuryFront with { ActionId = ActionId.FireAndFuryBack };
+
+    public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
+    {
+        Area = new() { Size = MathF.PI / 4f },
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Powerful Gust: each tornado cones its two nearest players: two per tornado, wide apart, supports left and DPS right facing in",
+    };
 }
