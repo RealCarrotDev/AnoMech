@@ -75,6 +75,14 @@ public static class M12sConstants
         public const uint SerpentineScourgeWestEast = 46283;
         public const uint SerpentineScourgeEastWest = 46285;
         public const uint SerpentineScourgeRect = 47548;
+        public const uint Replication = 46296;
+        public const uint CloneDash = 46297;
+        public const uint WingedScourgeVertical = 46298;
+        public const uint WingedScourge = 46300;
+        public const uint TopTierSlamCast = 46301;
+        public const uint TopTierSlam = 46302;
+        public const uint MightyMagicCast = 46303;
+        public const uint MightyMagic = 46304;
     }
 
     public static class StatusId
@@ -87,5 +95,7 @@ public static class M12sConstants
         public const ushort MitoticPhase = 4764;
         public const ushort BurstingGrotesquerie = 4761;
         public const ushort RottingFlesh = 4763;
+        public const ushort FireResistanceDown = 2937;
+        public const ushort DarkResistanceDown = 3323;
     }
 }

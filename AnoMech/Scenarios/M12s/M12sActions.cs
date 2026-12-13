@@ -122,6 +122,18 @@ public static class M12sActions
         DeathExplanation = "Fourth-wall Fusion: the other role's four stack in the small gap in the other north corner",
     };
 
+    public static readonly EnemyAction TopTierSlam = new(ActionId.TopTierSlam)
+    {
+        Effects = [Damage(split: Exactly(2))],
+        DeathExplanation = "Top-tier Slam: the fire clone's nearest player shares it with one partner, no more",
+    };
+
+    public static readonly EnemyAction MightyMagic = new(ActionId.MightyMagic)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Mighty Magic: the dark clone hits its two nearest players, who must be apart from everyone",
+    };
+
     public static EnemyAction Visual(uint actionId) => new(actionId)
     {
         Area = new() { AdjustTargets = Nobody },
