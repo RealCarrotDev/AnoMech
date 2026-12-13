@@ -80,6 +80,10 @@ public static class M11sConstants
         public const uint ExplosionTower = 46148;
         public const uint FireBreath = 46150;
         public const uint FireBreathLine = 46151;
+        public const uint MassiveMeteor = 46152;
+        public const uint MassiveMeteorStack = 46153;
+        public const uint ArcadionAvalanche = 46158;
+        public const uint ArcadionAvalanchePlatform = 46159;
     }
 
     public static class StatusId

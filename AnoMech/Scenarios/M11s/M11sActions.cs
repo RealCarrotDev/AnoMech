@@ -187,6 +187,18 @@ public static class M11sActions
         Effects = [],
     };
 
+    public static readonly EnemyAction MassiveMeteorStack = new(ActionId.MassiveMeteorStack)
+    {
+        Effects = [Damage(split: Stack(4))],
+        DeathExplanation = "Massive Meteor is a five-hit stack on one player per platform: all four on the platform stack",
+    };
+
+    public static readonly EnemyAction ArcadionAvalanchePlatform = new(ActionId.ArcadionAvalanchePlatform)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
     public static readonly EnemyAction PowerfulGust = new(ActionId.PowerfulGust)
     {
         Area = new() { Size = MathF.PI / 4f },

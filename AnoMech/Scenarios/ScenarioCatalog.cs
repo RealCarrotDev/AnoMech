@@ -77,6 +77,7 @@ using AnoMech.Scenarios.M10s.DeepBlue;
 using AnoMech.Scenarios.M10s.DeepVarial;
 using AnoMech.Scenarios.M10s.HotAerial;
 using AnoMech.Scenarios.M10s.Opener;
+using AnoMech.Scenarios.M11s.ArcadionAvalanche;
 using AnoMech.Scenarios.M11s.AssaultApex;
 using AnoMech.Scenarios.M11s.DanceOfDomination;
 using AnoMech.Scenarios.M11s.Flatliner;
@@ -279,6 +280,7 @@ public sealed class ScenarioCatalog
         new M11sMeteorainScenario(),
         new M11sHeartbreakKickScenario(),
         new M11sFlatlinerScenario(),
+        new M11sArcadionAvalancheScenario(),
         new M11sRawSteelScenario(),
         new M11sVoidStardustScenario(),
         new M11sOrbitalOmenScenario(),
