@@ -11,6 +11,8 @@ public sealed class M12sZone : IZone
     public static readonly M12sZone Instance = new();
     public static readonly Phase LindwurmAct1 = new(Instance, "Grotesquerie: Act 1", null, 0,
         init: world => world.EnforceArenaBoundary(new RectArena(-20f, 20f, -15f, 15f)));
+    public static readonly Phase LindwurmII = new(Instance, "Lindwurm II", null, 0,
+        init: world => world.EnforceArenaBoundary(new CircleArena(20f)));
     public static readonly Phase Lindwurm = new(Instance, "", null, 0,
         init: world => world.EnforceArenaBoundary(new SquareArena(M12sConstants.ArenaHalfWidth)));
 

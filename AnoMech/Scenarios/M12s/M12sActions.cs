@@ -52,4 +52,31 @@ public static class M12sActions
         Effects = [Damage(split: Exactly(4))],
         DeathExplanation = "Shared Grotesquerie: the other role's four stack on it, in the corner",
     };
+
+    public static readonly EnemyAction SnakingKick = new(ActionId.SnakingKick)
+    {
+        Area = new() { Size = MathF.PI / 2f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Snaking Kick: Lindwurm turns to a random player and kicks the half in front: get behind him",
+    };
+
+    // Its sheet shape is custom (cast type 6), so the scenario judges who is in front.
+    public static readonly EnemyAction DoubleSobatBuster = new(ActionId.DoubleSobatBuster)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction DoubleSobatRepeat = new(ActionId.DoubleSobatRepeat)
+    {
+        Area = new() { Size = MathF.PI / 2f },
+        Effects = [Damage(Lethal)],
+        DeathExplanation = "Double Sobat: he turns and kicks again: move to the half he turned away from",
+    };
+
+    public static readonly EnemyAction EsotericFinisher = new(ActionId.EsotericFinisher)
+    {
+        Effects = [Damage(TankBuster, split: Exactly(1))],
+        DeathExplanation = "Esoteric Finisher: 10y busters on both tanks: tanks out through the boss, apart from each other and the party",
+    };
 }
