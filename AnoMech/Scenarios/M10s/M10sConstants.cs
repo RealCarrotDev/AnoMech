@@ -75,6 +75,15 @@ public static class M10sConstants
         public const uint HotImpact2 = 46464;
         public const uint FiresnakingCast = 45953;
         public const uint WatersnakingCast = 45954;
+        public const uint DeepAerialBoss = 46563;
+        public const uint DeepAerialTower = 46564;
+        public const uint XtremeWaveRedFirst = 46533;
+        public const uint XtremeWaveBlueFirst = 46534;
+        public const uint XtremeWaveRedRest = 46535;
+        public const uint XtremeWaveBlueRest = 46536;
+        public const uint XtremeWaveRed = 46545;
+        public const uint XtremeWaveBlue = 46546;
+        public const uint ImpactZone = 46571;
     }
 
     public static class StatusId
@@ -83,5 +92,6 @@ public static class M10sConstants
         public const ushort MagicVulnerabilityUp = 3516;
         public const ushort Firesnaking = 4974;
         public const ushort Watersnaking = 4975;
+        public const ushort WateryGrave = 4829;
     }
 }

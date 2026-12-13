@@ -139,6 +139,24 @@ public static class M10sActions
         Effects = [],
     };
 
+    public static readonly EnemyAction DeepAerialTower = new(ActionId.DeepAerialTower)
+    {
+        Effects = [Damage(split: Exactly(2))],
+        DeathExplanation = "Deep Aerial's tower takes exactly two, who are trapped in the Watery Grave: the healers soak it, everyone else stays out",
+    };
+
+    public static readonly EnemyAction XtremeWaveRed = new(ActionId.XtremeWaveRed)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction XtremeWaveBlue = new(ActionId.XtremeWaveBlue)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
     public static readonly EnemyAction InsaneAirCone = new(ActionId.BlastingSnap)
     {
         Area = new() { Size = MathF.PI / 8f, AdjustTargets = Nobody },
