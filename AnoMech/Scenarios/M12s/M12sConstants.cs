@@ -100,6 +100,12 @@ public static class M12sConstants
         public const uint NetherworldNear = 46379;
         public const uint NetherworldFar = 46380;
         public const uint WailingWave = 46381;
+        public const uint TwistedVision = 48098;
+        public const uint PowerGusherHorizontal = 46351;
+        public const uint PowerGusherVertical = 46352;
+        public const uint CloneSnakingKick = 46353;
+        public const uint CloneSnakingKickHit = 48789;
+        public const uint PowerGusher = 46358;
     }
 
     public static class StatusId
