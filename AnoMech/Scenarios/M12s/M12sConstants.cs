@@ -83,6 +83,15 @@ public static class M12sConstants
         public const uint TopTierSlam = 46302;
         public const uint MightyMagicCast = 46303;
         public const uint MightyMagic = 46304;
+        public const uint Staging = 46305;
+        public const uint FirefallSplashCast = 46307;
+        public const uint FirefallSplash = 46308;
+        public const uint ScaldingWaves = 46309;
+        public const uint ManaBurstVisual = 46310;
+        public const uint ManaBurst = 46311;
+        public const uint HeavySlam = 46312;
+        public const uint CloneGrotesquerie = 46313;
+        public const uint CloneProjection = 46315;
     }
 
     public static class StatusId

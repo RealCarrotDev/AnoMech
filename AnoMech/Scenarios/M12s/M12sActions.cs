@@ -134,6 +134,24 @@ public static class M12sActions
         DeathExplanation = "Mighty Magic: the dark clone hits its two nearest players, who must be apart from everyone",
     };
 
+    public static readonly EnemyAction FirefallSplash = new(ActionId.FirefallSplash)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Firefall Splash: Lindwurm lands on the player with his tether: keep 5 away from them",
+    };
+
+    public static readonly EnemyAction ManaBurst = new(ActionId.ManaBurst)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Mana Burst covers 20 round each defamation and the untethered player: those go to the west, east and south walls, everyone else north",
+    };
+
+    public static readonly EnemyAction HeavySlam = new(ActionId.HeavySlam)
+    {
+        Effects = [Damage(split: Stack(4))],
+        DeathExplanation = "Heavy Slam: four share each stack, the west half south-west of Lindwurm and the east half south-east",
+    };
+
     public static EnemyAction Visual(uint actionId) => new(actionId)
     {
         Area = new() { AdjustTargets = Nobody },
