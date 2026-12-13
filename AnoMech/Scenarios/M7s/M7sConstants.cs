@@ -48,5 +48,21 @@ public static class M7sConstants
         public const uint PulpSmashStack = 42361;
         public const uint ItCameFromTheDirt = 42362;
         public const uint TheUnpotted = 42363;
+
+        public const uint StoneringersClub = 42401;
+        public const uint StoneringersSword = 42400;
+        public const uint P3SwingJump = 42402;
+        public const uint P3SwingJumpAgain = 42411;
+        public const uint P3SwingOut = 42403;
+        public const uint P3SwingIn = 42405;
+        public const uint LariatJumpRight = 42407;
+        public const uint LariatRight = 42408;
+        public const uint LariatJumpLeft = 42409;
+        public const uint LariatLeft = 42410;
+        public const uint P3GlowerPowerVisual = 43338;
+        public const uint P3GlowerPower = 43358;
+        public const uint ElectrogeneticForce = 42374;
+        public const uint SlaminatorVisual = 42413;
+        public const uint Slaminator = 42414;
     }
 }
