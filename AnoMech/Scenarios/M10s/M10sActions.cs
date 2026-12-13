@@ -95,4 +95,15 @@ public static class M10sActions
         Effects = [Damage(TankBuster)],
         DeathExplanation = "Deep Impact hits whoever is furthest from Deep Blue: the main tank at max melee, everyone else behind him",
     };
+
+    public static readonly EnemyAction HotAerial1 = HotAerial(ActionId.HotAerial1);
+    public static readonly EnemyAction HotAerial2 = HotAerial(ActionId.HotAerial2);
+    public static readonly EnemyAction HotAerial3 = HotAerial(ActionId.HotAerial3);
+    public static readonly EnemyAction HotAerial4 = HotAerial(ActionId.HotAerial4);
+
+    private static EnemyAction HotAerial(uint id) => new(id)
+    {
+        Effects = [Damage(split: Exactly(1))],
+        DeathExplanation = "Hot Aerial jumps four times, each onto the fire player furthest from where it last landed: one at a time, alone",
+    };
 }
