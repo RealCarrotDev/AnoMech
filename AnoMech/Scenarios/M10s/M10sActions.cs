@@ -157,6 +157,24 @@ public static class M10sActions
         Effects = [],
     };
 
+    public static readonly EnemyAction FlameFloaterSplit = new(ActionId.FlameFloaterSplit)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
+    public static readonly EnemyAction FreakyPyrotation = new(ActionId.FreakyPyrotation)
+    {
+        Effects = [Damage(split: Exactly(2))],
+        DeathExplanation = "Freaky Pyrotation stacks on four of one role: each pairs up with their role partner, apart from the other pairs",
+    };
+
+    public static readonly EnemyAction SteamBurst = new(ActionId.SteamBurst)
+    {
+        Area = new() { AdjustTargets = Nobody },
+        Effects = [],
+    };
+
     public static readonly EnemyAction InsaneAirCone = new(ActionId.BlastingSnap)
     {
         Area = new() { Size = MathF.PI / 8f, AdjustTargets = Nobody },

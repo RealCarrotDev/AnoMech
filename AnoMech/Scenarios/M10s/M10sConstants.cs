@@ -84,6 +84,11 @@ public static class M10sConstants
         public const uint XtremeWaveRed = 46545;
         public const uint XtremeWaveBlue = 46546;
         public const uint ImpactZone = 46571;
+        public const uint FlameFloaterSplitCast = 46548;
+        public const uint FlameFloaterSplit = 46527;
+        public const uint FreakyPyrotationCast = 46486;
+        public const uint FreakyPyrotation = 46487;
+        public const uint SteamBurst = 46587;
     }
 
     public static class StatusId

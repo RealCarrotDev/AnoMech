@@ -81,6 +81,7 @@ using AnoMech.Scenarios.M10s.InsaneAir;
 using AnoMech.Scenarios.M10s.Opener;
 using AnoMech.Scenarios.M10s.Snaking;
 using AnoMech.Scenarios.M10s.WateryGrave;
+using AnoMech.Scenarios.M10s.ArenaSplit;
 using AnoMech.Scenarios.M11s.ArcadionAvalanche;
 using AnoMech.Scenarios.M11s.AssaultApex;
 using AnoMech.Scenarios.M11s.DanceOfDomination;
@@ -282,6 +283,7 @@ public sealed class ScenarioCatalog
         new M10sInsaneAirScenario(),
         new M10sSnakingScenario(),
         new M10sWateryGraveScenario(),
+        new M10sArenaSplitScenario(),
         new M11sAssaultEvolvedScenario(),
         new M11sAssaultApexScenario(),
         new M11sDanceOfDominationScenario(),
