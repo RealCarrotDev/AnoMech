@@ -84,6 +84,7 @@ using AnoMech.Scenarios.M10s.WateryGrave;
 using AnoMech.Scenarios.M10s.ArenaSplit;
 using AnoMech.Scenarios.M10s.InsaneAir2;
 using AnoMech.Scenarios.M10s.Finale;
+using AnoMech.Scenarios.M10s.XtremeSpectacular;
 using AnoMech.Scenarios.M11s.ArcadionAvalanche;
 using AnoMech.Scenarios.M11s.AssaultApex;
 using AnoMech.Scenarios.M11s.DanceOfDomination;
@@ -285,13 +286,14 @@ public sealed class ScenarioCatalog
         new M9sUndeadDeathmatchScenario(),
         new M9sCoffinmakerScenario(),
         new M10sOpenerScenario(),
-        new M10sDeepBlueScenario(),
-        new M10sCutbackScenario(),
-        new M10sHotAerialScenario(),
-        new M10sDeepVarialScenario(),
         new M10sFlameFloaterScenario(),
+        new M10sCutbackScenario(),
+        new M10sDeepBlueScenario(),
+        new M10sXtremeSpectacularScenario(),
         new M10sInsaneAirScenario(),
         new M10sSnakingScenario(),
+        new M10sDeepVarialScenario(),
+        new M10sHotAerialScenario(),
         new M10sWateryGraveScenario(),
         new M10sArenaSplitScenario(),
         new M10sInsaneAir2Scenario(),
