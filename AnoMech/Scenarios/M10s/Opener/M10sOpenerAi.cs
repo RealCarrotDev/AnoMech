@@ -12,7 +12,7 @@ namespace AnoMech.Scenarios.M10s.Opener;
 
 public sealed class M10sOpenerAi : IScenarioAi<Rolls<M10sOpenerRolls>>
 {
-    public string Name => "Tanks share north, spread on the clock, stack south and step west out of each fire";
+    public string Name => "Tanks share north, spread on the clock at the walls, stack west of centre and step east out of each fire";
 
     private static readonly Dictionary<PartyRole, float> ClockSpot = new()
     {
@@ -22,7 +22,7 @@ public sealed class M10sOpenerAi : IScenarioAi<Rolls<M10sOpenerRolls>>
         [PartyRole.CasterDps] = 225f, [PartyRole.PhysRangedDps] = 135f,
     };
 
-    private static readonly Vector2[] PyrotationSpots = [new(0f, 4f), new(-7f, 4f), new(-14f, 4f), new(-14f, -4f)];
+    private static readonly Vector2[] PyrotationSpots = [new(-7f, 0f), new(0f, 0f), new(7f, 0f), new(5f, 8f)];
 
     public void Run(Rolls<M10sOpenerRolls> rolls, SimWorld world)
     {
@@ -31,14 +31,14 @@ public sealed class M10sOpenerAi : IScenarioAi<Rolls<M10sOpenerRolls>>
         ai.Move(M10sOpenerScenario.ImpactLands + 0.2f, () => ByRole(role =>
         {
             var r = ClockSpot[role] * MathF.PI / 180f;
-            return new Vector2(MathF.Sin(r), -MathF.Cos(r)) * 10f;
+            return new Vector2(MathF.Sin(r), -MathF.Cos(r)) * 15f;
         }), jitter: 0.2f);
         ai.Move(M10sOpenerScenario.InfernoLands + 0.2f, () => ByRole(_ => PyrotationSpots[0]), jitter: 0.2f);
         var hits = M10sOpenerScenario.PyrotationHits;
         for (var i = 0; i < hits.Length; i++)
         {
             var next = PyrotationSpots[i + 1];
-            ai.Move(hits[i] + M10sOpenerScenario.FireAfter + 0.1f, () => ByRole(_ => next), jitter: 0.2f, sprint: true);
+            ai.Move(hits[i] + 0.2f, () => ByRole(_ => next), jitter: 0.2f, sprint: true);
         }
     }
 

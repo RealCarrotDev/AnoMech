@@ -7,16 +7,23 @@ public static class M10sConstants
     // UNVERIFIED: the arena's half-width.
     public const float ArenaHalfWidth = 20f;
 
+    // The content director, for the fire floors' EObj spawns (0x80030000 | InstanceContent 30157).
+    public const uint DirectorEventId = 0x800375CD;
+
     public static class BNpcBaseId
     {
         public const uint RedHot = 19287;
         public const uint DeepBlue = 19288;
+        public const uint XtremeAether = 19289;
+        public const uint SickSwell = 19290;
+        public const uint TheXtremes = 19423;
     }
 
     public static class BNpcNameId
     {
         public const uint RedHot = 14370;
         public const uint DeepBlue = 14369;
+        public const uint TheXtremes = 14470;
     }
 
     public static class ActionId
@@ -97,16 +104,82 @@ public static class M10sConstants
         public const uint InsaneAir2BlueRest = 46569;
         public const uint BailoutRed = 46512;
         public const uint BailoutBlue = 46513;
+        public const uint DiversDareRed = 46520;
+        public const uint DiversDareBlue = 46521;
+        public const uint XtremeSpectacularRed = 46553;
+        public const uint XtremeSpectacularBlue = 46554;
+        public const uint XtremeSpectacularProximity = 46500;
+        public const uint XtremeSpectacularRepeat = 46556;
+        public const uint XtremeSpectacularFinal = 47050;
+        public const uint EpicBrotherhoodRed = 46458;
+        public const uint EpicBrotherhoodBlue = 46459;
+        public const uint HotAerialJump = 47389;
     }
 
     public static class StatusId
     {
-        // UNVERIFIED: which Magic Vulnerability Up row the spread applies.
-        public const ushort MagicVulnerabilityUp = 3516;
+        public const ushort MagicVulnerabilityUp = 2941;
+        public const ushort FireResistanceDownII = 2937;
+        public const ushort FirstInLine = 3004;
+        public const ushort SecondInLine = 3005;
+        public const ushort ThirdInLine = 3006;
+        public const ushort FourthInLine = 3451;
+        // Deep Blue's orbs: its param picks how many circle him.
+        public const ushort Orbs = 2056;
+        public const ushort DirectionalDisregard = 3808;
+        public const ushort BrotherlyLove = 4972;
+        public const ushort Stun = 2656;
         public const ushort Firesnaking = 4974;
         public const ushort Watersnaking = 4975;
         public const ushort WateryGrave = 4829;
         public const ushort XtremeFiresnaking = 4827;
         public const ushort XtremeWatersnaking = 4828;
+    }
+
+    public static class OrbParam
+    {
+        public const ushort HealerStacks = 0x3ED;
+        public const ushort Spreads = 0x3EE;
+        public const ushort WaterStack = 0x3EF;
+        public const ushort WaterSpreads = 0x3F0;
+    }
+
+    // Headmarker icons, as VBM and cactbot log them.
+    public static class IconId
+    {
+        public const uint SharedTankbuster = 259;
+        public const uint BubbleTetherBlue = 635;
+        public const uint BubbleTetherRed = 636;
+        public const uint FreakyPyrotation = 659;
+        public const uint FireSpread = 660;
+        public const uint Pyrotation = 666;
+    }
+
+    public static class TetherId
+    {
+        public const ushort Stretched = 17;
+        public const ushort Unstretched = 57;
+        public const ushort SickSwell = 372;
+        public const ushort FlameFloaterShort = 378;
+        public const ushort FlameFloaterLong = 379;
+    }
+
+    // The fire floors (and their shapes, from VBM).
+    public static class EObjId
+    {
+        public const uint FlameLine = 2015024;     // 60 long, 8 wide
+        public const uint FlamePuddle5 = 2015025;  // 5y circle
+        public const uint FlamePuddle6 = 2015026;  // 6y circle
+        public const uint CutbackBlaze = 2015027;  // 330° cone
+        public const uint FlameCone = 2015182;     // 45° cone
+    }
+
+    // Deep Blue's orbs on a Sick Swell wave: MapEffect slot 2 is the north wave, 4 the south.
+    public static class MapEffect
+    {
+        public const byte NorthWave = 2;
+        public const byte SouthWave = 4;
+        public const uint WaveStack = 0x00800040;
+        public const uint WaveSpreads = 0x08000400;
     }
 }
