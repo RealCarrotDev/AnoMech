@@ -51,12 +51,14 @@ public sealed class M10sInsaneAirScenario : IScenario<M10sInsaneAirRolls>
     private SimWorld world = null!;
     private Rolls<M10sInsaneAirRolls> rolls = null!;
     private SimEnemy? redHot, deepBlue;
+    private M10sFx fx = null!;
     private readonly List<(Vector2 Origin, Vector2 Dir, float Radius, float From)> fires = [];
 
     public void Run(SimWorld worldParam, Rolls<M10sInsaneAirRolls> rollsParam, int? selectedAi)
     {
         world = worldParam;
         rolls = rollsParam;
+        fx = new M10sFx(world);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sInsaneAirRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -141,7 +143,10 @@ public sealed class M10sInsaneAirScenario : IScenario<M10sInsaneAirRolls>
                 hits.AddRange(Alive().Where(m => m != target && Vector2.Distance(Flat(m), Flat(target)) <= BusterRadius)
                     .Select(m => (m, "keep away from the tank taking the Vertical buster")));
                 if (red)
-                    fires.Add((Flat(target), Vector2.Zero, BusterRadius, at + FireDelay));
+                {
+                        fires.Add((Flat(target), Vector2.Zero, BusterRadius, at + FireDelay));
+                    fx.DropFloor(FireFloor.Puddle6, Flat(target));
+                }
                 break;
             }
             case Board.Stack:
@@ -153,7 +158,10 @@ public sealed class M10sInsaneAirScenario : IScenario<M10sInsaneAirRolls>
                 if (inside.Count < 4)
                     hits.AddRange(inside.Select(m => (m, "a Re-Entry board is one cone on the closest player that four must share")));
                 if (red)
-                    fires.Add((boss, dir, 0f, at + FireDelay));
+                {
+                        fires.Add((boss, dir, 0f, at + FireDelay));
+                    fx.DropFloor(FireFloor.Cone, boss, MathF.Atan2(dir.X, dir.Y));
+                }
                 break;
             }
             default:
@@ -166,7 +174,10 @@ public sealed class M10sInsaneAirScenario : IScenario<M10sInsaneAirRolls>
                     hits.AddRange(Alive().Where(m => m != target && InCone(Flat(m), boss, dir))
                         .Select(m => (m, "a Snap board fires a cone at each of the four closest: fan out so no cone hits anyone else")));
                     if (red)
-                        fires.Add((boss, dir, 0f, at + FireDelay));
+                    {
+                            fires.Add((boss, dir, 0f, at + FireDelay));
+                        fx.DropFloor(FireFloor.Cone, boss, MathF.Atan2(dir.X, dir.Y));
+                    }
                 }
                 break;
             }

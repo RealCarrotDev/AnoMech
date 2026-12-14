@@ -17,6 +17,7 @@ public static class M10sConstants
         public const uint XtremeAether = 19289;
         public const uint SickSwell = 19290;
         public const uint TheXtremes = 19423;
+        public const uint WateryGrave = 19292;
     }
 
     public static class BNpcNameId
@@ -114,6 +115,7 @@ public static class M10sConstants
         public const uint EpicBrotherhoodRed = 46458;
         public const uint EpicBrotherhoodBlue = 46459;
         public const uint HotAerialJump = 47389;
+        public const uint ScathingSteam = 44487;
     }
 
     public static class StatusId

@@ -76,11 +76,17 @@ public sealed class M10sWateryGraveScenario : IScenario<M10sWateryGraveRolls>
     private Rolls<M10sWateryGraveRolls> rolls = null!;
     private SimEnemy? redHot;
     private SimEnemy? deepBlue;
+    private SimEnemy? bubble;
+    private readonly SimTether?[] waveTethers = new SimTether?[2];
+
+    public const float StunFor = 1.25f;
+    public const float ScathingSteamAfter = 0.73f;
 
     public void Run(SimWorld worldParam, Rolls<M10sWateryGraveRolls> rollsParam, int? selectedAi)
     {
         world = worldParam;
         rolls = rollsParam;
+        waveTethers[0] = waveTethers[1] = null;
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sWateryGraveRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -108,8 +114,14 @@ public sealed class M10sWateryGraveScenario : IScenario<M10sWateryGraveRolls>
             foreach (var member in Alive().Where(m => Flat(m).Length() <= TowerRadius))
             {
                 trapped.Add(member);
-                member.AddStatus(StatusId.WateryGrave, 60f);
+                member.AddStatus(StatusId.Stun, StunFor + 0.75f);
+                world.Events.Add(StunFor, () => member.AddStatus(StatusId.WateryGrave, 60f));
             }
+            world.Events.Add(StunFor, () => bubble = world.SpawnEnemy(new EnemySpawnConfig(
+                BNpcBaseId: BNpcBaseId.WateryGrave,
+                Level: Level,
+                Targetable: true,
+                Placement: new Placement(Vector3.Zero, 0f))));
             world.EnforceArenaBoundary(new CircleArena(ArenaRadius), "Went past the arena's edge.");
         });
 
@@ -129,6 +141,12 @@ public sealed class M10sWateryGraveScenario : IScenario<M10sWateryGraveRolls>
             {
                 redHot?.Cast(w == 0 ? ActionId.XtremeWaveRedFirst : ActionId.XtremeWaveRedRest, animationLock: 1.1f);
                 deepBlue?.Cast(w == 0 ? ActionId.XtremeWaveBlueFirst : ActionId.XtremeWaveBlueRest, animationLock: 1.1f);
+                var fireTarget = world.Party.Get(FireTarget(rolls, w));
+                var waterTarget = world.Party.Get(WaterTarget(rolls, w));
+                M10sFx.Marker(fireTarget, IconId.BubbleTetherRed);
+                M10sFx.Marker(waterTarget, IconId.BubbleTetherBlue);
+                TetherWave(0, redHot, fireTarget);
+                TetherWave(1, deepBlue, waterTarget);
             });
             world.Events.Add(WavesLand[w], () =>
             {
@@ -137,6 +155,9 @@ public sealed class M10sWateryGraveScenario : IScenario<M10sWateryGraveRolls>
                 var fireAt = fire is { } f && f.IsAlive() ? Flat(f) : -red;
                 var waterAt = water is { } wt && wt.IsAlive() ? Flat(wt) : -blue;
 
+                foreach (var tether in waveTethers) tether?.Despawn();
+                waveTethers[0] = waveTethers[1] = null;
+                world.Events.Add(ScathingSteamAfter, () => bubble?.Cast(ActionId.ScathingSteam, animationLock: 0.6f));
                 redHot?.CastFromHelper(M10sActions.XtremeWaveRed, at: Facing(red, fireAt));
                 deepBlue?.CastFromHelper(M10sActions.XtremeWaveBlue, at: Facing(blue, waterAt));
 
@@ -172,6 +193,22 @@ public sealed class M10sWateryGraveScenario : IScenario<M10sWateryGraveRolls>
             foreach (var member in Alive())
                 member.Die(ActionId.ImpactZone, reason);
         });
+    }
+
+    // Retail swaps the tether to its stretched look once the target is far enough.
+    private void TetherWave(int slot, SimEnemy? boss, SimCharacter? target)
+    {
+        if (boss is null || target is null || !target.IsAlive()) return;
+        waveTethers[slot] = world.Tether(boss, target, TetherId.Unstretched);
+        for (var t = 0.25f; t < WaveCastLead; t += 0.25f)
+            world.Events.Add(t, () =>
+            {
+                if (waveTethers[slot] is not { IsActive: true } tether) return;
+                var stretched = Vector3.Distance(boss.Position, target.Position) >= Stretch;
+                if (stretched == (tether.TetherId == TetherId.Stretched)) return;
+                tether.Despawn();
+                waveTethers[slot] = world.Tether(boss, target, stretched ? TetherId.Stretched : TetherId.Unstretched);
+            });
     }
 
     private static Placement Facing(Vector2 from, Vector2 to) =>
