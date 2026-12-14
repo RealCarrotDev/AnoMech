@@ -115,6 +115,8 @@ public static class M10sConstants
         public const uint EpicBrotherhoodRed = 46458;
         public const uint EpicBrotherhoodBlue = 46459;
         public const uint HotAerialJump = 47389;
+        public const uint JumpRed = 46456;
+        public const uint JumpBlue = 46457;
         public const uint ScathingSteam = 44487;
     }
 

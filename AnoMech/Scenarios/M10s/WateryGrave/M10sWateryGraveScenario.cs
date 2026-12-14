@@ -129,8 +129,8 @@ public sealed class M10sWateryGraveScenario : IScenario<M10sWateryGraveRolls>
         var blue = Frame(rolls, BlueStart);
         world.Events.Add(BossesSetAt, () =>
         {
-            redHot?.TeleportTo(Facing(red, Vector2.Zero));
-            deepBlue?.TeleportTo(Facing(blue, Vector2.Zero));
+            M10sFx.Jump(world, redHot, Facing(red, Vector2.Zero));
+            M10sFx.Jump(world, deepBlue, Facing(blue, Vector2.Zero));
         });
 
         var failures = new List<string>();

@@ -100,8 +100,8 @@ public sealed class M10sInsaneAir2Scenario : IScenario<M10sInsaneAir2Rolls>
         });
         world.Events.Add(CornersAt, () =>
         {
-            redHot?.TeleportTo(new Placement(Flat3(P(RedStart)), 0f));
-            deepBlue?.TeleportTo(new Placement(Flat3(P(BlueStart)), 0f));
+            M10sFx.Jump(world, redHot, new Placement(Flat3(P(RedStart)), 0f));
+            M10sFx.Jump(world, deepBlue, new Placement(Flat3(P(BlueStart)), 0f));
         });
         world.Events.Add(InsaneAirCastAt, () =>
         {

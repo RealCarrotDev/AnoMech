@@ -66,7 +66,7 @@ public sealed class M10sDeepVarialScenario : IScenario<M10sDeepVarialRolls>
             world.Map.AddEffect(rolls.Spread ? MapEffect.WaveSpreads : MapEffect.WaveStack, at.Y < 0f ? MapEffect.NorthWave : MapEffect.SouthWave);
         });
         world.Events.Add(VarialLands - VarialCast + CastShortfall, () => deepBlue?.CastFromHelper(M10sActions.DeepVarial, at: wall));
-        world.Events.Add(JumpAt, () => deepBlue?.TeleportTo(wall));
+        world.Events.Add(JumpAt, () => M10sFx.Jump(world, deepBlue, wall));
         world.Events.Add(OrbsLand, () =>
         {
             if (rolls.Spread)

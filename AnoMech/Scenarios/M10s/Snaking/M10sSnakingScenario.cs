@@ -89,8 +89,8 @@ public sealed class M10sSnakingScenario : IScenario<M10sSnakingRolls>
         });
         world.Events.Add(JumpAt, () =>
         {
-            redHot?.TeleportTo(new Placement(At(RedHotEast), -MathF.PI / 2f));
-            deepBlue?.TeleportTo(new Placement(At(DeepBlueWest), MathF.PI / 2f));
+            M10sFx.Jump(world, redHot, new Placement(At(RedHotEast), -MathF.PI / 2f));
+            M10sFx.Jump(world, deepBlue, new Placement(At(DeepBlueWest), MathF.PI / 2f));
         });
         world.Events.Add(AlleyOopCastAt, () =>
         {

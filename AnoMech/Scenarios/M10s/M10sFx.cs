@@ -72,6 +72,17 @@ public sealed class M10sFx(SimWorld world)
     public void FadePuddleAt(Vector2 at, float reach = 1f) =>
         FadeFloors((kind, p) => kind is FireFloor.Puddle5 or FireFloor.Puddle6 && Vector2.Distance(new Vector2(p.X, p.Z), at) <= reach);
 
+    // A boss's leap to a spot: the jump plays now, aimed at `to`, and the boss lands JumpLands
+    // later. UNVERIFIED: the landing time, taken from TEA's Super Jump.
+    public static void Jump(SimWorld world, SimEnemy? boss, Placement to)
+    {
+        if (boss is null) return;
+        boss.Cast(boss.BNpcBaseId == BNpcBaseId.RedHot ? ActionId.JumpRed : ActionId.JumpBlue, to.Position, animationLock: 1.1f);
+        world.Events.Add(JumpLands, () => boss.TeleportTo(to));
+    }
+
+    public const float JumpLands = 0.93f;
+
     public static void Marker(SimCharacter? member, uint icon)
     {
         if (member is not null && member.IsAlive()) member.AttachLockonVfx(icon);

@@ -121,7 +121,7 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
             foreach (var member in Alive().Where(m => MathF.Abs(m.Position.X) <= SplitHalfWidth))
                 member.Die(ActionId.FlameFloaterSplit, "Flame Floater burns down the middle: light party 1 west, light party 2 east");
         });
-        world.Events.Add(RedCentreAt, () => redHot?.TeleportTo(new Placement(Vector3.Zero, 0f)));
+        world.Events.Add(RedCentreAt, () => M10sFx.Jump(world, redHot, new Placement(Vector3.Zero, 0f)));
         world.Events.Add(InfernoCastAt, () => redHot?.Cast(ActionId.AlleyOopInfernoCast, animationLock: 1.1f));
         world.Events.Add(InfernoLands - InfernoCast, () =>
         {
@@ -129,7 +129,7 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
             foreach (var member in Alive())
                 redHot?.CastFromHelper(M10sActions.AlleyOopInferno, member);
         });
-        world.Events.Add(BlueSideAt, () => deepBlue?.TeleportTo(Facing(blue, Vector2.Zero)));
+        world.Events.Add(BlueSideAt, () => M10sFx.Jump(world, deepBlue, Facing(blue, Vector2.Zero)));
 
         var infernoFire = new List<Vector2>();
         var freakyFire = new List<Vector2>();
