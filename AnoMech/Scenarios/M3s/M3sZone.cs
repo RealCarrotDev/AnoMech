@@ -19,10 +19,10 @@ public sealed class M3sZone : IZone
     public IReadOnlyList<WaymarkLayout> WaymarkPresets { get; } =
         [new WaymarkLayout("Clock spots", M3sConstants.Waymarks)];
 
-    // UNVERIFIED: written without a replay; re-run tools/replay_export_duty_init.py on one to replace it.
+    // Barrier ids from the territory's planmap.lgb (EObj 2007457 and its bound wall). UNVERIFIED: helper pool, map effects and Rsv/Rsf were written without a replay.
     public DutyInitData DutyInitData { get; } = new(
-        new EntranceBarrier(2007457, 0, 0, new Vector3(100f, 0f, 115f), 0f),
-        new Vector3(100f, 0f, 112f),
+        new EntranceBarrier(2007457, 0xA02DEA, 0xA02DE9, new Vector3(100f, 0f, 111f), 0f),
+        new Vector3(100f, 0f, 111f),
         new HelperPool(9020, 24),
         [],
         [],

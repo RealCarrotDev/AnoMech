@@ -25,9 +25,9 @@ public sealed class M6sZone : IZone
         ]),
     ];
 
-    // UNVERIFIED: written without a replay; re-run tools/replay_export_duty_init.py on one to replace it.
+    // Barrier ids from the territory's planmap.lgb (EObj 2007457 and its bound wall). UNVERIFIED: helper pool, map effects and Rsv/Rsf were written without a replay.
     public DutyInitData DutyInitData { get; } = new(
-        new EntranceBarrier(2007457, 0, 0, new Vector3(100f, 0f, 120f), 0f),
+        new EntranceBarrier(2007457, 0xAB8E6E, 0xAB8E6D, new Vector3(100f, 0f, 115f), 0f),
         new Vector3(100f, 0f, 115f),
         new HelperPool(9020, 24),
         [],
