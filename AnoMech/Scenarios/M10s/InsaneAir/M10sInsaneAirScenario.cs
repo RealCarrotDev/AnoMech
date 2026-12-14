@@ -30,6 +30,7 @@ public sealed class M10sInsaneAirScenario : IScenario<M10sInsaneAirRolls>
 
     public static readonly float[] Resolves = [9.91f, 17.26f, 24.61f, 31.96f];
     public const float DashLead = 1.16f;
+    public const float BoardLead = 8.6f;
     public const float FireDelay = 1.2f;
     public const float ConeHalfAngle = MathF.PI / 8f;
     public const float BusterRadius = 6f;
@@ -82,6 +83,11 @@ public sealed class M10sInsaneAirScenario : IScenario<M10sInsaneAirRolls>
                     redHot?.Cast(ActionId.InsaneAirRedRest, animationLock: 1.1f);
                     deepBlue?.Cast(ActionId.InsaneAirBlueRest, animationLock: 1.1f);
                 });
+            world.Events.Add(Resolves[k] - BoardLead, () =>
+            {
+                fx.ShowBoard(P(RedPath[step]), red: true, RedBoards[step]);
+                fx.ShowBoard(P(BluePath[step]), red: false, BlueBoards[step]);
+            });
             world.Events.Add(Resolves[k] - DashLead, () =>
             {
                 redHot?.TeleportTo(new Placement(Flat3(P(RedPath[step])), 0f));
@@ -91,6 +97,8 @@ public sealed class M10sInsaneAirScenario : IScenario<M10sInsaneAirRolls>
             {
                 Resolve(P(RedPath[step]), RedBoards[step], red: true, Resolves[step]);
                 Resolve(P(BluePath[step]), BlueBoards[step], red: false, Resolves[step]);
+                fx.ClearBoard(P(RedPath[step]));
+                fx.ClearBoard(P(BluePath[step]));
             });
         }
         for (var t = Resolves[0] + FireDelay; t < Resolves[^1] + 2.5f; t += 0.25f)

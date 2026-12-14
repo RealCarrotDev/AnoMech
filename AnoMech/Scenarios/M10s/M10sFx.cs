@@ -83,6 +83,20 @@ public sealed class M10sFx(SimWorld world)
 
     public const float JumpLands = 0.93f;
 
+    // Lights the Insane Air surfboard at `at` (scenario-local, on the 13y grid) in the boss's colour
+    // with the move he makes there.
+    public void ShowBoard(Vector2 at, bool red, InsaneAir.Board board) => world.Map.AddEffect(board switch
+    {
+        InsaneAir.Board.Spread => red ? MapEffect.RedSpreadBoard : MapEffect.BlueSpreadBoard,
+        InsaneAir.Board.Stack => red ? MapEffect.RedStackBoard : MapEffect.BlueStackBoard,
+        _ => red ? MapEffect.RedBusterBoard : MapEffect.BlueBusterBoard,
+    }, BoardSlot(at));
+
+    public void ClearBoard(Vector2 at) => world.Map.AddEffect(MapEffect.BoardOff, BoardSlot(at));
+
+    private static byte BoardSlot(Vector2 at) =>
+        (byte)(MapEffect.FirstBoard + 3 * (int)MathF.Round(at.Y / 13f + 1f) + (int)MathF.Round(at.X / 13f + 1f));
+
     public static void Marker(SimCharacter? member, uint icon)
     {
         if (member is not null && member.IsAlive()) member.AttachLockonVfx(icon);

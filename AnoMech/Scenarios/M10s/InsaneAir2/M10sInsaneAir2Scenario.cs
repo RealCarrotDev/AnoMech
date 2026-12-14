@@ -49,6 +49,8 @@ public sealed class M10sInsaneAir2Scenario : IScenario<M10sInsaneAir2Rolls>
     public const float InsaneAirCastAt = 13.96f;
     public static readonly float[] Resolves = [23.85f, 34.18f, 44.53f, 54.86f];
     public const float DashLead = 1.16f;
+    public const float FirstBoardLead = 9.6f;
+    public const float BoardLead = 11.6f;
     public const float BailoutAfter = 1.51f;
     public const float ExpiryAt = 57.5f;
     public const float FireDelay = 1.2f;
@@ -118,6 +120,11 @@ public sealed class M10sInsaneAir2Scenario : IScenario<M10sInsaneAir2Rolls>
                     redHot?.Cast(ActionId.InsaneAir2RedRest, animationLock: 1.1f);
                     deepBlue?.Cast(ActionId.InsaneAir2BlueRest, animationLock: 1.1f);
                 });
+            world.Events.Add(Resolves[k] - (k == 0 ? FirstBoardLead : BoardLead), () =>
+            {
+                fx.ShowBoard(P(RedPath[step]), red: true, BoardAt(rolls, step));
+                fx.ShowBoard(P(BluePath[step]), red: false, BoardAt(rolls, step));
+            });
             world.Events.Add(Resolves[k] - DashLead, () =>
             {
                 redHot?.TeleportTo(new Placement(Flat3(P(RedPath[step])), 0f));
@@ -129,6 +136,8 @@ public sealed class M10sInsaneAir2Scenario : IScenario<M10sInsaneAir2Rolls>
                 var board = BoardAt(rolls, step);
                 cleansed.AddRange(Resolve(P(RedPath[step]), board, red: true, Resolves[step]).Select(m => (m, true)));
                 cleansed.AddRange(Resolve(P(BluePath[step]), board, red: false, Resolves[step]).Select(m => (m, false)));
+                fx.ClearBoard(P(RedPath[step]));
+                fx.ClearBoard(P(BluePath[step]));
                 if (cleansed.Count(c => c.ByRed) > 1 || cleansed.Count(c => !c.ByRed) > 1)
                     foreach (var member in Alive())
                         member.Die(ActionId.BailoutRed, "two players with the same Xtreme debuff were cleansed together and their Bailouts stacked up: only one of each per board, healers then melee then ranged, tanks on the Vertical");

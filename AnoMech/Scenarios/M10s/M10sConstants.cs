@@ -185,5 +185,16 @@ public static class M10sConstants
         public const byte SouthWave = 4;
         public const uint WaveStack = 0x00800040;
         public const uint WaveSpreads = 0x08000400;
+
+        // Insane Air's surfboards: slots 0x0E-0x16 run row by row from the north-west board, 13y apart.
+        public const byte FirstBoard = 0x0E;
+        public const uint BlueSpreadBoard = 0x00020001;
+        public const uint BlueStackBoard = 0x00200010;
+        public const uint BlueBusterBoard = 0x00800040;
+        public const uint RedSpreadBoard = 0x02000100;
+        public const uint RedStackBoard = 0x08000400;
+        public const uint RedBusterBoard = 0x20001000;
+        // UNVERIFIED: never seen in a log; the one bit pair the lit states leave unused.
+        public const uint BoardOff = 0x00080004;
     }
 }
