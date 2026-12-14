@@ -35,11 +35,13 @@ public sealed class M10sHotAerialScenario : IScenario<M10sHotAerialRolls>
     private static readonly EnemyAction[] Jumps = [M10sActions.HotAerial1, M10sActions.HotAerial2, M10sActions.HotAerial3, M10sActions.HotAerial4];
 
     private SimWorld world = null!;
+    private M10sFx fx = null!;
     private SimEnemy? redHot;
 
     public void Run(SimWorld worldParam, Rolls<M10sHotAerialRolls> rolls, int? selectedAi)
     {
         world = worldParam;
+        fx = new M10sFx(world);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sHotAerialRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -63,8 +65,10 @@ public sealed class M10sHotAerialScenario : IScenario<M10sHotAerialRolls>
                     .OrderByDescending(m => Vector2.Distance(new Vector2(m.Position.X, m.Position.Z), from)).FirstOrDefault();
                 if (target is null) return;
                 source = new Vector2(target.Position.X, target.Position.Z);
+                redHot?.Cast(ActionId.HotAerialJump, target);
                 redHot?.TeleportTo(new Placement(target.Position, MathF.PI));
                 redHot?.CastFromHelper(Jumps[j], target);
+                fx.DropFloor(FireFloor.Puddle6, target.Position);
                 fires.Add((source, JumpsLand[j] + FireAfter));
             });
         }
@@ -78,5 +82,6 @@ public sealed class M10sHotAerialScenario : IScenario<M10sHotAerialRolls>
                         member.Die(ActionId.HotAerial1, "Hot Aerial leaves fire where it lands: get out of it, and bait the next one clear of it");
             });
         }
+        world.Events.Add(FireUntil, () => fx.FadeFloors());
     }
 }

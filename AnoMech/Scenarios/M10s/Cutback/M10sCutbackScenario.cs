@@ -30,7 +30,8 @@ public sealed class M10sCutbackScenario : IScenario<M10sCutbackRolls>
     public const float FireBurnsUntil = 20.0f;
     public const float PyrotationCastAt = 7.3f;
     public static readonly float[] PyrotationHits = [12.5f, 14.5f, 16.5f];
-    public const float PyrotationFireAfter = 1.0f;
+    public const float PyrotationBurnsAfter = 2.4f;
+    public const float PyrotationRadius = 6f;
     public const float BossOut = 5f;
     public const float SafeHalfAngle = MathF.PI / 12f;
 
@@ -38,12 +39,14 @@ public sealed class M10sCutbackScenario : IScenario<M10sCutbackRolls>
 
     private SimWorld world = null!;
     private Rolls<M10sCutbackRolls> rolls = null!;
+    private M10sFx fx = null!;
     private SimEnemy? redHot;
 
     public void Run(SimWorld worldParam, Rolls<M10sCutbackRolls> rollsParam, int? selectedAi)
     {
         world = worldParam;
         rolls = rollsParam;
+        fx = new M10sFx(world);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sCutbackRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -63,6 +66,7 @@ public sealed class M10sCutbackScenario : IScenario<M10sCutbackRolls>
             var toward = Vector2.Normalize(new Vector2(target.Position.X - boss.X, target.Position.Z - boss.Z));
             safe = -toward;
             redHot?.CastFromHelper(M10sActions.CutbackBlaze, at: new Placement(boss, MathF.Atan2(toward.X, toward.Y)));
+            fx.DropFloor(FireFloor.CutbackBlaze, boss, MathF.Atan2(toward.X, toward.Y));
         });
         for (var t = FireBurnsFrom; t <= FireBurnsUntil; t += 0.5f)
             world.Events.Add(t, () =>
@@ -76,15 +80,34 @@ public sealed class M10sCutbackScenario : IScenario<M10sCutbackRolls>
                 }
             });
 
-        world.Events.Add(PyrotationCastAt, () => redHot?.Cast(ActionId.PyrotationCast, animationLock: 1.1f));
+        world.Events.Add(PyrotationCastAt, () =>
+        {
+            redHot?.Cast(ActionId.PyrotationCast, animationLock: 1.1f);
+            M10sFx.Marker(world.Party.Get(rolls.PyrotationTarget), IconId.Pyrotation);
+        });
+        var puddles = new List<(Vector2 At, float From)>();
         foreach (var hit in PyrotationHits)
+        {
+            var now = hit;
             world.Events.Add(hit, () =>
             {
                 if (world.Party.Get(rolls.PyrotationTarget) is not { } healer || !healer.IsAlive()) return;
                 redHot?.CastFromHelper(M10sActions.Pyrotation, healer, at: healer.Placement());
-                var spot = healer.Placement();
-                world.Events.Add(PyrotationFireAfter, () => redHot?.CastFromHelper(M10sActions.PyrotationFire, at: spot));
+                var spot = new Vector2(healer.Position.X, healer.Position.Z);
+                puddles.Add((spot, now + PyrotationBurnsAfter));
+                fx.DropFloor(FireFloor.Puddle6, spot);
             });
+        }
+        for (var t = PyrotationHits[0] + PyrotationBurnsAfter; t <= FireBurnsUntil; t += 0.25f)
+        {
+            var now = t;
+            world.Events.Add(now, () =>
+            {
+                foreach (var member in Alive().Where(m => puddles.Any(p => p.From <= now && Vector2.Distance(p.At, new Vector2(m.Position.X, m.Position.Z)) <= PyrotationRadius)))
+                    member.Die(ActionId.Pyrotation, "each Pyrotation hit leaves fire where it landed: step out together before it burns");
+            });
+        }
+        world.Events.Add(FireBurnsUntil, () => fx.FadeFloors());
     }
 
     private List<SimCharacter> Alive() =>

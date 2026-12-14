@@ -41,12 +41,21 @@ public sealed class M10sFlameFloaterScenario : IScenario<M10sFlameFloaterRolls>
     }
 
     private SimWorld world = null!;
+    private M10sFx fx = null!;
     private SimEnemy? redHot;
+    private readonly List<SimTether> tethers = [];
+
+    private static readonly ushort[] InLineStatus = [StatusId.FirstInLine, StatusId.SecondInLine, StatusId.ThirdInLine, StatusId.FourthInLine];
+    public const float InLineFirstAt = 0.95f;
+    public const float InLineEvery = 2.0f;
     private readonly List<(Vector2 Origin, Vector2 Dir, float From)> fires = [];
 
     public void Run(SimWorld worldParam, Rolls<M10sFlameFloaterRolls> rolls, int? selectedAi)
     {
         world = worldParam;
+        fx = new M10sFx(world);
+        tethers.Clear();
+        fires.Clear();
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sFlameFloaterRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -58,7 +67,22 @@ public sealed class M10sFlameFloaterScenario : IScenario<M10sFlameFloaterRolls>
             Level: Level,
             Targetable: true,
             Placement: new Placement(new Vector3(start.X, 0f, start.Y), MathF.Atan2(-start.X, -start.Y)))));
-        world.Events.Add(1.00f, () => redHot?.Cast(ActionId.FlameFloaterCast, animationLock: 1.1f));
+        world.Events.Add(1.00f, () =>
+        {
+            redHot?.Cast(ActionId.FlameFloaterCast, animationLock: 1.1f);
+            redHot?.AddStatus(StatusId.DirectionalDisregard);
+        });
+        for (var k = 0; k < InLineStatus.Length; k++)
+        {
+            var order = k;
+            world.Events.Add(InLineFirstAt + InLineEvery * order, () =>
+            {
+                if (world.Party.Get(rolls.Targets[order]) is not { } target || !target.IsAlive()) return;
+                target.AddStatus(InLineStatus[order]);
+                SimCharacter? from = order == 0 ? redHot : world.Party.Get(rolls.Targets[order - 1]);
+                tethers.Add(world.Tether(from, target, TetherId.FlameFloaterLong));
+            });
+        }
         for (var k = 0; k < Dashes.Length; k++)
         {
             var order = k;
@@ -71,6 +95,10 @@ public sealed class M10sFlameFloaterScenario : IScenario<M10sFlameFloaterRolls>
                 redHot?.CastFromHelper(M10sActions.FlameFloaterDash with { ActionId = ActionId.FlameFloater1 + (uint)order },
                     at: new Placement(new Vector3(origin.X, 0f, origin.Y), facing));
                 redHot?.TeleportTo(new Placement(new Vector3(to.X, 0f, to.Y), facing));
+                target.RemoveStatus(InLineStatus[order]);
+                target.AddStatus(StatusId.FireResistanceDownII, 4f);
+                if (order < tethers.Count) tethers[order].Despawn();
+                fx.DropFloor(FireFloor.Line, new Vector3(origin.X, 0f, origin.Y), facing);
                 if (Vector2.Distance(to, origin) < ProximityCutoff)
                     target.Die(ActionId.FlameFloater1, "Flame Floater hits harder the closer you are to where Red Hot starts the dash: stretch the tether");
                 foreach (var other in Alive().Where(m => m != target && InLine(Flat(m), origin, dir)))
@@ -88,6 +116,7 @@ public sealed class M10sFlameFloaterScenario : IScenario<M10sFlameFloaterRolls>
                     member.Die(ActionId.FlameFloater1, "Flame Floater leaves fire along each dash: step out of it straight after yours");
             });
         }
+        world.Events.Add(Dashes[^1] + 3f, () => fx.FadeFloors());
     }
 
     private static bool InLine(Vector2 p, Vector2 origin, Vector2 dir)
