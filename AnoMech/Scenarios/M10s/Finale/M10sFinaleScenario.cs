@@ -53,6 +53,7 @@ public sealed class M10sFinaleScenario : IScenario<M10sFinaleRolls>
 
     private SimWorld world = null!;
     private Rolls<M10sFinaleRolls> rolls = null!;
+    private M10sFx fx = null!;
     private SimEnemy? redHot;
     private SimEnemy? deepBlue;
 
@@ -60,6 +61,7 @@ public sealed class M10sFinaleScenario : IScenario<M10sFinaleRolls>
     {
         world = worldParam;
         rolls = rollsParam;
+        fx = new M10sFx(world);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sFinaleRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -77,12 +79,20 @@ public sealed class M10sFinaleScenario : IScenario<M10sFinaleRolls>
         world.Events.Add(InfernoCastAt, () => redHot?.Cast(ActionId.AlleyOopInfernoCast, animationLock: 1.1f));
         world.Events.Add(InfernoLands - InfernoCast, () =>
         {
+            M10sFx.Marker(Alive(), IconId.FireSpread);
             foreach (var member in Alive())
                 redHot?.CastFromHelper(M10sActions.AlleyOopInferno, member);
         });
 
         var fires = new List<(Vector2 At, float Radius, float From)>();
-        world.Events.Add(InfernoLands, () => fires.AddRange(Alive().Select(m => (Flat(m), InfernoRadius, InfernoLands + FireAfter))));
+        world.Events.Add(InfernoLands, () =>
+        {
+            foreach (var member in Alive())
+            {
+                fires.Add((Flat(member), InfernoRadius, InfernoLands + FireAfter));
+                fx.DropFloor(FireFloor.Puddle5, Flat(member));
+            }
+        });
 
         var lines = new List<float>();
         var origin = new Placement(Vector3.Zero, 0f);
@@ -110,18 +120,27 @@ public sealed class M10sFinaleScenario : IScenario<M10sFinaleRolls>
                 if (repeats.Any(r => MathF.Abs(Wrap(bearing - r.Item1)) <= r.Item2 + MathF.Asin(MathF.Min(1f, InfernoRadius / MathF.Max(dist, InfernoRadius)))))
                     steam.Add(at);
             }
+            foreach (var point in steam)
+            {
+                fires.RemoveAll(f => f.At == point);
+                world.Events.Add(SteamAfter, () => fx.FadePuddleAt(point));
+                fx.Steam(point, SteamAfter);
+            }
         });
         world.Events.Add(RepeatLands + SteamAfter, () =>
         {
             foreach (var point in steam)
             {
-                deepBlue?.CastFromHelper(M10sActions.SteamBurst, at: new Placement(new Vector3(point.X, 0f, point.Y), 0f));
                 foreach (var member in Alive().Where(m => Vector2.Distance(Flat(m), point) <= SteamRadius))
                     member.Die(ActionId.SteamBurst, "Deep Blue's repeat cones turn the Inferno fire to steam, bursting 9 around it: drop it at the wall, then come into the middle");
             }
         });
 
-        world.Events.Add(PyrotationCastAt, () => redHot?.Cast(ActionId.PyrotationCast, animationLock: 1.1f));
+        world.Events.Add(PyrotationCastAt, () =>
+        {
+            redHot?.Cast(ActionId.PyrotationCast, animationLock: 1.1f);
+            M10sFx.Marker(world.Party.Get(rolls.PyrotationTarget), IconId.Pyrotation);
+        });
         foreach (var hit in PyrotationHits)
         {
             var at = hit;
@@ -130,13 +149,14 @@ public sealed class M10sFinaleScenario : IScenario<M10sFinaleRolls>
                 if (world.Party.Get(rolls.PyrotationTarget) is not { } healer || !healer.IsAlive()) return;
                 redHot?.CastFromHelper(M10sActions.Pyrotation, healer, at: healer.Placement());
                 fires.Add((Flat(healer), PyrotationRadius, at + FireAfter));
+                fx.DropFloor(FireFloor.Puddle6, Flat(healer));
             });
         }
         world.Events.Add(DeepImpactCastAt, () => deepBlue?.Cast(ActionId.DeepImpactCast, animationLock: 1.1f));
         world.Events.Add(DeepImpactLands, () =>
         {
             if (Alive().OrderByDescending(m => Flat(m).Length()).FirstOrDefault() is not { } target) return;
-            deepBlue?.CastFromHelper(M10sActions.DeepImpact, target);
+            deepBlue?.Cast(M10sActions.DeepImpact, target);
             if (!KnockbackImmunity.Any(target.HasStatus))
                 target.Push(MathF.Atan2(target.Position.X, target.Position.Z), ImpactPush, 0.5f);
         });

@@ -7,7 +7,7 @@ namespace AnoMech.Scenarios.M10s.DeepVarial;
 
 public sealed class M10sDeepVarialRolls : RollsDefinition<M10sDeepVarialRolls>
 {
-    public static readonly Roll<Direction> Wall = Roll.AnyCardinal().Ui("Deep Varial from this wall");
+    public static readonly Roll<Direction> Wall = Roll.OneOf(Direction.N, Direction.S).Ui("Deep Varial from this wall");
 
     public static readonly Roll<bool> Spread = Roll.Bool().Ui("Four orbs: spread (else one orb: stack)");
 

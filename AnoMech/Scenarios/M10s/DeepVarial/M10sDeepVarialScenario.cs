@@ -14,7 +14,9 @@ namespace AnoMech.Scenarios.M10s.DeepVarial;
 
 // Deep Varial: Deep Blue jumps to the middle of a wall and cleaves 120° in from it; the orbs on his
 // wave then resolve, four for a 5y spread on everyone, one for a stack on a healer.
-// UNVERIFIED: that he lands mid-wall, and the delay before the orbs (2.5 s here).
+// The orbs show on the north or south wave (MapEffect slot 2 or 4, cactbot), so only those walls.
+// UNVERIFIED: that he lands mid-wall, the delay before the orbs (2.5 s here), and when the orbs
+// appear (here with his cast).
 public sealed class M10sDeepVarialScenario : IScenario<M10sDeepVarialRolls>
 {
     public string Name => "Deep Varial";
@@ -58,7 +60,11 @@ public sealed class M10sDeepVarialScenario : IScenario<M10sDeepVarialRolls>
             Level: Level,
             Targetable: true,
             Placement: new Placement(Vector3.Zero, 0f))));
-        world.Events.Add(BossCastAt, () => deepBlue?.Cast(ActionId.DeepVarialBoss, animationLock: 1.1f));
+        world.Events.Add(BossCastAt, () =>
+        {
+            deepBlue?.Cast(ActionId.DeepVarialBoss, animationLock: 1.1f);
+            world.Map.AddEffect(rolls.Spread ? MapEffect.WaveSpreads : MapEffect.WaveStack, at.Y < 0f ? MapEffect.NorthWave : MapEffect.SouthWave);
+        });
         world.Events.Add(VarialLands - VarialCast + CastShortfall, () => deepBlue?.CastFromHelper(M10sActions.DeepVarial, at: wall));
         world.Events.Add(JumpAt, () => deepBlue?.TeleportTo(wall));
         world.Events.Add(OrbsLand, () =>

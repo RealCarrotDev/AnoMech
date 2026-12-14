@@ -47,10 +47,10 @@ public sealed class M10sSnakingScenario : IScenario<M10sSnakingRolls>
     public const float ReverseOffset = MathF.PI / 8f;
 
     private const float InfernoCast = 4.4f;
-    private const float HotImpactCast = 4.7f;
 
     private SimWorld world = null!;
     private Rolls<M10sSnakingRolls> rolls = null!;
+    private M10sFx fx = null!;
     private SimEnemy? redHot;
     private SimEnemy? deepBlue;
 
@@ -58,6 +58,7 @@ public sealed class M10sSnakingScenario : IScenario<M10sSnakingRolls>
     {
         world = worldParam;
         rolls = rollsParam;
+        fx = new M10sFx(world);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sSnakingRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -99,11 +100,19 @@ public sealed class M10sSnakingScenario : IScenario<M10sSnakingRolls>
 
         world.Events.Add(InfernoLands - InfernoCast, () =>
         {
+            M10sFx.Marker(Team(StatusId.Firesnaking), IconId.FireSpread);
             foreach (var member in Team(StatusId.Firesnaking))
                 redHot?.CastFromHelper(M10sActions.AlleyOopInferno, member);
         });
         var fires = new List<Vector2>();
-        world.Events.Add(InfernoLands, () => fires.AddRange(Team(StatusId.Firesnaking).Select(Flat)));
+        world.Events.Add(InfernoLands, () =>
+        {
+            foreach (var member in Team(StatusId.Firesnaking))
+            {
+                fires.Add(Flat(member));
+                fx.DropFloor(FireFloor.Puddle5, Flat(member));
+            }
+        });
         for (var t = InfernoLands + FireAfter; t <= End; t += 0.25f)
             world.Events.Add(t, () =>
             {
@@ -138,13 +147,13 @@ public sealed class M10sSnakingScenario : IScenario<M10sSnakingRolls>
             }
         });
 
-        world.Events.Add(HotImpactCastAt, () => redHot?.Cast(ActionId.HotImpact2, animationLock: 1.1f));
-        world.Events.Add(HotImpactLands - HotImpactCast + 0.3f, () =>
+        world.Events.Add(HotImpactCastAt, () =>
         {
             var fireTeam = Team(StatusId.Firesnaking);
             var tank = new[] { PartyRole.MainTank, PartyRole.OffTank }.Select(world.Party.Get).OfType<SimCharacter>().FirstOrDefault(fireTeam.Contains);
-            if ((tank ?? fireTeam.FirstOrDefault()) is { } target)
-                redHot?.CastFromHelper(M10sActions.HotImpact2, target);
+            if ((tank ?? fireTeam.FirstOrDefault()) is not { } target) return;
+            M10sFx.Marker(target, IconId.SharedTankbuster);
+            redHot?.Cast(M10sActions.HotImpact2, target);
         });
     }
 

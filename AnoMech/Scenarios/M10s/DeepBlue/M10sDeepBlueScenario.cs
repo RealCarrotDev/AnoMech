@@ -18,7 +18,8 @@ namespace AnoMech.Scenarios.M10s.DeepBlue;
 // player and again 2.6 s later, on the same lines (Double-dip) or between them (Reverse), and
 // Deep Impact busts whoever is furthest from him, knocking them 10 back.
 // UNVERIFIED: his wall position (the middle), where he stands for the Alley-oop (the centre),
-// the cone widths of Reverse, and that a second cone kills.
+// the cone widths of Reverse, that a second cone kills, and the Sick Swell wave actor standing at
+// his wall (cactbot reads the wave's direction off it).
 public sealed class M10sDeepBlueScenario : IScenario<M10sDeepBlueRolls>
 {
     public string Name => "Deep Blue: Sick Swell, Sickest Take-off, Alley-oop and Deep Impact";
@@ -58,6 +59,7 @@ public sealed class M10sDeepBlueScenario : IScenario<M10sDeepBlueRolls>
     private SimWorld world = null!;
     private Rolls<M10sDeepBlueRolls> rolls = null!;
     private SimEnemy? deepBlue;
+    private SimEnemy? swell;
 
     public void Run(SimWorld worldParam, Rolls<M10sDeepBlueRolls> rollsParam, int? selectedAi)
     {
@@ -76,8 +78,21 @@ public sealed class M10sDeepBlueScenario : IScenario<M10sDeepBlueRolls>
             Level: Level,
             Targetable: true,
             Placement: new Placement(Vector3.Zero, 0f))));
-        world.Events.Add(SwellCastAt, () => deepBlue?.Cast(ActionId.SickSwellCast, animationLock: 1.1f));
-        world.Events.Add(TakeOffCastAt, () => deepBlue?.Cast(ActionId.SickestTakeOffCast, animationLock: 1.1f));
+        world.Events.Add(SwellCastAt, () =>
+        {
+            deepBlue?.Cast(ActionId.SickSwellCast, animationLock: 1.1f);
+            swell = world.SpawnEnemy(new EnemySpawnConfig(
+                BNpcBaseId: BNpcBaseId.SickSwell,
+                Level: Level,
+                EnemyList: EnemyListMode.Never,
+                Placement: atWall));
+            world.Tether(deepBlue, swell, TetherId.SickSwell, SwellLands - SwellCastAt);
+        });
+        world.Events.Add(TakeOffCastAt, () =>
+        {
+            deepBlue?.Cast(ActionId.SickestTakeOffCast, animationLock: 1.1f);
+            deepBlue?.AddStatus(StatusId.Orbs, statusParam: rolls.Spread ? OrbParam.Spreads : OrbParam.HealerStacks);
+        });
         world.Events.Add(JumpAt, () => deepBlue?.TeleportTo(atWall));
         world.Events.Add(SwellLands - SwellCast + CastShortfall, () =>
         {
@@ -91,6 +106,8 @@ public sealed class M10sDeepBlueScenario : IScenario<M10sDeepBlueRolls>
         });
         world.Events.Add(OrbsLand, () =>
         {
+            deepBlue?.RemoveStatus(StatusId.Orbs);
+            swell?.Despawn();
             if (rolls.Spread)
                 foreach (var member in Alive())
                     deepBlue?.CastFromHelper(M10sActions.AwesomeSplash, member);
@@ -130,7 +147,7 @@ public sealed class M10sDeepBlueScenario : IScenario<M10sDeepBlueRolls>
         world.Events.Add(DeepImpactLands, () =>
         {
             if (Alive().OrderByDescending(m => new Vector2(m.Position.X, m.Position.Z).Length()).FirstOrDefault() is not { } target) return;
-            deepBlue?.CastFromHelper(M10sActions.DeepImpact, target);
+            deepBlue?.Cast(M10sActions.DeepImpact, target);
             target.Push(MathF.Atan2(target.Position.X, target.Position.Z), ImpactPush, 0.5f);
         });
     }

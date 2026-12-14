@@ -73,11 +73,14 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
     private Rolls<M10sArenaSplitRolls> rolls = null!;
     private SimEnemy? redHot;
     private SimEnemy? deepBlue;
+    private SimEnemy? swell;
+    private M10sFx fx = null!;
 
     public void Run(SimWorld worldParam, Rolls<M10sArenaSplitRolls> rollsParam, int? selectedAi)
     {
         world = worldParam;
         rolls = rollsParam;
+        fx = new M10sFx(world);
         if (selectedAi is { } idx && idx < AiStrats.Count)
             ((IScenarioAi<Rolls<M10sArenaSplitRolls>>)AiStrats[idx]).Run(rolls, world);
 
@@ -100,10 +103,21 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
                 Placement: new Placement(new Vector3(-3f, 0f, 10f), MathF.PI)));
         });
         world.Events.Add(SwellCastAt, () => deepBlue?.Cast(ActionId.SickSwellCast, animationLock: 1.1f));
+        world.Events.Add(BlueWallAt, () =>
+        {
+            var at = new Vector3(rolls.SwellEast ? HalfWidth : -HalfWidth, 0f, rolls.Lane);
+            swell = world.SpawnEnemy(new EnemySpawnConfig(
+                BNpcBaseId: BNpcBaseId.SickSwell,
+                Level: Level,
+                EnemyList: EnemyListMode.Never,
+                Placement: new Placement(at, MathF.Atan2(-at.X, 0f))));
+            world.Tether(deepBlue, swell, TetherId.SickSwell, SwellLands - BlueWallAt);
+        });
         world.Events.Add(FloaterCastAt, () => redHot?.Cast(ActionId.FlameFloaterSplitCast, animationLock: 1.1f));
         world.Events.Add(SplitLands, () =>
         {
             redHot?.CastFromHelper(M10sActions.FlameFloaterSplit, at: new Placement(new Vector3(0f, 0f, -HalfWidth), 0f));
+            fx.DropFloor(FireFloor.Line, new Vector3(0f, 0f, -HalfWidth), 0f);
             foreach (var member in Alive().Where(m => MathF.Abs(m.Position.X) <= SplitHalfWidth))
                 member.Die(ActionId.FlameFloaterSplit, "Flame Floater burns down the middle: light party 1 west, light party 2 east");
         });
@@ -111,6 +125,7 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
         world.Events.Add(InfernoCastAt, () => redHot?.Cast(ActionId.AlleyOopInfernoCast, animationLock: 1.1f));
         world.Events.Add(InfernoLands - InfernoCast, () =>
         {
+            M10sFx.Marker(Alive(), IconId.FireSpread);
             foreach (var member in Alive())
                 redHot?.CastFromHelper(M10sActions.AlleyOopInferno, member);
         });
@@ -118,7 +133,14 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
 
         var infernoFire = new List<Vector2>();
         var freakyFire = new List<Vector2>();
-        world.Events.Add(InfernoLands, () => infernoFire.AddRange(Alive().Select(Flat)));
+        world.Events.Add(InfernoLands, () =>
+        {
+            foreach (var member in Alive())
+            {
+                infernoFire.Add(Flat(member));
+                fx.DropFloor(FireFloor.Puddle5, Flat(member));
+            }
+        });
         for (var t = SplitLands + FireAfter; t <= End; t += 0.25f)
         {
             var now = t;
@@ -152,6 +174,7 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
                 deepBlue?.CastFromHelper(rolls.Reverse ? M10sActions.ReverseAlleyOopFirst : M10sActions.AlleyOopDoubleDipFirst, at: Facing(blue, line));
                 Steam(blue, line, FirstHalfAngle, infernoFire, triggered, firstSteam);
             }
+            foreach (var point in firstSteam) fx.Steam(point, SteamAfter);
         });
         world.Events.Add(RepeatLands, () =>
         {
@@ -169,17 +192,27 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
                     Steam(blue, line, FirstHalfAngle, infernoFire, triggered, repeatSteam);
                 }
             }
+            foreach (var point in repeatSteam) fx.Steam(point, SteamAfter);
         });
         world.Events.Add(ConesLand + SteamAfter, () => Burst(firstSteam));
         world.Events.Add(RepeatLands + SteamAfter, () => Burst(repeatSteam));
 
-        world.Events.Add(FreakyCastAt, () => redHot?.Cast(ActionId.FreakyPyrotationCast, animationLock: 1.1f));
-        world.Events.Add(TakeOffCastAt, () => deepBlue?.Cast(ActionId.SickestTakeOffCast, animationLock: 1.1f));
+        world.Events.Add(FreakyCastAt, () =>
+        {
+            redHot?.Cast(ActionId.FreakyPyrotationCast, animationLock: 1.1f);
+            M10sFx.Marker((rolls.FreakyOnDps ? Dps : Supports).Select(world.Party.Get).OfType<SimCharacter>(), IconId.FreakyPyrotation);
+        });
+        world.Events.Add(TakeOffCastAt, () =>
+        {
+            deepBlue?.Cast(ActionId.SickestTakeOffCast, animationLock: 1.1f);
+            deepBlue?.AddStatus(StatusId.Orbs, statusParam: OrbParam.HealerStacks);
+        });
         world.Events.Add(FreakyLands, () =>
         {
             foreach (var member in (rolls.FreakyOnDps ? Dps : Supports).Select(world.Party.Get).OfType<SimCharacter>().Where(m => m.IsAlive()))
             {
                 freakyFire.Add(Flat(member));
+                fx.DropFloor(FireFloor.Puddle6, Flat(member));
                 redHot?.CastFromHelper(M10sActions.FreakyPyrotation, member);
             }
         });
@@ -194,6 +227,7 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
         });
         world.Events.Add(SwellLands, () =>
         {
+            swell?.Despawn();
             foreach (var member in Alive())
             {
                 if (MathF.Abs(member.Position.Z - rolls.Lane) <= LaneHalfWidth)
@@ -204,11 +238,22 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
         });
         world.Events.Add(SlabLands, () =>
         {
+            deepBlue?.RemoveStatus(StatusId.Orbs);
             foreach (var role in new[] { PartyRole.RegenHealer, PartyRole.ShieldHealer })
                 if (world.Party.Get(role) is { } healer && healer.IsAlive())
                     deepBlue?.CastFromHelper(M10sActions.AwesomeSlab, healer);
         });
-        world.Events.Add(FinalSteam, () => Burst([.. infernoFire, .. freakyFire, Vector2.Zero, new Vector2(0f, rolls.Lane)]));
+        world.Events.Add(FinalSteam - M10sFx.SteamBurstCast, () =>
+        {
+            foreach (var point in FinalSteamPoints()) fx.Steam(point, M10sFx.SteamBurstCast);
+        });
+        world.Events.Add(FinalSteam, () =>
+        {
+            Burst(FinalSteamPoints());
+            fx.FadeFloors();
+        });
+
+        List<Vector2> FinalSteamPoints() => [.. infernoFire, .. freakyFire, Vector2.Zero, new Vector2(0f, rolls.Lane)];
         world.Events.Add(SplitLands, () => world.EnforceArenaBoundary(new AnoMech.Core.Map.RectArena(-HalfWidth, HalfWidth, -HalfWidth, HalfWidth), "Went past the arena's edge."));
     }
 
@@ -240,7 +285,6 @@ public sealed class M10sArenaSplitScenario : IScenario<M10sArenaSplitRolls>
     {
         foreach (var point in points.ToList())
         {
-            deepBlue?.CastFromHelper(M10sActions.SteamBurst, at: new Placement(new Vector3(point.X, 0f, point.Y), 0f));
             foreach (var member in Alive().Where(m => Vector2.Distance(Flat(m), point) <= SteamRadius))
                 member.Die(ActionId.SteamBurst, "Deep Blue's water turns any fire it touches to steam, bursting 9 around it a few seconds later: get well clear of the fire his attacks crossed");
         }
